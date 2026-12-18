@@ -9,6 +9,38 @@
       },
       "title": "API/Button"
     },
+    "api-cartesianchart--docs": {
+      "id": "api-cartesianchart--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-cartesianchart--docs.json#/components/api-cartesianchart--docs/docs/api-cartesianchart--docs"
+      },
+      "title": "API/CartesianChart"
+    },
+    "api-chartframe--docs": {
+      "id": "api-chartframe--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-chartframe--docs.json#/components/api-chartframe--docs/docs/api-chartframe--docs"
+      },
+      "title": "API/ChartFrame"
+    },
+    "api-charttooltip--docs": {
+      "id": "api-charttooltip--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-charttooltip--docs.json#/components/api-charttooltip--docs/docs/api-charttooltip--docs"
+      },
+      "title": "API/ChartTooltip"
+    },
+    "api-comparisoncard--docs": {
+      "id": "api-comparisoncard--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-comparisoncard--docs.json#/components/api-comparisoncard--docs/docs/api-comparisoncard--docs"
+      },
+      "title": "API/ComparisonCard"
+    },
     "api-datefield--docs": {
       "id": "api-datefield--docs",
       "name": "Docs",
@@ -24,6 +56,14 @@
         "$ref": "../services/addon-docs/mdx/api-dialog--docs.json#/components/api-dialog--docs/docs/api-dialog--docs"
       },
       "title": "API/Dialog"
+    },
+    "api-donutchart--docs": {
+      "id": "api-donutchart--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-donutchart--docs.json#/components/api-donutchart--docs/docs/api-donutchart--docs"
+      },
+      "title": "API/DonutChart"
     },
     "api-emptystate--docs": {
       "id": "api-emptystate--docs",
@@ -89,6 +129,14 @@
       },
       "title": "API/LoadingState"
     },
+    "api-metriccard--docs": {
+      "id": "api-metriccard--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-metriccard--docs.json#/components/api-metriccard--docs/docs/api-metriccard--docs"
+      },
+      "title": "API/MetricCard"
+    },
     "api-moneyfield--docs": {
       "id": "api-moneyfield--docs",
       "name": "Docs",
@@ -105,6 +153,14 @@
       },
       "title": "API/NumericField"
     },
+    "api-progresscard--docs": {
+      "id": "api-progresscard--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-progresscard--docs.json#/components/api-progresscard--docs/docs/api-progresscard--docs"
+      },
+      "title": "API/ProgressCard"
+    },
     "api-responsivegrid--docs": {
       "id": "api-responsivegrid--docs",
       "name": "Docs",
@@ -112,6 +168,22 @@
         "$ref": "../services/addon-docs/mdx/api-responsivegrid--docs.json#/components/api-responsivegrid--docs/docs/api-responsivegrid--docs"
       },
       "title": "API/ResponsiveGrid"
+    },
+    "api-sectioncard--docs": {
+      "id": "api-sectioncard--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-sectioncard--docs.json#/components/api-sectioncard--docs/docs/api-sectioncard--docs"
+      },
+      "title": "API/SectionCard"
+    },
+    "api-sparkline--docs": {
+      "id": "api-sparkline--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-sparkline--docs.json#/components/api-sparkline--docs/docs/api-sparkline--docs"
+      },
+      "title": "API/Sparkline"
     },
     "api-surface--docs": {
       "id": "api-surface--docs",

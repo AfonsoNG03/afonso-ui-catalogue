@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-cartesianchart--docs": {
+      "id": "api-cartesianchart--docs",
+      "name": "api-cartesianchart--docs",
+      "docs": {
+        "api-cartesianchart--docs": {
+          "id": "api-cartesianchart--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/CartesianChart.mdx",
+          "title": "API/CartesianChart",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/cartesian-chart.md?raw\";\n\n<Meta title=\"API/CartesianChart\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

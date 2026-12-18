@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-progresscard--docs": {
+      "id": "api-progresscard--docs",
+      "name": "api-progresscard--docs",
+      "docs": {
+        "api-progresscard--docs": {
+          "id": "api-progresscard--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/ProgressCard.mdx",
+          "title": "API/ProgressCard",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/progress-card.md?raw\";\n\n<Meta title=\"API/ProgressCard\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

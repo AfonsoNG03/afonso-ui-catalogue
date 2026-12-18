@@ -1,0 +1,53 @@
+{
+  "components": {
+    "cards-overview": {
+      "id": "cards-overview",
+      "name": "Overview",
+      "path": "./apps/storybook/stories/Cards.stories.tsx",
+      "import": "import {\n  Button,\n  ChartFrame,\n  ComparisonCard,\n  MetricCard,\n  ProgressCard,\n  ResponsiveGrid,\n  SectionCard,\n  Sparkline,\n} from '@afonsong03/ui';",
+      "stories": {
+        "cards-overview--metrics": {
+          "id": "cards-overview--metrics",
+          "name": "Metrics",
+          "snippet": "const Metrics = () => (\n  <ResponsiveGrid equalHeight>\n    <MetricCard\n      title=\"Completed projects\"\n      subject=\"Studio workspace\"\n      value=\"128\"\n      emptyLabel=\"No project data yet\"\n      context={{ label: \"Previous period\", value: \"112\" }}\n      change={{\n        label: \"Compared with previous period\",\n        value: \"+14.3%\",\n        direction: \"up\",\n        tone: \"positive\",\n      }}\n      trend={{ label: \"Last six weeks\", values: [12, 15, 11, 24, 29, 37] }}\n    />\n    <MetricCard\n      title=\"Response time\"\n      value=\"240 ms\"\n      emptyLabel=\"No response data yet\"\n      change={{ label: \"Previous release\", value: \"−18 ms\", direction: \"down\", tone: \"positive\" }}\n      trend={{ label: \"Last six releases\", values: [310, 280, 290, 260, 258, 240] }}\n    />\n  </ResponsiveGrid>\n);",
+          "template": [
+            "const Metrics = () => (\n  <ResponsiveGrid equalHeight>\n    <MetricCard\n      title=\"Completed projects\"\n      subject=\"Studio workspace\"\n      value=\"128\"\n      emptyLabel=\"No project data yet\"\n      context={{ label: \"Previous period\", value: \"112\" }}\n      change={{\n        label: \"Compared with previous period\",\n        value: \"+14.3%\",\n        direction: \"up\",\n        tone: \"positive\",\n      }}\n      trend={{ label: \"Last six weeks\", values: [12, 15, 11, 24, 29, 37] }}\n    />\n    <MetricCard\n      title=\"Response time\"\n      value=\"240 ms\"\n      emptyLabel=\"No response data yet\"\n      change={{ label: \"Previous release\", value: \"−18 ms\", direction: \"down\", tone: \"positive\" }}\n      trend={{ label: \"Last six releases\", values: [310, 280, 290, 260, 258, 240] }}\n    />\n  </ResponsiveGrid>\n);"
+          ]
+        },
+        "cards-overview--comparison": {
+          "id": "cards-overview--comparison",
+          "name": "Comparison",
+          "snippet": "const Comparison = () => (\n  <ComparisonCard\n    title=\"Workspace activity\"\n    emptyLabel=\"No activity yet\"\n    summary=\"12 more completed tasks this week\"\n    items={[\n      { key: \"current\", label: \"This week\", value: 42, valueLabel: \"42 tasks\" },\n      { key: \"previous\", label: \"Last week\", value: 30, valueLabel: \"30 tasks\" },\n    ]}\n  />\n);",
+          "template": [
+            "const Comparison = () => (\n  <ComparisonCard\n    title=\"Workspace activity\"\n    emptyLabel=\"No activity yet\"\n    summary=\"12 more completed tasks this week\"\n    items={[\n      { key: \"current\", label: \"This week\", value: 42, valueLabel: \"42 tasks\" },\n      { key: \"previous\", label: \"Last week\", value: 30, valueLabel: \"30 tasks\" },\n    ]}\n  />\n);"
+          ]
+        },
+        "cards-overview--progress": {
+          "id": "cards-overview--progress",
+          "name": "Progress",
+          "snippet": "const Progress = () => (\n  <ResponsiveGrid equalHeight>\n    <ProgressCard\n      title=\"Delivery target\"\n      value={72}\n      max={100}\n      valueText=\"72 of 100 tasks\"\n      description=\"Current release\"\n    />\n    <ProgressCard\n      title=\"Allocated capacity\"\n      value={115}\n      max={100}\n      valueText=\"115% allocated · 15% above capacity\"\n      description=\"Over-allocation remains editable\"\n    />\n  </ResponsiveGrid>\n);",
+          "template": [
+            "const Progress = () => (\n  <ResponsiveGrid equalHeight>\n    <ProgressCard\n      title=\"Delivery target\"\n      value={72}\n      max={100}\n      valueText=\"72 of 100 tasks\"\n      description=\"Current release\"\n    />\n    <ProgressCard\n      title=\"Allocated capacity\"\n      value={115}\n      max={100}\n      valueText=\"115% allocated · 15% above capacity\"\n      description=\"Over-allocation remains editable\"\n    />\n  </ResponsiveGrid>\n);"
+          ]
+        },
+        "cards-overview--sections-and-sparklines": {
+          "id": "cards-overview--sections-and-sparklines",
+          "name": "Sections And Sparklines",
+          "snippet": "const SectionsAndSparklines = () => (\n  <SectionCard\n    title=\"Recent activity\"\n    actions={\n      <Button variant=\"outlined\" size=\"small\">\n        View activity\n      </Button>\n    }\n    footer=\"Synthetic demonstration data\"\n  >\n    <Sparkline label=\"Activity over six days\" values={[4, 8, 6, 12, 9, 15]} />\n  </SectionCard>\n);",
+          "template": [
+            "const SectionsAndSparklines = () => (\n  <SectionCard\n    title=\"Recent activity\"\n    actions={\n      <Button variant=\"outlined\" size=\"small\">\n        View activity\n      </Button>\n    }\n    footer=\"Synthetic demonstration data\"\n  >\n    <Sparkline label=\"Activity over six days\" values={[4, 8, 6, 12, 9, 15]} />\n  </SectionCard>\n);"
+          ]
+        },
+        "cards-overview--empty-and-loading": {
+          "id": "cards-overview--empty-and-loading",
+          "name": "Empty And Loading",
+          "snippet": "const EmptyAndLoading = () => (\n  <ResponsiveGrid equalHeight>\n    <MetricCard title=\"Project health\" value={null} emptyLabel=\"No project metrics yet\" />\n    <ChartFrame\n      title=\"Activity\"\n      state=\"loading\"\n      emptyLabel=\"No activity yet\"\n      loadingLabel=\"Loading activity\"\n    />\n    <ChartFrame title=\"Activity\" state=\"empty\" emptyLabel=\"No activity yet\" />\n  </ResponsiveGrid>\n);",
+          "template": [
+            "const EmptyAndLoading = () => (\n  <ResponsiveGrid equalHeight>\n    <MetricCard title=\"Project health\" value={null} emptyLabel=\"No project metrics yet\" />\n    <ChartFrame\n      title=\"Activity\"\n      state=\"loading\"\n      emptyLabel=\"No activity yet\"\n      loadingLabel=\"Loading activity\"\n    />\n    <ChartFrame title=\"Activity\" state=\"empty\" emptyLabel=\"No activity yet\" />\n  </ResponsiveGrid>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

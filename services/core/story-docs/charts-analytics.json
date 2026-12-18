@@ -1,0 +1,77 @@
+{
+  "components": {
+    "charts-analytics": {
+      "id": "charts-analytics",
+      "name": "Analytics",
+      "path": "./apps/storybook/stories/Charts.stories.tsx",
+      "import": "import { Button, ResponsiveGrid } from '@afonsong03/ui';\nimport { CartesianChart, ChartTooltip, DonutChart } from '@afonsong03/ui/charts';",
+      "stories": {
+        "charts-analytics--bars": {
+          "id": "charts-analytics--bars",
+          "name": "Bars",
+          "snippet": "const Bars = () => (\n  <CartesianChart\n    title=\"Delivered and planned\"\n    variant=\"bar\"\n    data={data}\n    series={series}\n    {...labels}\n  />\n);",
+          "template": [
+            "const Bars = () => (\n  <CartesianChart\n    title=\"Delivered and planned\"\n    variant=\"bar\"\n    data={data}\n    series={series}\n    {...labels}\n  />\n);"
+          ]
+        },
+        "charts-analytics--lines": {
+          "id": "charts-analytics--lines",
+          "name": "Lines",
+          "snippet": "const Lines = () => (\n  <CartesianChart title=\"Delivery over time\" data={data} series={series} {...labels} />\n);",
+          "template": [
+            "const Lines = () => (\n  <CartesianChart title=\"Delivery over time\" data={data} series={series} {...labels} />\n);"
+          ]
+        },
+        "charts-analytics--area-and-reference": {
+          "id": "charts-analytics--area-and-reference",
+          "name": "Area And Reference",
+          "snippet": "const AreaAndReference = () => (\n  <CartesianChart\n    title=\"Cumulative delivery\"\n    variant=\"area\"\n    data={data.map((row, index) => ({\n      label: row.label,\n      values: {\n        delivered: data.slice(0, index + 1).reduce((sum, item) => sum + item.values.delivered, 0),\n      },\n    }))}\n    series={[series[0]]}\n    reference={{ value: 90, label: \"Target · 90\" }}\n    {...labels}\n  />\n);",
+          "template": [
+            "const AreaAndReference = () => (\n  <CartesianChart\n    title=\"Cumulative delivery\"\n    variant=\"area\"\n    data={data.map((row, index) => ({\n      label: row.label,\n      values: {\n        delivered: data.slice(0, index + 1).reduce((sum, item) => sum + item.values.delivered, 0),\n      },\n    }))}\n    series={[series[0]]}\n    reference={{ value: 90, label: \"Target · 90\" }}\n    {...labels}\n  />\n);"
+          ]
+        },
+        "charts-analytics--distribution": {
+          "id": "charts-analytics--distribution",
+          "name": "Distribution",
+          "snippet": "const Distribution = () => (\n  <ResponsiveGrid minColumnWidth=\"20rem\" equalHeight>\n    {[0.6, 0].map((innerRadius) => (\n      <DonutChart\n        key={innerRadius}\n        title={innerRadius ? \"Work distribution\" : \"Work distribution · pie\"}\n        data={[\n          { key: \"design\", label: \"Design\", value: 32 },\n          { key: \"development\", label: \"Development\", value: 48 },\n          { key: \"review\", label: \"Review\", value: 20 },\n        ]}\n        dataLabel=\"Activity\"\n        valueLabel=\"Hours\"\n        dataTableLabel=\"View distribution data\"\n        emptyLabel=\"No distribution data yet\"\n        innerRadius={innerRadius}\n        formatValue={(value) => `${value} h`}\n      />\n    ))}\n  </ResponsiveGrid>\n);",
+          "template": [
+            "const Distribution = () => (\n  <ResponsiveGrid minColumnWidth=\"20rem\" equalHeight>\n    {[0.6, 0].map((innerRadius) => (\n      <DonutChart\n        key={innerRadius}\n        title={innerRadius ? \"Work distribution\" : \"Work distribution · pie\"}\n        data={[\n          { key: \"design\", label: \"Design\", value: 32 },\n          { key: \"development\", label: \"Development\", value: 48 },\n          { key: \"review\", label: \"Review\", value: 20 },\n        ]}\n        dataLabel=\"Activity\"\n        valueLabel=\"Hours\"\n        dataTableLabel=\"View distribution data\"\n        emptyLabel=\"No distribution data yet\"\n        innerRadius={innerRadius}\n        formatValue={(value) => `${value} h`}\n      />\n    ))}\n  </ResponsiveGrid>\n);"
+          ]
+        },
+        "charts-analytics--controlled-selection": {
+          "id": "charts-analytics--controlled-selection",
+          "name": "Controlled Selection",
+          "snippet": "const ControlledSelection = () => <SelectableSeries />;",
+          "template": [
+            "const ControlledSelection = () => <SelectableSeries />;"
+          ]
+        },
+        "charts-analytics--missing-and-signed-values": {
+          "id": "charts-analytics--missing-and-signed-values",
+          "name": "Missing And Signed Values",
+          "snippet": "const MissingAndSignedValues = () => (\n  <CartesianChart\n    title=\"Corrections and missing observations\"\n    variant=\"bar\"\n    data={[\n      { label: \"First\", values: { change: 5 } },\n      { label: \"Missing\", values: { change: null } },\n      { label: \"Correction\", values: { change: -3 } },\n      { label: \"Zero\", values: { change: 0 } },\n    ]}\n    series={[{ key: \"change\", label: \"Change\" }]}\n    {...labels}\n  />\n);",
+          "template": [
+            "const MissingAndSignedValues = () => (\n  <CartesianChart\n    title=\"Corrections and missing observations\"\n    variant=\"bar\"\n    data={[\n      { label: \"First\", values: { change: 5 } },\n      { label: \"Missing\", values: { change: null } },\n      { label: \"Correction\", values: { change: -3 } },\n      { label: \"Zero\", values: { change: 0 } },\n    ]}\n    series={[{ key: \"change\", label: \"Change\" }]}\n    {...labels}\n  />\n);"
+          ]
+        },
+        "charts-analytics--empty-and-loading": {
+          "id": "charts-analytics--empty-and-loading",
+          "name": "Empty And Loading",
+          "snippet": "const EmptyAndLoading = () => (\n  <ResponsiveGrid equalHeight>\n    <CartesianChart title=\"No observations\" data={[]} series={series} {...labels} />\n    <CartesianChart\n      title=\"Loading observations\"\n      data={[]}\n      series={series}\n      loading\n      loadingLabel=\"Loading observations\"\n      {...labels}\n    />\n  </ResponsiveGrid>\n);",
+          "template": [
+            "const EmptyAndLoading = () => (\n  <ResponsiveGrid equalHeight>\n    <CartesianChart title=\"No observations\" data={[]} series={series} {...labels} />\n    <CartesianChart\n      title=\"Loading observations\"\n      data={[]}\n      series={series}\n      loading\n      loadingLabel=\"Loading observations\"\n      {...labels}\n    />\n  </ResponsiveGrid>\n);"
+          ]
+        },
+        "charts-analytics--tooltip": {
+          "id": "charts-analytics--tooltip",
+          "name": "Tooltip",
+          "snippet": "const Tooltip = () => (\n  <ChartTooltip\n    label=\"Week 1\"\n    items={[\n      { key: \"delivered\", label: \"Delivered\", value: \"18 tasks\", color: \"#7c3aed\" },\n      { key: \"planned\", label: \"Planned\", value: \"22 tasks\", color: \"#be123c\" },\n    ]}\n  />\n);",
+          "template": [
+            "const Tooltip = () => (\n  <ChartTooltip\n    label=\"Week 1\"\n    items={[\n      { key: \"delivered\", label: \"Delivered\", value: \"18 tasks\", color: \"#7c3aed\" },\n      { key: \"planned\", label: \"Planned\", value: \"22 tasks\", color: \"#be123c\" },\n    ]}\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

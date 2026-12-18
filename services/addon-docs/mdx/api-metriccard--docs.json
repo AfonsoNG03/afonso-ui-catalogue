@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-metriccard--docs": {
+      "id": "api-metriccard--docs",
+      "name": "api-metriccard--docs",
+      "docs": {
+        "api-metriccard--docs": {
+          "id": "api-metriccard--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/MetricCard.mdx",
+          "title": "API/MetricCard",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/metric-card.md?raw\";\n\n<Meta title=\"API/MetricCard\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

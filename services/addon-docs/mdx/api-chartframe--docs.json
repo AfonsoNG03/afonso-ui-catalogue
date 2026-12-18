@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-chartframe--docs": {
+      "id": "api-chartframe--docs",
+      "name": "api-chartframe--docs",
+      "docs": {
+        "api-chartframe--docs": {
+          "id": "api-chartframe--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/ChartFrame.mdx",
+          "title": "API/ChartFrame",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/chart-frame.md?raw\";\n\n<Meta title=\"API/ChartFrame\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

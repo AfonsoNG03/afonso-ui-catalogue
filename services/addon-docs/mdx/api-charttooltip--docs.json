@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-charttooltip--docs": {
+      "id": "api-charttooltip--docs",
+      "name": "api-charttooltip--docs",
+      "docs": {
+        "api-charttooltip--docs": {
+          "id": "api-charttooltip--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/ChartTooltip.mdx",
+          "title": "API/ChartTooltip",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/chart-tooltip.md?raw\";\n\n<Meta title=\"API/ChartTooltip\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

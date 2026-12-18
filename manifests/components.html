@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">4/7 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">7/7 infos</a><span class="filter-pill ok" aria-disabled="true">17 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">20 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">6/9 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">9/9 infos</a><span class="filter-pill ok" aria-disabled="true">30 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">29 docs ok</a></div>
   </div>
 </header>
 <main>
@@ -631,6 +631,390 @@
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
       
+<article
+  id="charts-analytics"
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Analytics">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Analytics</h2>
+      <div class="badges">
+        <label for="c-0-charts-analytics-err" class="badge err as-toggle">API error</label>
+        <label for="c-0-charts-analytics-info" class="badge info as-toggle">1 info</label>
+        <label for="c-0-charts-analytics-stories" class="badge ok as-toggle">8 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/stories/Charts.stories.tsx">charts-analytics · ./apps/storybook/stories/Charts.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-0-charts-analytics-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-0-charts-analytics-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-0-charts-analytics-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+apps/storybook/stories/Charts.stories.tsx: (6:0)
+&gt; 6 | const meta = {
+    | ^
+
+./apps/storybook/stories/Charts.stories.tsx:
+import { useState } from &quot;react&quot;;
+import type { Meta, StoryObj } from &quot;@storybook/react-vite&quot;;
+import { Button, ResponsiveGrid } from &quot;@afonsong03/ui&quot;;
+import { CartesianChart, DonutChart, ChartTooltip } from &quot;@afonsong03/ui/charts&quot;;
+
+const meta = {
+  title: &quot;Charts/Analytics&quot;,
+  parameters: {
+    docs: {
+      description: {
+        component:
+          &quot;An optional Recharts renderer, generalized from the Expense Tracker&#39;s category bars, history/comparison lines, cumulative area and distribution chart. Data is already aggregated by the consumer. Missing observations remain gaps; rendering never estimates forecasts or converts currencies.&quot;,
+      },
+    },
+  },
+} satisfies Meta;
+export default meta;
+type Story = StoryObj&lt;typeof meta&gt;;
+const data = [
+  { label: &quot;Week 1&quot;, values: { delivered: 18, planned: 22 } },
+  { label: &quot;Week 2&quot;, values: { delivered: 26, planned: 24 } },
+  { label: &quot;Week 3&quot;, values: { delivered: 21, planned: 27 } },
+  { label: &quot;Week 4&quot;, values: { delivered: 35, planned: 30 } },
+];
+const series = [
+  { key: &quot;delivered&quot;, label: &quot;Delivered&quot; },
+  { key: &quot;planned&quot;, label: &quot;Planned&quot; },
+];
+const labels = {
+  dataLabel: &quot;Period&quot;,
+  dataTableLabel: &quot;View activity data&quot;,
+  emptyLabel: &quot;No activity data yet&quot;,
+};
+export const Bars: Story = {
+  render: () =&gt; (
+    &lt;CartesianChart
+      title=&quot;Delivered and planned&quot;
+      variant=&quot;bar&quot;
+      data={data}
+      series={series}
+      {...labels}
+    /&gt;
+  ),
+};
+export const Lines: Story = {
+  render: () =&gt; (
+    &lt;CartesianChart title=&quot;Delivery over time&quot; data={data} series={series} {...labels} /&gt;
+  ),
+};
+export const AreaAndReference: Story = {
+  render: () =&gt; (
+    &lt;CartesianChart
+      title=&quot;Cumulative delivery&quot;
+      variant=&quot;area&quot;
+      data={data.map((row, index) =&gt; ({
+        label: row.label,
+        values: {
+          delivered: data.slice(0, index + 1).reduce((sum, item) =&gt; sum + item.values.delivered, 0),
+        },
+      }))}
+      series={[series[0]]}
+      reference={{ value: 90, label: &quot;Target · 90&quot; }}
+      {...labels}
+    /&gt;
+  ),
+};
+export const Distribution: Story = {
+  render: () =&gt; (
+    &lt;ResponsiveGrid minColumnWidth=&quot;20rem&quot; equalHeight&gt;
+      {[0.6, 0].map((innerRadius) =&gt; (
+        &lt;DonutChart
+          key={innerRadius}
+          title={innerRadius ? &quot;Work distribution&quot; : &quot;Work distribution · pie&quot;}
+          data={[
+            { key: &quot;design&quot;, label: &quot;Design&quot;, value: 32 },
+            { key: &quot;development&quot;, label: &quot;Development&quot;, value: 48 },
+            { key: &quot;review&quot;, label: &quot;Review&quot;, value: 20 },
+          ]}
+          dataLabel=&quot;Activity&quot;
+          valueLabel=&quot;Hours&quot;
+          dataTableLabel=&quot;View distribution data&quot;
+          emptyLabel=&quot;No distribution data yet&quot;
+          innerRadius={innerRadius}
+          formatValue={(value) =&gt; `${value} h`}
+        /&gt;
+      ))}
+    &lt;/ResponsiveGrid&gt;
+  ),
+};
+function SelectableSeries() {
+  const [compare, setCompare] = useState(true);
+  return (
+    &lt;CartesianChart
+      title=&quot;Selected series&quot;
+      data={data}
+      series={compare ? series : series.slice(0, 1)}
+      {...labels}
+      actions={
+        &lt;Button variant=&quot;outlined&quot; size=&quot;small&quot; onClick={() =&gt; setCompare(!compare)}&gt;
+          {compare ? &quot;Show delivered only&quot; : &quot;Compare with planned&quot;}
+        &lt;/Button&gt;
+      }
+    /&gt;
+  );
+}
+export const ControlledSelection: Story = { render: () =&gt; &lt;SelectableSeries /&gt; };
+export const MissingAndSignedValues: Story = {
+  render: () =&gt; (
+    &lt;CartesianChart
+      title=&quot;Corrections and missing observations&quot;
+      variant=&quot;bar&quot;
+      data={[
+        { label: &quot;First&quot;, values: { change: 5 } },
+        { label: &quot;Missing&quot;, values: { change: null } },
+        { label: &quot;Correction&quot;, values: { change: -3 } },
+        { label: &quot;Zero&quot;, values: { change: 0 } },
+      ]}
+      series={[{ key: &quot;change&quot;, label: &quot;Change&quot; }]}
+      {...labels}
+    /&gt;
+  ),
+};
+export const EmptyAndLoading: Story = {
+  render: () =&gt; (
+    &lt;ResponsiveGrid equalHeight&gt;
+      &lt;CartesianChart title=&quot;No observations&quot; data={[]} series={series} {...labels} /&gt;
+      &lt;CartesianChart
+        title=&quot;Loading observations&quot;
+        data={[]}
+        series={series}
+        loading
+        loadingLabel=&quot;Loading observations&quot;
+        {...labels}
+      /&gt;
+    &lt;/ResponsiveGrid&gt;
+  ),
+};
+export const Tooltip: Story = {
+  render: () =&gt; (
+    &lt;ChartTooltip
+      label=&quot;Week 1&quot;
+      items={[
+        { key: &quot;delivered&quot;, label: &quot;Delivered&quot;, value: &quot;18 tasks&quot;, color: &quot;#7c3aed&quot; },
+        { key: &quot;planned&quot;, label: &quot;Planned&quot;, value: &quot;22 tasks&quot;, color: &quot;#be123c&quot; },
+      ]}
+    /&gt;
+  ),
+};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Button, ResponsiveGrid } from '@afonsong03/ui';
+import { CartesianChart, ChartTooltip, DonutChart } from '@afonsong03/ui/charts';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Bars</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Bars = () =&gt; (
+  &lt;CartesianChart
+    title=&quot;Delivered and planned&quot;
+    variant=&quot;bar&quot;
+    data={data}
+    series={series}
+    {...labels}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Lines</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Lines = () =&gt; (
+  &lt;CartesianChart title=&quot;Delivery over time&quot; data={data} series={series} {...labels} /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Area And Reference</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const AreaAndReference = () =&gt; (
+  &lt;CartesianChart
+    title=&quot;Cumulative delivery&quot;
+    variant=&quot;area&quot;
+    data={data.map((row, index) =&gt; ({
+      label: row.label,
+      values: {
+        delivered: data.slice(0, index + 1).reduce((sum, item) =&gt; sum + item.values.delivered, 0),
+      },
+    }))}
+    series={[series[0]]}
+    reference={{ value: 90, label: &quot;Target · 90&quot; }}
+    {...labels}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Distribution</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Distribution = () =&gt; (
+  &lt;ResponsiveGrid minColumnWidth=&quot;20rem&quot; equalHeight&gt;
+    {[0.6, 0].map((innerRadius) =&gt; (
+      &lt;DonutChart
+        key={innerRadius}
+        title={innerRadius ? &quot;Work distribution&quot; : &quot;Work distribution · pie&quot;}
+        data={[
+          { key: &quot;design&quot;, label: &quot;Design&quot;, value: 32 },
+          { key: &quot;development&quot;, label: &quot;Development&quot;, value: 48 },
+          { key: &quot;review&quot;, label: &quot;Review&quot;, value: 20 },
+        ]}
+        dataLabel=&quot;Activity&quot;
+        valueLabel=&quot;Hours&quot;
+        dataTableLabel=&quot;View distribution data&quot;
+        emptyLabel=&quot;No distribution data yet&quot;
+        innerRadius={innerRadius}
+        formatValue={(value) =&gt; `${value} h`}
+      /&gt;
+    ))}
+  &lt;/ResponsiveGrid&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Controlled Selection</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const ControlledSelection = () =&gt; &lt;SelectableSeries /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Missing And Signed Values</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const MissingAndSignedValues = () =&gt; (
+  &lt;CartesianChart
+    title=&quot;Corrections and missing observations&quot;
+    variant=&quot;bar&quot;
+    data={[
+      { label: &quot;First&quot;, values: { change: 5 } },
+      { label: &quot;Missing&quot;, values: { change: null } },
+      { label: &quot;Correction&quot;, values: { change: -3 } },
+      { label: &quot;Zero&quot;, values: { change: 0 } },
+    ]}
+    series={[{ key: &quot;change&quot;, label: &quot;Change&quot; }]}
+    {...labels}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Empty And Loading</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const EmptyAndLoading = () =&gt; (
+  &lt;ResponsiveGrid equalHeight&gt;
+    &lt;CartesianChart title=&quot;No observations&quot; data={[]} series={series} {...labels} /&gt;
+    &lt;CartesianChart
+      title=&quot;Loading observations&quot;
+      data={[]}
+      series={series}
+      loading
+      loadingLabel=&quot;Loading observations&quot;
+      {...labels}
+    /&gt;
+  &lt;/ResponsiveGrid&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Tooltip</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Tooltip = () =&gt; (
+  &lt;ChartTooltip
+    label=&quot;Week 1&quot;
+    items={[
+      { key: &quot;delivered&quot;, label: &quot;Delivered&quot;, value: &quot;18 tasks&quot;, color: &quot;#7c3aed&quot; },
+      { key: &quot;planned&quot;, label: &quot;Planned&quot;, value: &quot;22 tasks&quot;, color: &quot;#be123c&quot; },
+    ]}
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
 <article
   id="actions-button"
   class="card 
@@ -646,9 +1030,9 @@
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Button</h2>
       <div class="badges">
-        <label for="c-0-actions-button-props" class="badge ok as-toggle">31 prop types</label>
-        <label for="c-0-actions-button-info" class="badge info as-toggle">1 info</label>
-        <label for="c-0-actions-button-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-1-actions-button-props" class="badge ok as-toggle">31 prop types</label>
+        <label for="c-1-actions-button-info" class="badge info as-toggle">1 info</label>
+        <label for="c-1-actions-button-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -661,11 +1045,11 @@
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-0-actions-button-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-0-actions-button-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-1-actions-button-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-1-actions-button-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-0-actions-button-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-1-actions-button-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1006,9 +1390,9 @@ import Typography from '@mui/material/Typography';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Dialog</h2>
       <div class="badges">
-        <label for="c-1-overlays-dialog-props" class="badge ok as-toggle">35 prop types</label>
-        <label for="c-1-overlays-dialog-info" class="badge info as-toggle">1 info</label>
-        <label for="c-1-overlays-dialog-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-2-overlays-dialog-props" class="badge ok as-toggle">35 prop types</label>
+        <label for="c-2-overlays-dialog-info" class="badge info as-toggle">1 info</label>
+        <label for="c-2-overlays-dialog-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -1021,11 +1405,11 @@ import Typography from '@mui/material/Typography';</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-1-overlays-dialog-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-1-overlays-dialog-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-2-overlays-dialog-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-2-overlays-dialog-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-1-overlays-dialog-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-2-overlays-dialog-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1280,9 +1664,9 @@ import Typography from '@mui/material/Typography';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Fields</h2>
       <div class="badges">
-        <label for="c-2-forms-fields-err" class="badge err as-toggle">API error</label>
-        <label for="c-2-forms-fields-info" class="badge info as-toggle">1 info</label>
-        <label for="c-2-forms-fields-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-3-forms-fields-err" class="badge err as-toggle">API error</label>
+        <label for="c-3-forms-fields-info" class="badge info as-toggle">1 info</label>
+        <label for="c-3-forms-fields-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -1294,9 +1678,9 @@ import Typography from '@mui/material/Typography';</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-2-forms-fields-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-2-forms-fields-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-2-forms-fields-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-3-forms-fields-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-3-forms-fields-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-3-forms-fields-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -1480,9 +1864,9 @@ import Typography from '@mui/material/Typography';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> InfoHint</h2>
       <div class="badges">
-        <label for="c-3-help-infohint-props" class="badge ok as-toggle">4 prop types</label>
-        <label for="c-3-help-infohint-info" class="badge info as-toggle">1 info</label>
-        <label for="c-3-help-infohint-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-4-help-infohint-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-4-help-infohint-info" class="badge info as-toggle">1 info</label>
+        <label for="c-4-help-infohint-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -1495,11 +1879,11 @@ import Typography from '@mui/material/Typography';</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-3-help-infohint-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-3-help-infohint-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-4-help-infohint-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-4-help-infohint-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-3-help-infohint-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-4-help-infohint-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1618,9 +2002,9 @@ import Typography from '@mui/material/Typography';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Optionaldatefield</h2>
       <div class="badges">
-        <label for="c-4-forms-optional-date-field-err" class="badge err as-toggle">API error</label>
-        <label for="c-4-forms-optional-date-field-info" class="badge info as-toggle">1 info</label>
-        <label for="c-4-forms-optional-date-field-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-5-forms-optional-date-field-err" class="badge err as-toggle">API error</label>
+        <label for="c-5-forms-optional-date-field-info" class="badge info as-toggle">1 info</label>
+        <label for="c-5-forms-optional-date-field-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -1632,9 +2016,9 @@ import Typography from '@mui/material/Typography';</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-4-forms-optional-date-field-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-4-forms-optional-date-field-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-4-forms-optional-date-field-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-5-forms-optional-date-field-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-5-forms-optional-date-field-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-5-forms-optional-date-field-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -1721,6 +2105,331 @@ export const Calendar: Story = { render: () =&gt; &lt;DateDemo /&gt; };
   </div>
 </article>
 <article
+  id="cards-overview"
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Overview">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Overview</h2>
+      <div class="badges">
+        <label for="c-6-cards-overview-err" class="badge err as-toggle">API error</label>
+        <label for="c-6-cards-overview-info" class="badge info as-toggle">1 info</label>
+        <label for="c-6-cards-overview-stories" class="badge ok as-toggle">5 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/stories/Cards.stories.tsx">cards-overview · ./apps/storybook/stories/Cards.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-6-cards-overview-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-6-cards-overview-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-6-cards-overview-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+apps/storybook/stories/Cards.stories.tsx: (13:0)
+&gt; 13 | const meta = {
+     | ^
+
+./apps/storybook/stories/Cards.stories.tsx:
+import type { Meta, StoryObj } from &quot;@storybook/react-vite&quot;;
+import {
+  Button,
+  ChartFrame,
+  ComparisonCard,
+  MetricCard,
+  ProgressCard,
+  ResponsiveGrid,
+  SectionCard,
+  Sparkline,
+} from &quot;@afonsong03/ui&quot;;
+
+const meta = {
+  title: &quot;Cards/Overview&quot;,
+  parameters: {
+    docs: {
+      description: {
+        component:
+          &quot;Generalized from dashboard highlights, month comparisons and budget allocation. Values and labels belong to the consumer; an upward trend is not inherently good or bad. The same cards work for projects, performance or financial summaries.&quot;,
+      },
+    },
+  },
+} satisfies Meta;
+export default meta;
+type Story = StoryObj&lt;typeof meta&gt;;
+export const Metrics: Story = {
+  render: () =&gt; (
+    &lt;ResponsiveGrid equalHeight&gt;
+      &lt;MetricCard
+        title=&quot;Completed projects&quot;
+        subject=&quot;Studio workspace&quot;
+        value=&quot;128&quot;
+        emptyLabel=&quot;No project data yet&quot;
+        context={{ label: &quot;Previous period&quot;, value: &quot;112&quot; }}
+        change={{
+          label: &quot;Compared with previous period&quot;,
+          value: &quot;+14.3%&quot;,
+          direction: &quot;up&quot;,
+          tone: &quot;positive&quot;,
+        }}
+        trend={{ label: &quot;Last six weeks&quot;, values: [12, 15, 11, 24, 29, 37] }}
+      /&gt;
+      &lt;MetricCard
+        title=&quot;Response time&quot;
+        value=&quot;240 ms&quot;
+        emptyLabel=&quot;No response data yet&quot;
+        change={{ label: &quot;Previous release&quot;, value: &quot;−18 ms&quot;, direction: &quot;down&quot;, tone: &quot;positive&quot; }}
+        trend={{ label: &quot;Last six releases&quot;, values: [310, 280, 290, 260, 258, 240] }}
+      /&gt;
+    &lt;/ResponsiveGrid&gt;
+  ),
+};
+export const Comparison: Story = {
+  render: () =&gt; (
+    &lt;ComparisonCard
+      title=&quot;Workspace activity&quot;
+      emptyLabel=&quot;No activity yet&quot;
+      summary=&quot;12 more completed tasks this week&quot;
+      items={[
+        { key: &quot;current&quot;, label: &quot;This week&quot;, value: 42, valueLabel: &quot;42 tasks&quot; },
+        { key: &quot;previous&quot;, label: &quot;Last week&quot;, value: 30, valueLabel: &quot;30 tasks&quot; },
+      ]}
+    /&gt;
+  ),
+};
+export const Progress: Story = {
+  render: () =&gt; (
+    &lt;ResponsiveGrid equalHeight&gt;
+      &lt;ProgressCard
+        title=&quot;Delivery target&quot;
+        value={72}
+        max={100}
+        valueText=&quot;72 of 100 tasks&quot;
+        description=&quot;Current release&quot;
+      /&gt;
+      &lt;ProgressCard
+        title=&quot;Allocated capacity&quot;
+        value={115}
+        max={100}
+        valueText=&quot;115% allocated · 15% above capacity&quot;
+        description=&quot;Over-allocation remains editable&quot;
+      /&gt;
+    &lt;/ResponsiveGrid&gt;
+  ),
+};
+export const SectionsAndSparklines: Story = {
+  render: () =&gt; (
+    &lt;SectionCard
+      title=&quot;Recent activity&quot;
+      actions={
+        &lt;Button variant=&quot;outlined&quot; size=&quot;small&quot;&gt;
+          View activity
+        &lt;/Button&gt;
+      }
+      footer=&quot;Synthetic demonstration data&quot;
+    &gt;
+      &lt;Sparkline label=&quot;Activity over six days&quot; values={[4, 8, 6, 12, 9, 15]} /&gt;
+    &lt;/SectionCard&gt;
+  ),
+};
+export const EmptyAndLoading: Story = {
+  render: () =&gt; (
+    &lt;ResponsiveGrid equalHeight&gt;
+      &lt;MetricCard title=&quot;Project health&quot; value={null} emptyLabel=&quot;No project metrics yet&quot; /&gt;
+      &lt;ChartFrame
+        title=&quot;Activity&quot;
+        state=&quot;loading&quot;
+        emptyLabel=&quot;No activity yet&quot;
+        loadingLabel=&quot;Loading activity&quot;
+      /&gt;
+      &lt;ChartFrame title=&quot;Activity&quot; state=&quot;empty&quot; emptyLabel=&quot;No activity yet&quot; /&gt;
+    &lt;/ResponsiveGrid&gt;
+  ),
+};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import {
+  Button,
+  ChartFrame,
+  ComparisonCard,
+  MetricCard,
+  ProgressCard,
+  ResponsiveGrid,
+  SectionCard,
+  Sparkline,
+} from '@afonsong03/ui';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Metrics</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Metrics = () =&gt; (
+  &lt;ResponsiveGrid equalHeight&gt;
+    &lt;MetricCard
+      title=&quot;Completed projects&quot;
+      subject=&quot;Studio workspace&quot;
+      value=&quot;128&quot;
+      emptyLabel=&quot;No project data yet&quot;
+      context={{ label: &quot;Previous period&quot;, value: &quot;112&quot; }}
+      change={{
+        label: &quot;Compared with previous period&quot;,
+        value: &quot;+14.3%&quot;,
+        direction: &quot;up&quot;,
+        tone: &quot;positive&quot;,
+      }}
+      trend={{ label: &quot;Last six weeks&quot;, values: [12, 15, 11, 24, 29, 37] }}
+    /&gt;
+    &lt;MetricCard
+      title=&quot;Response time&quot;
+      value=&quot;240 ms&quot;
+      emptyLabel=&quot;No response data yet&quot;
+      change={{ label: &quot;Previous release&quot;, value: &quot;−18 ms&quot;, direction: &quot;down&quot;, tone: &quot;positive&quot; }}
+      trend={{ label: &quot;Last six releases&quot;, values: [310, 280, 290, 260, 258, 240] }}
+    /&gt;
+  &lt;/ResponsiveGrid&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Comparison</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Comparison = () =&gt; (
+  &lt;ComparisonCard
+    title=&quot;Workspace activity&quot;
+    emptyLabel=&quot;No activity yet&quot;
+    summary=&quot;12 more completed tasks this week&quot;
+    items={[
+      { key: &quot;current&quot;, label: &quot;This week&quot;, value: 42, valueLabel: &quot;42 tasks&quot; },
+      { key: &quot;previous&quot;, label: &quot;Last week&quot;, value: 30, valueLabel: &quot;30 tasks&quot; },
+    ]}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Progress</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Progress = () =&gt; (
+  &lt;ResponsiveGrid equalHeight&gt;
+    &lt;ProgressCard
+      title=&quot;Delivery target&quot;
+      value={72}
+      max={100}
+      valueText=&quot;72 of 100 tasks&quot;
+      description=&quot;Current release&quot;
+    /&gt;
+    &lt;ProgressCard
+      title=&quot;Allocated capacity&quot;
+      value={115}
+      max={100}
+      valueText=&quot;115% allocated · 15% above capacity&quot;
+      description=&quot;Over-allocation remains editable&quot;
+    /&gt;
+  &lt;/ResponsiveGrid&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Sections And Sparklines</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const SectionsAndSparklines = () =&gt; (
+  &lt;SectionCard
+    title=&quot;Recent activity&quot;
+    actions={
+      &lt;Button variant=&quot;outlined&quot; size=&quot;small&quot;&gt;
+        View activity
+      &lt;/Button&gt;
+    }
+    footer=&quot;Synthetic demonstration data&quot;
+  &gt;
+    &lt;Sparkline label=&quot;Activity over six days&quot; values={[4, 8, 6, 12, 9, 15]} /&gt;
+  &lt;/SectionCard&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Empty And Loading</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const EmptyAndLoading = () =&gt; (
+  &lt;ResponsiveGrid equalHeight&gt;
+    &lt;MetricCard title=&quot;Project health&quot; value={null} emptyLabel=&quot;No project metrics yet&quot; /&gt;
+    &lt;ChartFrame
+      title=&quot;Activity&quot;
+      state=&quot;loading&quot;
+      emptyLabel=&quot;No activity yet&quot;
+      loadingLabel=&quot;Loading activity&quot;
+    /&gt;
+    &lt;ChartFrame title=&quot;Activity&quot; state=&quot;empty&quot; emptyLabel=&quot;No activity yet&quot; /&gt;
+  &lt;/ResponsiveGrid&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="feedback-states"
   class="card 
   has-error
@@ -1735,9 +2444,9 @@ export const Calendar: Story = { render: () =&gt; &lt;DateDemo /&gt; };
     <div class="title">
       <h2><span class="status-dot dot-err"></span> States</h2>
       <div class="badges">
-        <label for="c-5-feedback-states-err" class="badge err as-toggle">API error</label>
-        <label for="c-5-feedback-states-info" class="badge info as-toggle">1 info</label>
-        <label for="c-5-feedback-states-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-7-feedback-states-err" class="badge err as-toggle">API error</label>
+        <label for="c-7-feedback-states-info" class="badge info as-toggle">1 info</label>
+        <label for="c-7-feedback-states-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -1749,9 +2458,9 @@ export const Calendar: Story = { render: () =&gt; &lt;DateDemo /&gt; };
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-5-feedback-states-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-5-feedback-states-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-5-feedback-states-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-7-feedback-states-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-7-feedback-states-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-7-feedback-states-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -1956,9 +2665,9 @@ import Stack from '@mui/material/Stack';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Themes</h2>
       <div class="badges">
-        <label for="c-6-foundations-themes-err" class="badge err as-toggle">API error</label>
-        <label for="c-6-foundations-themes-info" class="badge info as-toggle">1 info</label>
-        <label for="c-6-foundations-themes-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-8-foundations-themes-err" class="badge err as-toggle">API error</label>
+        <label for="c-8-foundations-themes-info" class="badge info as-toggle">1 info</label>
+        <label for="c-8-foundations-themes-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -1970,9 +2679,9 @@ import Stack from '@mui/material/Stack';</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-6-foundations-themes-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-6-foundations-themes-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-6-foundations-themes-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-8-foundations-themes-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-8-foundations-themes-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-8-foundations-themes-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -2123,9 +2832,393 @@ import Typography from '@mui/material/Typography';</code></pre>
           <label for="no-component-found-toggle" class="group-header">
             <span class="caret">▸</span>
             <span class="group-title">No component found</span>
-            <span class="group-count">4</span>
+            <span class="group-count">6</span>
           </label>
           <div class="group-cards">
+<article
+  
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Analytics">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Analytics</h2>
+      <div class="badges">
+        <label for="c-error-0-charts-analytics-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-0-charts-analytics-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-0-charts-analytics-stories" class="badge ok as-toggle">8 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/stories/Charts.stories.tsx">charts-analytics · ./apps/storybook/stories/Charts.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-0-charts-analytics-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-0-charts-analytics-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-0-charts-analytics-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+apps/storybook/stories/Charts.stories.tsx: (6:0)
+&gt; 6 | const meta = {
+    | ^
+
+./apps/storybook/stories/Charts.stories.tsx:
+import { useState } from &quot;react&quot;;
+import type { Meta, StoryObj } from &quot;@storybook/react-vite&quot;;
+import { Button, ResponsiveGrid } from &quot;@afonsong03/ui&quot;;
+import { CartesianChart, DonutChart, ChartTooltip } from &quot;@afonsong03/ui/charts&quot;;
+
+const meta = {
+  title: &quot;Charts/Analytics&quot;,
+  parameters: {
+    docs: {
+      description: {
+        component:
+          &quot;An optional Recharts renderer, generalized from the Expense Tracker&#39;s category bars, history/comparison lines, cumulative area and distribution chart. Data is already aggregated by the consumer. Missing observations remain gaps; rendering never estimates forecasts or converts currencies.&quot;,
+      },
+    },
+  },
+} satisfies Meta;
+export default meta;
+type Story = StoryObj&lt;typeof meta&gt;;
+const data = [
+  { label: &quot;Week 1&quot;, values: { delivered: 18, planned: 22 } },
+  { label: &quot;Week 2&quot;, values: { delivered: 26, planned: 24 } },
+  { label: &quot;Week 3&quot;, values: { delivered: 21, planned: 27 } },
+  { label: &quot;Week 4&quot;, values: { delivered: 35, planned: 30 } },
+];
+const series = [
+  { key: &quot;delivered&quot;, label: &quot;Delivered&quot; },
+  { key: &quot;planned&quot;, label: &quot;Planned&quot; },
+];
+const labels = {
+  dataLabel: &quot;Period&quot;,
+  dataTableLabel: &quot;View activity data&quot;,
+  emptyLabel: &quot;No activity data yet&quot;,
+};
+export const Bars: Story = {
+  render: () =&gt; (
+    &lt;CartesianChart
+      title=&quot;Delivered and planned&quot;
+      variant=&quot;bar&quot;
+      data={data}
+      series={series}
+      {...labels}
+    /&gt;
+  ),
+};
+export const Lines: Story = {
+  render: () =&gt; (
+    &lt;CartesianChart title=&quot;Delivery over time&quot; data={data} series={series} {...labels} /&gt;
+  ),
+};
+export const AreaAndReference: Story = {
+  render: () =&gt; (
+    &lt;CartesianChart
+      title=&quot;Cumulative delivery&quot;
+      variant=&quot;area&quot;
+      data={data.map((row, index) =&gt; ({
+        label: row.label,
+        values: {
+          delivered: data.slice(0, index + 1).reduce((sum, item) =&gt; sum + item.values.delivered, 0),
+        },
+      }))}
+      series={[series[0]]}
+      reference={{ value: 90, label: &quot;Target · 90&quot; }}
+      {...labels}
+    /&gt;
+  ),
+};
+export const Distribution: Story = {
+  render: () =&gt; (
+    &lt;ResponsiveGrid minColumnWidth=&quot;20rem&quot; equalHeight&gt;
+      {[0.6, 0].map((innerRadius) =&gt; (
+        &lt;DonutChart
+          key={innerRadius}
+          title={innerRadius ? &quot;Work distribution&quot; : &quot;Work distribution · pie&quot;}
+          data={[
+            { key: &quot;design&quot;, label: &quot;Design&quot;, value: 32 },
+            { key: &quot;development&quot;, label: &quot;Development&quot;, value: 48 },
+            { key: &quot;review&quot;, label: &quot;Review&quot;, value: 20 },
+          ]}
+          dataLabel=&quot;Activity&quot;
+          valueLabel=&quot;Hours&quot;
+          dataTableLabel=&quot;View distribution data&quot;
+          emptyLabel=&quot;No distribution data yet&quot;
+          innerRadius={innerRadius}
+          formatValue={(value) =&gt; `${value} h`}
+        /&gt;
+      ))}
+    &lt;/ResponsiveGrid&gt;
+  ),
+};
+function SelectableSeries() {
+  const [compare, setCompare] = useState(true);
+  return (
+    &lt;CartesianChart
+      title=&quot;Selected series&quot;
+      data={data}
+      series={compare ? series : series.slice(0, 1)}
+      {...labels}
+      actions={
+        &lt;Button variant=&quot;outlined&quot; size=&quot;small&quot; onClick={() =&gt; setCompare(!compare)}&gt;
+          {compare ? &quot;Show delivered only&quot; : &quot;Compare with planned&quot;}
+        &lt;/Button&gt;
+      }
+    /&gt;
+  );
+}
+export const ControlledSelection: Story = { render: () =&gt; &lt;SelectableSeries /&gt; };
+export const MissingAndSignedValues: Story = {
+  render: () =&gt; (
+    &lt;CartesianChart
+      title=&quot;Corrections and missing observations&quot;
+      variant=&quot;bar&quot;
+      data={[
+        { label: &quot;First&quot;, values: { change: 5 } },
+        { label: &quot;Missing&quot;, values: { change: null } },
+        { label: &quot;Correction&quot;, values: { change: -3 } },
+        { label: &quot;Zero&quot;, values: { change: 0 } },
+      ]}
+      series={[{ key: &quot;change&quot;, label: &quot;Change&quot; }]}
+      {...labels}
+    /&gt;
+  ),
+};
+export const EmptyAndLoading: Story = {
+  render: () =&gt; (
+    &lt;ResponsiveGrid equalHeight&gt;
+      &lt;CartesianChart title=&quot;No observations&quot; data={[]} series={series} {...labels} /&gt;
+      &lt;CartesianChart
+        title=&quot;Loading observations&quot;
+        data={[]}
+        series={series}
+        loading
+        loadingLabel=&quot;Loading observations&quot;
+        {...labels}
+      /&gt;
+    &lt;/ResponsiveGrid&gt;
+  ),
+};
+export const Tooltip: Story = {
+  render: () =&gt; (
+    &lt;ChartTooltip
+      label=&quot;Week 1&quot;
+      items={[
+        { key: &quot;delivered&quot;, label: &quot;Delivered&quot;, value: &quot;18 tasks&quot;, color: &quot;#7c3aed&quot; },
+        { key: &quot;planned&quot;, label: &quot;Planned&quot;, value: &quot;22 tasks&quot;, color: &quot;#be123c&quot; },
+      ]}
+    /&gt;
+  ),
+};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Button, ResponsiveGrid } from '@afonsong03/ui';
+import { CartesianChart, ChartTooltip, DonutChart } from '@afonsong03/ui/charts';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Bars</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Bars = () =&gt; (
+  &lt;CartesianChart
+    title=&quot;Delivered and planned&quot;
+    variant=&quot;bar&quot;
+    data={data}
+    series={series}
+    {...labels}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Lines</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Lines = () =&gt; (
+  &lt;CartesianChart title=&quot;Delivery over time&quot; data={data} series={series} {...labels} /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Area And Reference</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const AreaAndReference = () =&gt; (
+  &lt;CartesianChart
+    title=&quot;Cumulative delivery&quot;
+    variant=&quot;area&quot;
+    data={data.map((row, index) =&gt; ({
+      label: row.label,
+      values: {
+        delivered: data.slice(0, index + 1).reduce((sum, item) =&gt; sum + item.values.delivered, 0),
+      },
+    }))}
+    series={[series[0]]}
+    reference={{ value: 90, label: &quot;Target · 90&quot; }}
+    {...labels}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Distribution</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Distribution = () =&gt; (
+  &lt;ResponsiveGrid minColumnWidth=&quot;20rem&quot; equalHeight&gt;
+    {[0.6, 0].map((innerRadius) =&gt; (
+      &lt;DonutChart
+        key={innerRadius}
+        title={innerRadius ? &quot;Work distribution&quot; : &quot;Work distribution · pie&quot;}
+        data={[
+          { key: &quot;design&quot;, label: &quot;Design&quot;, value: 32 },
+          { key: &quot;development&quot;, label: &quot;Development&quot;, value: 48 },
+          { key: &quot;review&quot;, label: &quot;Review&quot;, value: 20 },
+        ]}
+        dataLabel=&quot;Activity&quot;
+        valueLabel=&quot;Hours&quot;
+        dataTableLabel=&quot;View distribution data&quot;
+        emptyLabel=&quot;No distribution data yet&quot;
+        innerRadius={innerRadius}
+        formatValue={(value) =&gt; `${value} h`}
+      /&gt;
+    ))}
+  &lt;/ResponsiveGrid&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Controlled Selection</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const ControlledSelection = () =&gt; &lt;SelectableSeries /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Missing And Signed Values</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const MissingAndSignedValues = () =&gt; (
+  &lt;CartesianChart
+    title=&quot;Corrections and missing observations&quot;
+    variant=&quot;bar&quot;
+    data={[
+      { label: &quot;First&quot;, values: { change: 5 } },
+      { label: &quot;Missing&quot;, values: { change: null } },
+      { label: &quot;Correction&quot;, values: { change: -3 } },
+      { label: &quot;Zero&quot;, values: { change: 0 } },
+    ]}
+    series={[{ key: &quot;change&quot;, label: &quot;Change&quot; }]}
+    {...labels}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Empty And Loading</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const EmptyAndLoading = () =&gt; (
+  &lt;ResponsiveGrid equalHeight&gt;
+    &lt;CartesianChart title=&quot;No observations&quot; data={[]} series={series} {...labels} /&gt;
+    &lt;CartesianChart
+      title=&quot;Loading observations&quot;
+      data={[]}
+      series={series}
+      loading
+      loadingLabel=&quot;Loading observations&quot;
+      {...labels}
+    /&gt;
+  &lt;/ResponsiveGrid&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Tooltip</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Tooltip = () =&gt; (
+  &lt;ChartTooltip
+    label=&quot;Week 1&quot;
+    items={[
+      { key: &quot;delivered&quot;, label: &quot;Delivered&quot;, value: &quot;18 tasks&quot;, color: &quot;#7c3aed&quot; },
+      { key: &quot;planned&quot;, label: &quot;Planned&quot;, value: &quot;22 tasks&quot;, color: &quot;#be123c&quot; },
+    ]}
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
 <article
   
   class="card 
@@ -2141,9 +3234,9 @@ import Typography from '@mui/material/Typography';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Fields</h2>
       <div class="badges">
-        <label for="c-error-0-forms-fields-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-0-forms-fields-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-0-forms-fields-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-error-1-forms-fields-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-1-forms-fields-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-1-forms-fields-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -2155,9 +3248,9 @@ import Typography from '@mui/material/Typography';</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-0-forms-fields-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-0-forms-fields-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-0-forms-fields-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-1-forms-fields-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-1-forms-fields-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-1-forms-fields-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -2341,9 +3434,9 @@ import Typography from '@mui/material/Typography';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Optionaldatefield</h2>
       <div class="badges">
-        <label for="c-error-1-forms-optional-date-field-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-1-forms-optional-date-field-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-1-forms-optional-date-field-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-error-2-forms-optional-date-field-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-2-forms-optional-date-field-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-2-forms-optional-date-field-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -2355,9 +3448,9 @@ import Typography from '@mui/material/Typography';</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-1-forms-optional-date-field-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-1-forms-optional-date-field-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-1-forms-optional-date-field-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-2-forms-optional-date-field-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-2-forms-optional-date-field-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-2-forms-optional-date-field-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -2453,14 +3546,339 @@ export const Calendar: Story = { render: () =&gt; &lt;DateDemo /&gt; };
   
   no-doc-error"
   role="listitem"
+  aria-label="Overview">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Overview</h2>
+      <div class="badges">
+        <label for="c-error-3-cards-overview-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-3-cards-overview-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-3-cards-overview-stories" class="badge ok as-toggle">5 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/stories/Cards.stories.tsx">cards-overview · ./apps/storybook/stories/Cards.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-3-cards-overview-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-3-cards-overview-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-3-cards-overview-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+apps/storybook/stories/Cards.stories.tsx: (13:0)
+&gt; 13 | const meta = {
+     | ^
+
+./apps/storybook/stories/Cards.stories.tsx:
+import type { Meta, StoryObj } from &quot;@storybook/react-vite&quot;;
+import {
+  Button,
+  ChartFrame,
+  ComparisonCard,
+  MetricCard,
+  ProgressCard,
+  ResponsiveGrid,
+  SectionCard,
+  Sparkline,
+} from &quot;@afonsong03/ui&quot;;
+
+const meta = {
+  title: &quot;Cards/Overview&quot;,
+  parameters: {
+    docs: {
+      description: {
+        component:
+          &quot;Generalized from dashboard highlights, month comparisons and budget allocation. Values and labels belong to the consumer; an upward trend is not inherently good or bad. The same cards work for projects, performance or financial summaries.&quot;,
+      },
+    },
+  },
+} satisfies Meta;
+export default meta;
+type Story = StoryObj&lt;typeof meta&gt;;
+export const Metrics: Story = {
+  render: () =&gt; (
+    &lt;ResponsiveGrid equalHeight&gt;
+      &lt;MetricCard
+        title=&quot;Completed projects&quot;
+        subject=&quot;Studio workspace&quot;
+        value=&quot;128&quot;
+        emptyLabel=&quot;No project data yet&quot;
+        context={{ label: &quot;Previous period&quot;, value: &quot;112&quot; }}
+        change={{
+          label: &quot;Compared with previous period&quot;,
+          value: &quot;+14.3%&quot;,
+          direction: &quot;up&quot;,
+          tone: &quot;positive&quot;,
+        }}
+        trend={{ label: &quot;Last six weeks&quot;, values: [12, 15, 11, 24, 29, 37] }}
+      /&gt;
+      &lt;MetricCard
+        title=&quot;Response time&quot;
+        value=&quot;240 ms&quot;
+        emptyLabel=&quot;No response data yet&quot;
+        change={{ label: &quot;Previous release&quot;, value: &quot;−18 ms&quot;, direction: &quot;down&quot;, tone: &quot;positive&quot; }}
+        trend={{ label: &quot;Last six releases&quot;, values: [310, 280, 290, 260, 258, 240] }}
+      /&gt;
+    &lt;/ResponsiveGrid&gt;
+  ),
+};
+export const Comparison: Story = {
+  render: () =&gt; (
+    &lt;ComparisonCard
+      title=&quot;Workspace activity&quot;
+      emptyLabel=&quot;No activity yet&quot;
+      summary=&quot;12 more completed tasks this week&quot;
+      items={[
+        { key: &quot;current&quot;, label: &quot;This week&quot;, value: 42, valueLabel: &quot;42 tasks&quot; },
+        { key: &quot;previous&quot;, label: &quot;Last week&quot;, value: 30, valueLabel: &quot;30 tasks&quot; },
+      ]}
+    /&gt;
+  ),
+};
+export const Progress: Story = {
+  render: () =&gt; (
+    &lt;ResponsiveGrid equalHeight&gt;
+      &lt;ProgressCard
+        title=&quot;Delivery target&quot;
+        value={72}
+        max={100}
+        valueText=&quot;72 of 100 tasks&quot;
+        description=&quot;Current release&quot;
+      /&gt;
+      &lt;ProgressCard
+        title=&quot;Allocated capacity&quot;
+        value={115}
+        max={100}
+        valueText=&quot;115% allocated · 15% above capacity&quot;
+        description=&quot;Over-allocation remains editable&quot;
+      /&gt;
+    &lt;/ResponsiveGrid&gt;
+  ),
+};
+export const SectionsAndSparklines: Story = {
+  render: () =&gt; (
+    &lt;SectionCard
+      title=&quot;Recent activity&quot;
+      actions={
+        &lt;Button variant=&quot;outlined&quot; size=&quot;small&quot;&gt;
+          View activity
+        &lt;/Button&gt;
+      }
+      footer=&quot;Synthetic demonstration data&quot;
+    &gt;
+      &lt;Sparkline label=&quot;Activity over six days&quot; values={[4, 8, 6, 12, 9, 15]} /&gt;
+    &lt;/SectionCard&gt;
+  ),
+};
+export const EmptyAndLoading: Story = {
+  render: () =&gt; (
+    &lt;ResponsiveGrid equalHeight&gt;
+      &lt;MetricCard title=&quot;Project health&quot; value={null} emptyLabel=&quot;No project metrics yet&quot; /&gt;
+      &lt;ChartFrame
+        title=&quot;Activity&quot;
+        state=&quot;loading&quot;
+        emptyLabel=&quot;No activity yet&quot;
+        loadingLabel=&quot;Loading activity&quot;
+      /&gt;
+      &lt;ChartFrame title=&quot;Activity&quot; state=&quot;empty&quot; emptyLabel=&quot;No activity yet&quot; /&gt;
+    &lt;/ResponsiveGrid&gt;
+  ),
+};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import {
+  Button,
+  ChartFrame,
+  ComparisonCard,
+  MetricCard,
+  ProgressCard,
+  ResponsiveGrid,
+  SectionCard,
+  Sparkline,
+} from '@afonsong03/ui';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Metrics</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Metrics = () =&gt; (
+  &lt;ResponsiveGrid equalHeight&gt;
+    &lt;MetricCard
+      title=&quot;Completed projects&quot;
+      subject=&quot;Studio workspace&quot;
+      value=&quot;128&quot;
+      emptyLabel=&quot;No project data yet&quot;
+      context={{ label: &quot;Previous period&quot;, value: &quot;112&quot; }}
+      change={{
+        label: &quot;Compared with previous period&quot;,
+        value: &quot;+14.3%&quot;,
+        direction: &quot;up&quot;,
+        tone: &quot;positive&quot;,
+      }}
+      trend={{ label: &quot;Last six weeks&quot;, values: [12, 15, 11, 24, 29, 37] }}
+    /&gt;
+    &lt;MetricCard
+      title=&quot;Response time&quot;
+      value=&quot;240 ms&quot;
+      emptyLabel=&quot;No response data yet&quot;
+      change={{ label: &quot;Previous release&quot;, value: &quot;−18 ms&quot;, direction: &quot;down&quot;, tone: &quot;positive&quot; }}
+      trend={{ label: &quot;Last six releases&quot;, values: [310, 280, 290, 260, 258, 240] }}
+    /&gt;
+  &lt;/ResponsiveGrid&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Comparison</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Comparison = () =&gt; (
+  &lt;ComparisonCard
+    title=&quot;Workspace activity&quot;
+    emptyLabel=&quot;No activity yet&quot;
+    summary=&quot;12 more completed tasks this week&quot;
+    items={[
+      { key: &quot;current&quot;, label: &quot;This week&quot;, value: 42, valueLabel: &quot;42 tasks&quot; },
+      { key: &quot;previous&quot;, label: &quot;Last week&quot;, value: 30, valueLabel: &quot;30 tasks&quot; },
+    ]}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Progress</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Progress = () =&gt; (
+  &lt;ResponsiveGrid equalHeight&gt;
+    &lt;ProgressCard
+      title=&quot;Delivery target&quot;
+      value={72}
+      max={100}
+      valueText=&quot;72 of 100 tasks&quot;
+      description=&quot;Current release&quot;
+    /&gt;
+    &lt;ProgressCard
+      title=&quot;Allocated capacity&quot;
+      value={115}
+      max={100}
+      valueText=&quot;115% allocated · 15% above capacity&quot;
+      description=&quot;Over-allocation remains editable&quot;
+    /&gt;
+  &lt;/ResponsiveGrid&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Sections And Sparklines</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const SectionsAndSparklines = () =&gt; (
+  &lt;SectionCard
+    title=&quot;Recent activity&quot;
+    actions={
+      &lt;Button variant=&quot;outlined&quot; size=&quot;small&quot;&gt;
+        View activity
+      &lt;/Button&gt;
+    }
+    footer=&quot;Synthetic demonstration data&quot;
+  &gt;
+    &lt;Sparkline label=&quot;Activity over six days&quot; values={[4, 8, 6, 12, 9, 15]} /&gt;
+  &lt;/SectionCard&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Empty And Loading</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const EmptyAndLoading = () =&gt; (
+  &lt;ResponsiveGrid equalHeight&gt;
+    &lt;MetricCard title=&quot;Project health&quot; value={null} emptyLabel=&quot;No project metrics yet&quot; /&gt;
+    &lt;ChartFrame
+      title=&quot;Activity&quot;
+      state=&quot;loading&quot;
+      emptyLabel=&quot;No activity yet&quot;
+      loadingLabel=&quot;Loading activity&quot;
+    /&gt;
+    &lt;ChartFrame title=&quot;Activity&quot; state=&quot;empty&quot; emptyLabel=&quot;No activity yet&quot; /&gt;
+  &lt;/ResponsiveGrid&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
   aria-label="States">
   <div class="head">
     <div class="title">
       <h2><span class="status-dot dot-err"></span> States</h2>
       <div class="badges">
-        <label for="c-error-2-feedback-states-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-2-feedback-states-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-2-feedback-states-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-error-4-feedback-states-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-4-feedback-states-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-4-feedback-states-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -2472,9 +3890,9 @@ export const Calendar: Story = { render: () =&gt; &lt;DateDemo /&gt; };
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-2-feedback-states-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-2-feedback-states-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-2-feedback-states-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-4-feedback-states-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-4-feedback-states-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-4-feedback-states-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -2679,9 +4097,9 @@ import Stack from '@mui/material/Stack';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Themes</h2>
       <div class="badges">
-        <label for="c-error-3-foundations-themes-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-3-foundations-themes-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-3-foundations-themes-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-error-5-foundations-themes-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-5-foundations-themes-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-5-foundations-themes-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -2693,9 +4111,9 @@ import Stack from '@mui/material/Stack';</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-3-foundations-themes-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-3-foundations-themes-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-3-foundations-themes-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-5-foundations-themes-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-5-foundations-themes-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-5-foundations-themes-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -2887,10 +4305,158 @@ import content from &quot;../../../docs/components/button.md?raw&quot;;
   aria-label="Docs">
   <div class="head">
     <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/CartesianChart</h2>
+      <div class="badges">
+        
+        <label for="doc-1-api-cartesianchart-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/CartesianChart.mdx">api-cartesianchart--docs · ./apps/storybook/reference/CartesianChart.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-1-api-cartesianchart-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/cartesian-chart.md?raw&quot;;
+
+&lt;Meta title=&quot;API/CartesianChart&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/ChartFrame</h2>
+      <div class="badges">
+        
+        <label for="doc-2-api-chartframe-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/ChartFrame.mdx">api-chartframe--docs · ./apps/storybook/reference/ChartFrame.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-2-api-chartframe-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/chart-frame.md?raw&quot;;
+
+&lt;Meta title=&quot;API/ChartFrame&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/ChartTooltip</h2>
+      <div class="badges">
+        
+        <label for="doc-3-api-charttooltip-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/ChartTooltip.mdx">api-charttooltip--docs · ./apps/storybook/reference/ChartTooltip.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-3-api-charttooltip-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/chart-tooltip.md?raw&quot;;
+
+&lt;Meta title=&quot;API/ChartTooltip&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/ComparisonCard</h2>
+      <div class="badges">
+        
+        <label for="doc-4-api-comparisoncard-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/ComparisonCard.mdx">api-comparisoncard--docs · ./apps/storybook/reference/ComparisonCard.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-4-api-comparisoncard-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/comparison-card.md?raw&quot;;
+
+&lt;Meta title=&quot;API/ComparisonCard&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
       <h2><span class="status-dot dot-ok"></span> API/DateField</h2>
       <div class="badges">
         
-        <label for="doc-1-api-datefield-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-5-api-datefield-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/DateField.mdx">api-datefield--docs · ./apps/storybook/reference/DateField.mdx</div>
@@ -2899,7 +4465,7 @@ import content from &quot;../../../docs/components/button.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-1-api-datefield-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-5-api-datefield-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2927,7 +4493,7 @@ import content from &quot;../../../docs/components/date-field.md?raw&quot;;
       <h2><span class="status-dot dot-ok"></span> API/Dialog</h2>
       <div class="badges">
         
-        <label for="doc-2-api-dialog-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-6-api-dialog-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/Dialog.mdx">api-dialog--docs · ./apps/storybook/reference/Dialog.mdx</div>
@@ -2936,7 +4502,7 @@ import content from &quot;../../../docs/components/date-field.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-2-api-dialog-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-6-api-dialog-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2961,10 +4527,47 @@ import content from &quot;../../../docs/components/dialog.md?raw&quot;;
   aria-label="Docs">
   <div class="head">
     <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/DonutChart</h2>
+      <div class="badges">
+        
+        <label for="doc-7-api-donutchart-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/DonutChart.mdx">api-donutchart--docs · ./apps/storybook/reference/DonutChart.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-7-api-donutchart-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/donut-chart.md?raw&quot;;
+
+&lt;Meta title=&quot;API/DonutChart&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
       <h2><span class="status-dot dot-ok"></span> API/EmptyState</h2>
       <div class="badges">
         
-        <label for="doc-3-api-emptystate-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-8-api-emptystate-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/EmptyState.mdx">api-emptystate--docs · ./apps/storybook/reference/EmptyState.mdx</div>
@@ -2973,7 +4576,7 @@ import content from &quot;../../../docs/components/dialog.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-3-api-emptystate-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-8-api-emptystate-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3001,7 +4604,7 @@ import content from &quot;../../../docs/components/empty-state.md?raw&quot;;
       <h2><span class="status-dot dot-ok"></span> API/FeedbackProvider</h2>
       <div class="badges">
         
-        <label for="doc-4-api-feedbackprovider-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-9-api-feedbackprovider-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/FeedbackProvider.mdx">api-feedbackprovider--docs · ./apps/storybook/reference/FeedbackProvider.mdx</div>
@@ -3010,7 +4613,7 @@ import content from &quot;../../../docs/components/empty-state.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-4-api-feedbackprovider-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-9-api-feedbackprovider-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3038,7 +4641,7 @@ import content from &quot;../../../docs/components/feedback-provider.md?raw&quot
       <h2><span class="status-dot dot-ok"></span> API/FormActionBar</h2>
       <div class="badges">
         
-        <label for="doc-5-api-formactionbar-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-10-api-formactionbar-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/FormActionBar.mdx">api-formactionbar--docs · ./apps/storybook/reference/FormActionBar.mdx</div>
@@ -3047,7 +4650,7 @@ import content from &quot;../../../docs/components/feedback-provider.md?raw&quot
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-5-api-formactionbar-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-10-api-formactionbar-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3075,7 +4678,7 @@ import content from &quot;../../../docs/components/form-action-bar.md?raw&quot;;
       <h2><span class="status-dot dot-ok"></span> API/IconButton</h2>
       <div class="badges">
         
-        <label for="doc-6-api-iconbutton-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-11-api-iconbutton-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/IconButton.mdx">api-iconbutton--docs · ./apps/storybook/reference/IconButton.mdx</div>
@@ -3084,7 +4687,7 @@ import content from &quot;../../../docs/components/form-action-bar.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-6-api-iconbutton-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-11-api-iconbutton-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3112,7 +4715,7 @@ import content from &quot;../../../docs/components/icon-button.md?raw&quot;;
       <h2><span class="status-dot dot-ok"></span> API/InfoHint</h2>
       <div class="badges">
         
-        <label for="doc-7-api-infohint-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-12-api-infohint-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/InfoHint.mdx">api-infohint--docs · ./apps/storybook/reference/InfoHint.mdx</div>
@@ -3121,7 +4724,7 @@ import content from &quot;../../../docs/components/icon-button.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-7-api-infohint-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-12-api-infohint-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3149,7 +4752,7 @@ import content from &quot;../../../docs/components/info-hint.md?raw&quot;;
       <h2><span class="status-dot dot-ok"></span> API/IntegerField</h2>
       <div class="badges">
         
-        <label for="doc-8-api-integerfield-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-13-api-integerfield-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/IntegerField.mdx">api-integerfield--docs · ./apps/storybook/reference/IntegerField.mdx</div>
@@ -3158,7 +4761,7 @@ import content from &quot;../../../docs/components/info-hint.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-8-api-integerfield-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-13-api-integerfield-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3186,7 +4789,7 @@ import content from &quot;../../../docs/components/integer-field.md?raw&quot;;
       <h2><span class="status-dot dot-ok"></span> Start here/Welcome</h2>
       <div class="badges">
         
-        <label for="doc-9-start-here-welcome-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-14-start-here-welcome-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/Introduction.mdx">start-here-welcome--docs · ./apps/storybook/reference/Introduction.mdx</div>
@@ -3195,7 +4798,7 @@ import content from &quot;../../../docs/components/integer-field.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-9-start-here-welcome-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-14-start-here-welcome-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3223,7 +4826,7 @@ import content from &quot;../../../docs/catalogue.md?raw&quot;;
       <h2><span class="status-dot dot-ok"></span> API/LoadingState</h2>
       <div class="badges">
         
-        <label for="doc-10-api-loadingstate-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-15-api-loadingstate-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/LoadingState.mdx">api-loadingstate--docs · ./apps/storybook/reference/LoadingState.mdx</div>
@@ -3232,7 +4835,7 @@ import content from &quot;../../../docs/catalogue.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-10-api-loadingstate-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-15-api-loadingstate-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3257,10 +4860,47 @@ import content from &quot;../../../docs/components/loading-state.md?raw&quot;;
   aria-label="Docs">
   <div class="head">
     <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/MetricCard</h2>
+      <div class="badges">
+        
+        <label for="doc-16-api-metriccard-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/MetricCard.mdx">api-metriccard--docs · ./apps/storybook/reference/MetricCard.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-16-api-metriccard-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/metric-card.md?raw&quot;;
+
+&lt;Meta title=&quot;API/MetricCard&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
       <h2><span class="status-dot dot-ok"></span> API/MoneyField</h2>
       <div class="badges">
         
-        <label for="doc-11-api-moneyfield-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-17-api-moneyfield-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/MoneyField.mdx">api-moneyfield--docs · ./apps/storybook/reference/MoneyField.mdx</div>
@@ -3269,7 +4909,7 @@ import content from &quot;../../../docs/components/loading-state.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-11-api-moneyfield-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-17-api-moneyfield-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3297,7 +4937,7 @@ import content from &quot;../../../docs/components/money-field.md?raw&quot;;
       <h2><span class="status-dot dot-ok"></span> API/NumericField</h2>
       <div class="badges">
         
-        <label for="doc-12-api-numericfield-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-18-api-numericfield-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/NumericField.mdx">api-numericfield--docs · ./apps/storybook/reference/NumericField.mdx</div>
@@ -3306,7 +4946,7 @@ import content from &quot;../../../docs/components/money-field.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-12-api-numericfield-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-18-api-numericfield-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3331,10 +4971,47 @@ import content from &quot;../../../docs/components/numeric-field.md?raw&quot;;
   aria-label="Docs">
   <div class="head">
     <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/ProgressCard</h2>
+      <div class="badges">
+        
+        <label for="doc-19-api-progresscard-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/ProgressCard.mdx">api-progresscard--docs · ./apps/storybook/reference/ProgressCard.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-19-api-progresscard-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/progress-card.md?raw&quot;;
+
+&lt;Meta title=&quot;API/ProgressCard&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
       <h2><span class="status-dot dot-ok"></span> API/ResponsiveGrid</h2>
       <div class="badges">
         
-        <label for="doc-13-api-responsivegrid-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-20-api-responsivegrid-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/ResponsiveGrid.mdx">api-responsivegrid--docs · ./apps/storybook/reference/ResponsiveGrid.mdx</div>
@@ -3343,7 +5020,7 @@ import content from &quot;../../../docs/components/numeric-field.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-13-api-responsivegrid-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-20-api-responsivegrid-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3368,10 +5045,84 @@ import content from &quot;../../../docs/components/responsive-grid.md?raw&quot;;
   aria-label="Docs">
   <div class="head">
     <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/SectionCard</h2>
+      <div class="badges">
+        
+        <label for="doc-21-api-sectioncard-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/SectionCard.mdx">api-sectioncard--docs · ./apps/storybook/reference/SectionCard.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-21-api-sectioncard-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/section-card.md?raw&quot;;
+
+&lt;Meta title=&quot;API/SectionCard&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/Sparkline</h2>
+      <div class="badges">
+        
+        <label for="doc-22-api-sparkline-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/Sparkline.mdx">api-sparkline--docs · ./apps/storybook/reference/Sparkline.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-22-api-sparkline-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/sparkline.md?raw&quot;;
+
+&lt;Meta title=&quot;API/Sparkline&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
       <h2><span class="status-dot dot-ok"></span> API/Surface</h2>
       <div class="badges">
         
-        <label for="doc-14-api-surface-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-23-api-surface-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/Surface.mdx">api-surface--docs · ./apps/storybook/reference/Surface.mdx</div>
@@ -3380,7 +5131,7 @@ import content from &quot;../../../docs/components/responsive-grid.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-14-api-surface-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-23-api-surface-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3408,7 +5159,7 @@ import content from &quot;../../../docs/components/surface.md?raw&quot;;
       <h2><span class="status-dot dot-ok"></span> API/TaskFeedback</h2>
       <div class="badges">
         
-        <label for="doc-15-api-taskfeedback-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-24-api-taskfeedback-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/TaskFeedback.mdx">api-taskfeedback--docs · ./apps/storybook/reference/TaskFeedback.mdx</div>
@@ -3417,7 +5168,7 @@ import content from &quot;../../../docs/components/surface.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-15-api-taskfeedback-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-24-api-taskfeedback-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3445,7 +5196,7 @@ import content from &quot;../../../docs/components/task-feedback.md?raw&quot;;
       <h2><span class="status-dot dot-ok"></span> API/TextField</h2>
       <div class="badges">
         
-        <label for="doc-16-api-textfield-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-25-api-textfield-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/TextField.mdx">api-textfield--docs · ./apps/storybook/reference/TextField.mdx</div>
@@ -3454,7 +5205,7 @@ import content from &quot;../../../docs/components/task-feedback.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-16-api-textfield-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-25-api-textfield-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3482,7 +5233,7 @@ import content from &quot;../../../docs/components/text-field.md?raw&quot;;
       <h2><span class="status-dot dot-ok"></span> API/UIProvider</h2>
       <div class="badges">
         
-        <label for="doc-17-api-uiprovider-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-26-api-uiprovider-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/UIProvider.mdx">api-uiprovider--docs · ./apps/storybook/reference/UIProvider.mdx</div>
@@ -3491,7 +5242,7 @@ import content from &quot;../../../docs/components/text-field.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-17-api-uiprovider-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-26-api-uiprovider-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3519,7 +5270,7 @@ import content from &quot;../../../docs/components/uiprovider.md?raw&quot;;
       <h2><span class="status-dot dot-ok"></span> API/Utilities and tokens</h2>
       <div class="badges">
         
-        <label for="doc-18-api-utilities-and-tokens-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-27-api-utilities-and-tokens-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/Utilities.mdx">api-utilities-and-tokens--docs · ./apps/storybook/reference/Utilities.mdx</div>
@@ -3528,7 +5279,7 @@ import content from &quot;../../../docs/components/uiprovider.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-18-api-utilities-and-tokens-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-27-api-utilities-and-tokens-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3556,7 +5307,7 @@ import content from &quot;../../../docs/utilities.md?raw&quot;;
       <h2><span class="status-dot dot-ok"></span> API/createUITheme</h2>
       <div class="badges">
         
-        <label for="doc-19-api-createuitheme-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-28-api-createuitheme-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/createUITheme.mdx">api-createuitheme--docs · ./apps/storybook/reference/createUITheme.mdx</div>
@@ -3565,7 +5316,7 @@ import content from &quot;../../../docs/utilities.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-19-api-createuitheme-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-28-api-createuitheme-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     

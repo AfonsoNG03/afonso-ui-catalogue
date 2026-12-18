@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-sparkline--docs": {
+      "id": "api-sparkline--docs",
+      "name": "api-sparkline--docs",
+      "docs": {
+        "api-sparkline--docs": {
+          "id": "api-sparkline--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/Sparkline.mdx",
+          "title": "API/Sparkline",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/sparkline.md?raw\";\n\n<Meta title=\"API/Sparkline\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

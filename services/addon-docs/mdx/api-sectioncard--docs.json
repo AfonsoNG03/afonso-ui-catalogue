@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-sectioncard--docs": {
+      "id": "api-sectioncard--docs",
+      "name": "api-sectioncard--docs",
+      "docs": {
+        "api-sectioncard--docs": {
+          "id": "api-sectioncard--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/SectionCard.mdx",
+          "title": "API/SectionCard",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/section-card.md?raw\";\n\n<Meta title=\"API/SectionCard\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}
