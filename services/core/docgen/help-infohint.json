@@ -10,6 +10,25 @@
         "exportName": "InfoHint",
         "filePath": "packages/ui/dist/index.js",
         "props": {
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "InfoHintProps",
+              "fileName": "packages/ui/dist/components/InfoHint.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "InfoHintProps",
+                "fileName": "packages/ui/dist/components/InfoHint.d.ts"
+              }
+            ]
+          },
           "label": {
             "name": "label",
             "required": true,
@@ -104,6 +123,19 @@
         }
       },
       "argTypes": {
+        "aria-label": {
+          "name": "aria-label",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
         "label": {
           "name": "label",
           "description": "",
