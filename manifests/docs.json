@@ -209,6 +209,14 @@
       },
       "title": "API/TextField"
     },
+    "api-uimessageprovider--docs": {
+      "id": "api-uimessageprovider--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-uimessageprovider--docs.json#/components/api-uimessageprovider--docs/docs/api-uimessageprovider--docs"
+      },
+      "title": "API/UIMessageProvider"
+    },
     "api-uiprovider--docs": {
       "id": "api-uiprovider--docs",
       "name": "Docs",
@@ -224,6 +232,14 @@
         "$ref": "../services/addon-docs/mdx/api-utilities-and-tokens--docs.json#/components/api-utilities-and-tokens--docs/docs/api-utilities-and-tokens--docs"
       },
       "title": "API/Utilities and tokens"
+    },
+    "api-validatedtextfield--docs": {
+      "id": "api-validatedtextfield--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-validatedtextfield--docs.json#/components/api-validatedtextfield--docs/docs/api-validatedtextfield--docs"
+      },
+      "title": "API/ValidatedTextField"
     },
     "api-createuitheme--docs": {
       "id": "api-createuitheme--docs",

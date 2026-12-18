@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-uimessageprovider--docs": {
+      "id": "api-uimessageprovider--docs",
+      "name": "api-uimessageprovider--docs",
+      "docs": {
+        "api-uimessageprovider--docs": {
+          "id": "api-uimessageprovider--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/UIMessageProvider.mdx",
+          "title": "API/UIMessageProvider",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/uimessage-provider.md?raw\";\n\n<Meta title=\"API/UIMessageProvider\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

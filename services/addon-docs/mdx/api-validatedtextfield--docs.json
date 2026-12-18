@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-validatedtextfield--docs": {
+      "id": "api-validatedtextfield--docs",
+      "name": "api-validatedtextfield--docs",
+      "docs": {
+        "api-validatedtextfield--docs": {
+          "id": "api-validatedtextfield--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/ValidatedTextField.mdx",
+          "title": "API/ValidatedTextField",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/validated-text-field.md?raw\";\n\n<Meta title=\"API/ValidatedTextField\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

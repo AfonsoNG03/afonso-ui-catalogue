@@ -4,8 +4,16 @@
       "id": "foundations-themes",
       "name": "Themes",
       "path": "./apps/storybook/stories/Theme.stories.tsx",
-      "import": "import { Button, InfoHint, ResponsiveGrid, Surface, UIProvider } from '@afonsong03/ui';\nimport Stack from '@mui/material/Stack';\nimport Typography from '@mui/material/Typography';",
+      "import": "import {\n  Button,\n  InfoHint,\n  LoadingState,\n  ResponsiveGrid,\n  Surface,\n  TextField,\n  UIMessageProvider,\n  UIProvider,\n} from '@afonsong03/ui';\nimport Stack from '@mui/material/Stack';\nimport Typography from '@mui/material/Typography';",
       "stories": {
+        "foundations-themes--messages-without-theme": {
+          "id": "foundations-themes--messages-without-theme",
+          "name": "Messages Without Theme",
+          "snippet": "const MessagesWithoutTheme = () => <MessageDemo />;",
+          "template": [
+            "const MessagesWithoutTheme = () => <MessageDemo />;"
+          ]
+        },
         "foundations-themes--two-brands": {
           "id": "foundations-themes--two-brands",
           "name": "Two Brands",

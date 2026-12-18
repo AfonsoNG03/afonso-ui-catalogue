@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">6/9 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">9/9 infos</a><span class="filter-pill ok" aria-disabled="true">30 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">29 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">6/9 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">9/9 infos</a><span class="filter-pill ok" aria-disabled="true">32 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">31 docs ok</a></div>
   </div>
 </header>
 <main>
@@ -1666,7 +1666,7 @@ import Typography from '@mui/material/Typography';</code></pre>
       <div class="badges">
         <label for="c-3-forms-fields-err" class="badge err as-toggle">API error</label>
         <label for="c-3-forms-fields-info" class="badge info as-toggle">1 info</label>
-        <label for="c-3-forms-fields-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-3-forms-fields-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -1692,8 +1692,8 @@ import Typography from '@mui/material/Typography';</code></pre>
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-apps/storybook/stories/Fields.stories.tsx: (14:0)
-&gt; 14 | const meta = {
+apps/storybook/stories/Fields.stories.tsx: (15:0)
+&gt; 15 | const meta = {
      | ^
 
 ./apps/storybook/stories/Fields.stories.tsx:
@@ -1708,6 +1708,7 @@ import {
   FormActionBar,
   Surface,
   isNumericValid,
+  ValidatedTextField,
 } from &quot;@afonsong03/ui&quot;;
 
 const meta = {
@@ -1723,6 +1724,54 @@ const meta = {
 } satisfies Meta;
 export default meta;
 type Story = StoryObj&lt;typeof meta&gt;;
+function DomainValidatedForm() {
+  const [reference, setReference] = useState(&quot;&quot;);
+  const [amount, setAmount] = useState(&quot;&quot;);
+  const [saved, setSaved] = useState(false);
+  const error = reference.includes(&quot; &quot;) ? &quot;Use a reference without spaces.&quot; : undefined;
+  const valid = reference.length &gt; 0 &amp;&amp; !error &amp;&amp; isNumericValid(amount, { required: true });
+  return (
+    &lt;Surface
+      component=&quot;form&quot;
+      aria-label=&quot;Domain validation example&quot;
+      sx={{ maxWidth: 560 }}
+      onSubmit={(event) =&gt; {
+        event.preventDefault();
+        if (valid) setSaved(true);
+      }}
+    &gt;
+      &lt;Stack spacing={2}&gt;
+        &lt;ValidatedTextField
+          label=&quot;Reference&quot;
+          required
+          value={reference}
+          onValueChange={(value) =&gt; {
+            setReference(value);
+            setSaved(false);
+          }}
+          errorText={error}
+          placeholder=&quot;REF-001&quot;
+        /&gt;
+        &lt;MoneyField
+          label=&quot;Amount&quot;
+          required
+          currency=&quot;EUR&quot;
+          value={amount}
+          onValueChange={(value) =&gt; {
+            setAmount(value);
+            setSaved(false);
+          }}
+          placeholder=&quot;12,50&quot;
+        /&gt;
+        &lt;FormActionBar primaryLabel=&quot;Save example&quot; pendingLabel=&quot;Saving&quot; disabled={!valid} /&gt;
+        {saved &amp;&amp; (
+          &lt;Typography role=&quot;status&quot;&gt;The example passed local and submit validation.&lt;/Typography&gt;
+        )}
+      &lt;/Stack&gt;
+    &lt;/Surface&gt;
+  );
+}
+export const DomainValidation: Story = { render: () =&gt; &lt;DomainValidatedForm /&gt; };
 function ValidatedForm() {
   const [amount, setAmount] = useState(&quot;&quot;);
   const [name, setName] = useState(&quot;&quot;);
@@ -1818,12 +1867,29 @@ export const CurrenciesAndBounds: Story = { render: () =&gt; &lt;CurrenciesDemo 
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { FormActionBar, IntegerField, MoneyField, Surface, TextField } from '@afonsong03/ui';
+                <pre><code>import {
+  FormActionBar,
+  IntegerField,
+  MoneyField,
+  Surface,
+  TextField,
+  ValidatedTextField,
+} from '@afonsong03/ui';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';</code></pre>
               </div>
           
           
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Domain Validation</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const DomainValidation = () =&gt; &lt;DomainValidatedForm /&gt;;</code></pre>
+              
+            </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Validation</span>
@@ -2669,7 +2735,7 @@ import Stack from '@mui/material/Stack';</code></pre>
       <div class="badges">
         <label for="c-8-foundations-themes-err" class="badge err as-toggle">API error</label>
         <label for="c-8-foundations-themes-info" class="badge info as-toggle">1 info</label>
-        <label for="c-8-foundations-themes-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-8-foundations-themes-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -2695,15 +2761,25 @@ import Stack from '@mui/material/Stack';</code></pre>
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-apps/storybook/stories/Theme.stories.tsx: (6:0)
-&gt; 6 | const meta = {
-    | ^
+apps/storybook/stories/Theme.stories.tsx: (16:0)
+&gt; 16 | const meta = {
+     | ^
 
 ./apps/storybook/stories/Theme.stories.tsx:
 import type { Meta, StoryObj } from &quot;@storybook/react-vite&quot;;
+import { useState } from &quot;react&quot;;
 import Stack from &quot;@mui/material/Stack&quot;;
 import Typography from &quot;@mui/material/Typography&quot;;
-import { Button, UIProvider, Surface, ResponsiveGrid, InfoHint } from &quot;@afonsong03/ui&quot;;
+import {
+  Button,
+  UIProvider,
+  Surface,
+  ResponsiveGrid,
+  InfoHint,
+  UIMessageProvider,
+  LoadingState,
+  TextField,
+} from &quot;@afonsong03/ui&quot;;
 
 const meta = {
   title: &quot;Foundations/Themes&quot;,
@@ -2718,6 +2794,21 @@ const meta = {
 } satisfies Meta;
 export default meta;
 type Story = StoryObj&lt;typeof meta&gt;;
+function MessageDemo() {
+  const [locale, setLocale] = useState(&quot;en&quot;);
+  return (
+    &lt;Stack spacing={2} sx={{ maxWidth: 560 }}&gt;
+      &lt;Button onClick={() =&gt; setLocale(locale === &quot;en&quot; ? &quot;pt-PT&quot; : &quot;en&quot;)}&gt;
+        Switch messages: {locale}
+      &lt;/Button&gt;
+      &lt;TextField label=&quot;Preserved draft&quot; placeholder=&quot;Type before switching&quot; /&gt;
+      &lt;UIMessageProvider locale={locale}&gt;
+        &lt;LoadingState variant=&quot;surface&quot; /&gt;
+      &lt;/UIMessageProvider&gt;
+    &lt;/Stack&gt;
+  );
+}
+export const MessagesWithoutTheme: Story = { render: () =&gt; &lt;MessageDemo /&gt; };
 export const TwoBrands: Story = {
   render: () =&gt; (
     &lt;ResponsiveGrid equalHeight&gt;
@@ -2774,12 +2865,31 @@ export const TwoBrands: Story = {
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { Button, InfoHint, ResponsiveGrid, Surface, UIProvider } from '@afonsong03/ui';
+                <pre><code>import {
+  Button,
+  InfoHint,
+  LoadingState,
+  ResponsiveGrid,
+  Surface,
+  TextField,
+  UIMessageProvider,
+  UIProvider,
+} from '@afonsong03/ui';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';</code></pre>
               </div>
           
           
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Messages Without Theme</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const MessagesWithoutTheme = () =&gt; &lt;MessageDemo /&gt;;</code></pre>
+              
+            </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Two Brands</span>
@@ -3238,7 +3348,7 @@ import { CartesianChart, ChartTooltip, DonutChart } from '@afonsong03/ui/charts'
       <div class="badges">
         <label for="c-error-1-forms-fields-err" class="badge err as-toggle">API error</label>
         <label for="c-error-1-forms-fields-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-1-forms-fields-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-error-1-forms-fields-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -3264,8 +3374,8 @@ import { CartesianChart, ChartTooltip, DonutChart } from '@afonsong03/ui/charts'
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-apps/storybook/stories/Fields.stories.tsx: (14:0)
-&gt; 14 | const meta = {
+apps/storybook/stories/Fields.stories.tsx: (15:0)
+&gt; 15 | const meta = {
      | ^
 
 ./apps/storybook/stories/Fields.stories.tsx:
@@ -3280,6 +3390,7 @@ import {
   FormActionBar,
   Surface,
   isNumericValid,
+  ValidatedTextField,
 } from &quot;@afonsong03/ui&quot;;
 
 const meta = {
@@ -3295,6 +3406,54 @@ const meta = {
 } satisfies Meta;
 export default meta;
 type Story = StoryObj&lt;typeof meta&gt;;
+function DomainValidatedForm() {
+  const [reference, setReference] = useState(&quot;&quot;);
+  const [amount, setAmount] = useState(&quot;&quot;);
+  const [saved, setSaved] = useState(false);
+  const error = reference.includes(&quot; &quot;) ? &quot;Use a reference without spaces.&quot; : undefined;
+  const valid = reference.length &gt; 0 &amp;&amp; !error &amp;&amp; isNumericValid(amount, { required: true });
+  return (
+    &lt;Surface
+      component=&quot;form&quot;
+      aria-label=&quot;Domain validation example&quot;
+      sx={{ maxWidth: 560 }}
+      onSubmit={(event) =&gt; {
+        event.preventDefault();
+        if (valid) setSaved(true);
+      }}
+    &gt;
+      &lt;Stack spacing={2}&gt;
+        &lt;ValidatedTextField
+          label=&quot;Reference&quot;
+          required
+          value={reference}
+          onValueChange={(value) =&gt; {
+            setReference(value);
+            setSaved(false);
+          }}
+          errorText={error}
+          placeholder=&quot;REF-001&quot;
+        /&gt;
+        &lt;MoneyField
+          label=&quot;Amount&quot;
+          required
+          currency=&quot;EUR&quot;
+          value={amount}
+          onValueChange={(value) =&gt; {
+            setAmount(value);
+            setSaved(false);
+          }}
+          placeholder=&quot;12,50&quot;
+        /&gt;
+        &lt;FormActionBar primaryLabel=&quot;Save example&quot; pendingLabel=&quot;Saving&quot; disabled={!valid} /&gt;
+        {saved &amp;&amp; (
+          &lt;Typography role=&quot;status&quot;&gt;The example passed local and submit validation.&lt;/Typography&gt;
+        )}
+      &lt;/Stack&gt;
+    &lt;/Surface&gt;
+  );
+}
+export const DomainValidation: Story = { render: () =&gt; &lt;DomainValidatedForm /&gt; };
 function ValidatedForm() {
   const [amount, setAmount] = useState(&quot;&quot;);
   const [name, setName] = useState(&quot;&quot;);
@@ -3390,12 +3549,29 @@ export const CurrenciesAndBounds: Story = { render: () =&gt; &lt;CurrenciesDemo 
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { FormActionBar, IntegerField, MoneyField, Surface, TextField } from '@afonsong03/ui';
+                <pre><code>import {
+  FormActionBar,
+  IntegerField,
+  MoneyField,
+  Surface,
+  TextField,
+  ValidatedTextField,
+} from '@afonsong03/ui';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';</code></pre>
               </div>
           
           
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Domain Validation</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const DomainValidation = () =&gt; &lt;DomainValidatedForm /&gt;;</code></pre>
+              
+            </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Validation</span>
@@ -4101,7 +4277,7 @@ import Stack from '@mui/material/Stack';</code></pre>
       <div class="badges">
         <label for="c-error-5-foundations-themes-err" class="badge err as-toggle">API error</label>
         <label for="c-error-5-foundations-themes-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-5-foundations-themes-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-error-5-foundations-themes-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -4127,15 +4303,25 @@ import Stack from '@mui/material/Stack';</code></pre>
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-apps/storybook/stories/Theme.stories.tsx: (6:0)
-&gt; 6 | const meta = {
-    | ^
+apps/storybook/stories/Theme.stories.tsx: (16:0)
+&gt; 16 | const meta = {
+     | ^
 
 ./apps/storybook/stories/Theme.stories.tsx:
 import type { Meta, StoryObj } from &quot;@storybook/react-vite&quot;;
+import { useState } from &quot;react&quot;;
 import Stack from &quot;@mui/material/Stack&quot;;
 import Typography from &quot;@mui/material/Typography&quot;;
-import { Button, UIProvider, Surface, ResponsiveGrid, InfoHint } from &quot;@afonsong03/ui&quot;;
+import {
+  Button,
+  UIProvider,
+  Surface,
+  ResponsiveGrid,
+  InfoHint,
+  UIMessageProvider,
+  LoadingState,
+  TextField,
+} from &quot;@afonsong03/ui&quot;;
 
 const meta = {
   title: &quot;Foundations/Themes&quot;,
@@ -4150,6 +4336,21 @@ const meta = {
 } satisfies Meta;
 export default meta;
 type Story = StoryObj&lt;typeof meta&gt;;
+function MessageDemo() {
+  const [locale, setLocale] = useState(&quot;en&quot;);
+  return (
+    &lt;Stack spacing={2} sx={{ maxWidth: 560 }}&gt;
+      &lt;Button onClick={() =&gt; setLocale(locale === &quot;en&quot; ? &quot;pt-PT&quot; : &quot;en&quot;)}&gt;
+        Switch messages: {locale}
+      &lt;/Button&gt;
+      &lt;TextField label=&quot;Preserved draft&quot; placeholder=&quot;Type before switching&quot; /&gt;
+      &lt;UIMessageProvider locale={locale}&gt;
+        &lt;LoadingState variant=&quot;surface&quot; /&gt;
+      &lt;/UIMessageProvider&gt;
+    &lt;/Stack&gt;
+  );
+}
+export const MessagesWithoutTheme: Story = { render: () =&gt; &lt;MessageDemo /&gt; };
 export const TwoBrands: Story = {
   render: () =&gt; (
     &lt;ResponsiveGrid equalHeight&gt;
@@ -4206,12 +4407,31 @@ export const TwoBrands: Story = {
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { Button, InfoHint, ResponsiveGrid, Surface, UIProvider } from '@afonsong03/ui';
+                <pre><code>import {
+  Button,
+  InfoHint,
+  LoadingState,
+  ResponsiveGrid,
+  Surface,
+  TextField,
+  UIMessageProvider,
+  UIProvider,
+} from '@afonsong03/ui';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';</code></pre>
               </div>
           
           
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Messages Without Theme</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const MessagesWithoutTheme = () =&gt; &lt;MessageDemo /&gt;;</code></pre>
+              
+            </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Two Brands</span>
@@ -5232,10 +5452,47 @@ import content from &quot;../../../docs/components/text-field.md?raw&quot;;
   aria-label="Docs">
   <div class="head">
     <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/UIMessageProvider</h2>
+      <div class="badges">
+        
+        <label for="doc-26-api-uimessageprovider-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/UIMessageProvider.mdx">api-uimessageprovider--docs · ./apps/storybook/reference/UIMessageProvider.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-26-api-uimessageprovider-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/uimessage-provider.md?raw&quot;;
+
+&lt;Meta title=&quot;API/UIMessageProvider&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
       <h2><span class="status-dot dot-ok"></span> API/UIProvider</h2>
       <div class="badges">
         
-        <label for="doc-26-api-uiprovider-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-27-api-uiprovider-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/UIProvider.mdx">api-uiprovider--docs · ./apps/storybook/reference/UIProvider.mdx</div>
@@ -5244,7 +5501,7 @@ import content from &quot;../../../docs/components/text-field.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-26-api-uiprovider-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-27-api-uiprovider-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5272,7 +5529,7 @@ import content from &quot;../../../docs/components/uiprovider.md?raw&quot;;
       <h2><span class="status-dot dot-ok"></span> API/Utilities and tokens</h2>
       <div class="badges">
         
-        <label for="doc-27-api-utilities-and-tokens-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-28-api-utilities-and-tokens-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/Utilities.mdx">api-utilities-and-tokens--docs · ./apps/storybook/reference/Utilities.mdx</div>
@@ -5281,7 +5538,7 @@ import content from &quot;../../../docs/components/uiprovider.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-27-api-utilities-and-tokens-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-28-api-utilities-and-tokens-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5306,10 +5563,47 @@ import content from &quot;../../../docs/utilities.md?raw&quot;;
   aria-label="Docs">
   <div class="head">
     <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/ValidatedTextField</h2>
+      <div class="badges">
+        
+        <label for="doc-29-api-validatedtextfield-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/ValidatedTextField.mdx">api-validatedtextfield--docs · ./apps/storybook/reference/ValidatedTextField.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-29-api-validatedtextfield-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/validated-text-field.md?raw&quot;;
+
+&lt;Meta title=&quot;API/ValidatedTextField&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
       <h2><span class="status-dot dot-ok"></span> API/createUITheme</h2>
       <div class="badges">
         
-        <label for="doc-28-api-createuitheme-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-30-api-createuitheme-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/createUITheme.mdx">api-createuitheme--docs · ./apps/storybook/reference/createUITheme.mdx</div>
@@ -5318,7 +5612,7 @@ import content from &quot;../../../docs/utilities.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-28-api-createuitheme-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-30-api-createuitheme-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     

@@ -4,8 +4,16 @@
       "id": "forms-fields",
       "name": "Fields",
       "path": "./apps/storybook/stories/Fields.stories.tsx",
-      "import": "import { FormActionBar, IntegerField, MoneyField, Surface, TextField } from '@afonsong03/ui';\nimport Stack from '@mui/material/Stack';\nimport Typography from '@mui/material/Typography';",
+      "import": "import {\n  FormActionBar,\n  IntegerField,\n  MoneyField,\n  Surface,\n  TextField,\n  ValidatedTextField,\n} from '@afonsong03/ui';\nimport Stack from '@mui/material/Stack';\nimport Typography from '@mui/material/Typography';",
       "stories": {
+        "forms-fields--domain-validation": {
+          "id": "forms-fields--domain-validation",
+          "name": "Domain Validation",
+          "snippet": "const DomainValidation = () => <DomainValidatedForm />;",
+          "template": [
+            "const DomainValidation = () => <DomainValidatedForm />;"
+          ]
+        },
         "forms-fields--validation": {
           "id": "forms-fields--validation",
           "name": "Validation",
