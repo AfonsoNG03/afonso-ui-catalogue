@@ -1,0 +1,21 @@
+{
+  "components": {
+    "foundations-themes": {
+      "id": "foundations-themes",
+      "name": "Themes",
+      "path": "./apps/storybook/stories/Theme.stories.tsx",
+      "import": "import { Button, InfoHint, ResponsiveGrid, Surface, UIProvider } from '@afonsong03/ui';\nimport Stack from '@mui/material/Stack';\nimport Typography from '@mui/material/Typography';",
+      "stories": {
+        "foundations-themes--two-brands": {
+          "id": "foundations-themes--two-brands",
+          "name": "Two Brands",
+          "snippet": "const TwoBrands = () => (\n  <ResponsiveGrid equalHeight>\n    {([\"violet\", \"ocean\"] as const).map((brand) => (\n      <UIProvider key={brand} brand={brand} mode=\"light\">\n        <Surface>\n          <Stack spacing={2}>\n            <Typography variant=\"h5\">\n              {brand === \"violet\" ? \"Violet studio\" : \"Ocean workspace\"}\n            </Typography>\n            <Typography color=\"text.secondary\">\n              The same components with a different identity.\n            </Typography>\n            <Stack\n              direction=\"row\"\n              spacing={1}\n              useFlexGap\n              sx={{ flexWrap: \"wrap\", alignItems: \"center\" }}\n            >\n              <Button variant=\"contained\">Continue</Button>\n              <Button variant=\"outlined\" color=\"secondary\">\n                Details\n              </Button>\n              <InfoHint\n                label=\"branding\"\n                text=\"Configure semantic tokens instead of copying components.\"\n              />\n            </Stack>\n          </Stack>\n        </Surface>\n      </UIProvider>\n    ))}\n  </ResponsiveGrid>\n);",
+          "template": [
+            "const TwoBrands = () => (\n  <ResponsiveGrid equalHeight>\n    {([\"violet\", \"ocean\"] as const).map((brand) => (\n      <UIProvider key={brand} brand={brand} mode=\"light\">\n        <Surface>\n          <Stack spacing={2}>\n            <Typography variant=\"h5\">\n              {brand === \"violet\" ? \"Violet studio\" : \"Ocean workspace\"}\n            </Typography>\n            <Typography color=\"text.secondary\">\n              The same components with a different identity.\n            </Typography>\n            <Stack\n              direction=\"row\"\n              spacing={1}\n              useFlexGap\n              sx={{ flexWrap: \"wrap\", alignItems: \"center\" }}\n            >\n              <Button variant=\"contained\">Continue</Button>\n              <Button variant=\"outlined\" color=\"secondary\">\n                Details\n              </Button>\n              <InfoHint\n                label=\"branding\"\n                text=\"Configure semantic tokens instead of copying components.\"\n              />\n            </Stack>\n          </Stack>\n        </Surface>\n      </UIProvider>\n    ))}\n  </ResponsiveGrid>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

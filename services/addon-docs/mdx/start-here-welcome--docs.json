@@ -1,0 +1,17 @@
+{
+  "components": {
+    "start-here-welcome--docs": {
+      "id": "start-here-welcome--docs",
+      "name": "start-here-welcome--docs",
+      "docs": {
+        "start-here-welcome--docs": {
+          "id": "start-here-welcome--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/Introduction.mdx",
+          "title": "Start here/Welcome",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/catalogue.md?raw\";\n\n<Meta title=\"Start here/Welcome\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

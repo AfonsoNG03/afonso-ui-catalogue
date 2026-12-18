@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-emptystate--docs": {
+      "id": "api-emptystate--docs",
+      "name": "api-emptystate--docs",
+      "docs": {
+        "api-emptystate--docs": {
+          "id": "api-emptystate--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/EmptyState.mdx",
+          "title": "API/EmptyState",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/empty-state.md?raw\";\n\n<Meta title=\"API/EmptyState\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

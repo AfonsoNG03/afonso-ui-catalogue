@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-loadingstate--docs": {
+      "id": "api-loadingstate--docs",
+      "name": "api-loadingstate--docs",
+      "docs": {
+        "api-loadingstate--docs": {
+          "id": "api-loadingstate--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/LoadingState.mdx",
+          "title": "API/LoadingState",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/loading-state.md?raw\";\n\n<Meta title=\"API/LoadingState\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-datefield--docs": {
+      "id": "api-datefield--docs",
+      "name": "api-datefield--docs",
+      "docs": {
+        "api-datefield--docs": {
+          "id": "api-datefield--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/DateField.mdx",
+          "title": "API/DateField",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/date-field.md?raw\";\n\n<Meta title=\"API/DateField\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

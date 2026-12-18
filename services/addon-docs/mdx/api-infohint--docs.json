@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-infohint--docs": {
+      "id": "api-infohint--docs",
+      "name": "api-infohint--docs",
+      "docs": {
+        "api-infohint--docs": {
+          "id": "api-infohint--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/InfoHint.mdx",
+          "title": "API/InfoHint",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/info-hint.md?raw\";\n\n<Meta title=\"API/InfoHint\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

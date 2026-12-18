@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-moneyfield--docs": {
+      "id": "api-moneyfield--docs",
+      "name": "api-moneyfield--docs",
+      "docs": {
+        "api-moneyfield--docs": {
+          "id": "api-moneyfield--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/MoneyField.mdx",
+          "title": "API/MoneyField",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/money-field.md?raw\";\n\n<Meta title=\"API/MoneyField\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

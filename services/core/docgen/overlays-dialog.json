@@ -1,0 +1,1283 @@
+{
+  "components": {
+    "overlays-dialog": {
+      "id": "overlays-dialog",
+      "path": "./apps/storybook/stories/Dialog.stories.tsx",
+      "name": "Dialog",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Dialog",
+        "exportName": "Dialog",
+        "filePath": "packages/ui/dist/index.js",
+        "props": {
+          "closeAfterTransition": {
+            "name": "closeAfterTransition",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "When set to true the Modal waits until a nested Transition is completed before closing.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ModalOwnProps",
+              "fileName": "node_modules/@mui/material/Modal/Modal.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ModalOwnProps",
+                "fileName": "node_modules/@mui/material/Modal/Modal.d.mts"
+              }
+            ]
+          },
+          "container": {
+            "name": "container",
+            "required": false,
+            "type": {
+              "name": "Element | (() => Element | null) | null | undefined"
+            },
+            "description": "An HTML element or function that returns one.\nThe `container` will have the portal children appended to it.\n\nYou can also provide a callback, which is called in a React layout effect.\nThis lets you set the container from a ref, and also makes server-side rendering possible.\n\nBy default, it uses the body of the top-level document object,\nso it's simply `document.body` most of the time.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalOwnProps",
+              "fileName": "node_modules/@mui/material/Modal/Modal.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ModalOwnProps",
+                "fileName": "node_modules/@mui/material/Modal/Modal.d.mts"
+              }
+            ]
+          },
+          "disableAutoFocus": {
+            "name": "disableAutoFocus",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, the modal will not automatically shift focus to itself when it opens, and\nreplace it to the last focused element when it closes.\nThis also works correctly with any modal children that have the `disableAutoFocus` prop.\n\nGenerally this should never be set to `true` as it makes the modal less\naccessible to assistive technologies, like screen readers.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ModalOwnProps",
+              "fileName": "node_modules/@mui/material/Modal/Modal.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ModalOwnProps",
+                "fileName": "node_modules/@mui/material/Modal/Modal.d.mts"
+              }
+            ]
+          },
+          "disableEnforceFocus": {
+            "name": "disableEnforceFocus",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, the modal will not prevent focus from leaving the modal while open.\n\nGenerally this should never be set to `true` as it makes the modal less\naccessible to assistive technologies, like screen readers.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ModalOwnProps",
+              "fileName": "node_modules/@mui/material/Modal/Modal.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ModalOwnProps",
+                "fileName": "node_modules/@mui/material/Modal/Modal.d.mts"
+              }
+            ]
+          },
+          "disablePortal": {
+            "name": "disablePortal",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "The `children` will be under the DOM hierarchy of the parent component.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ModalOwnProps",
+              "fileName": "node_modules/@mui/material/Modal/Modal.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ModalOwnProps",
+                "fileName": "node_modules/@mui/material/Modal/Modal.d.mts"
+              }
+            ]
+          },
+          "disableRestoreFocus": {
+            "name": "disableRestoreFocus",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, the modal will not restore focus to previously focused element once\nmodal is hidden or unmounted.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ModalOwnProps",
+              "fileName": "node_modules/@mui/material/Modal/Modal.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ModalOwnProps",
+                "fileName": "node_modules/@mui/material/Modal/Modal.d.mts"
+              }
+            ]
+          },
+          "disableScrollLock": {
+            "name": "disableScrollLock",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Disable the scroll lock behavior.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ModalOwnProps",
+              "fileName": "node_modules/@mui/material/Modal/Modal.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ModalOwnProps",
+                "fileName": "node_modules/@mui/material/Modal/Modal.d.mts"
+              }
+            ]
+          },
+          "hideBackdrop": {
+            "name": "hideBackdrop",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, the backdrop is not rendered.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ModalOwnProps",
+              "fileName": "node_modules/@mui/material/Modal/Modal.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ModalOwnProps",
+                "fileName": "node_modules/@mui/material/Modal/Modal.d.mts"
+              }
+            ]
+          },
+          "keepMounted": {
+            "name": "keepMounted",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Always keep the children in the DOM.\nThis prop can be useful in SEO situation or\nwhen you want to maximize the responsiveness of the Modal.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ModalOwnProps",
+              "fileName": "node_modules/@mui/material/Modal/Modal.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ModalOwnProps",
+                "fileName": "node_modules/@mui/material/Modal/Modal.d.mts"
+              }
+            ]
+          },
+          "onTransitionEnter": {
+            "name": "onTransitionEnter",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "A function called when a transition enters.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalOwnProps",
+              "fileName": "node_modules/@mui/material/Modal/Modal.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ModalOwnProps",
+                "fileName": "node_modules/@mui/material/Modal/Modal.d.mts"
+              }
+            ]
+          },
+          "onTransitionExited": {
+            "name": "onTransitionExited",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "A function called when a transition has exited.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalOwnProps",
+              "fileName": "node_modules/@mui/material/Modal/Modal.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ModalOwnProps",
+                "fileName": "node_modules/@mui/material/Modal/Modal.d.mts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@mui/material/internal/index.d.mts"
+              }
+            ]
+          },
+          "aria-describedby": {
+            "name": "aria-describedby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The id(s) of the element(s) that describe the dialog.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "node_modules/@mui/material/Dialog/Dialog.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "node_modules/@mui/material/Dialog/Dialog.d.mts"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The id(s) of the element(s) that label the dialog.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "node_modules/@mui/material/Dialog/Dialog.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "node_modules/@mui/material/Dialog/Dialog.d.mts"
+              }
+            ]
+          },
+          "aria-modal": {
+            "name": "aria-modal",
+            "required": false,
+            "type": {
+              "name": "boolean | \"true\" | \"false\" | undefined"
+            },
+            "description": "Informs assistive technologies that the element is modal.\nIt's added on the element with role=\"dialog\".",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "node_modules/@mui/material/Dialog/Dialog.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "node_modules/@mui/material/Dialog/Dialog.d.mts"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Dialog children, usually the included sub-components.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "node_modules/@mui/material/Dialog/Dialog.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "node_modules/@mui/material/Dialog/Dialog.d.mts"
+              }
+            ]
+          },
+          "classes": {
+            "name": "classes",
+            "required": false,
+            "type": {
+              "name": "Partial<DialogClasses>"
+            },
+            "description": "Override or extend the styles applied to the component.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "node_modules/@mui/material/Dialog/Dialog.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "node_modules/@mui/material/Dialog/Dialog.d.mts"
+              }
+            ]
+          },
+          "fullScreen": {
+            "name": "fullScreen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, the dialog is full-screen.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "node_modules/@mui/material/Dialog/Dialog.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "node_modules/@mui/material/Dialog/Dialog.d.mts"
+              }
+            ]
+          },
+          "fullWidth": {
+            "name": "fullWidth",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, the dialog stretches to `maxWidth`.\n\nNotice that the dialog width grow is limited by the default margin.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "node_modules/@mui/material/Dialog/Dialog.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "node_modules/@mui/material/Dialog/Dialog.d.mts"
+              }
+            ]
+          },
+          "maxWidth": {
+            "name": "maxWidth",
+            "required": false,
+            "type": {
+              "name": "false | Breakpoint | undefined"
+            },
+            "description": "Determine the max-width of the dialog.\nThe dialog width grows with the size of the screen.\nSet to `false` to disable `maxWidth`.",
+            "defaultValue": {
+              "value": "'sm'"
+            },
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "node_modules/@mui/material/Dialog/Dialog.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "node_modules/@mui/material/Dialog/Dialog.d.mts"
+              }
+            ]
+          },
+          "onClose": {
+            "name": "onClose",
+            "required": false,
+            "type": {
+              "name": "(event: {}, reason: \"backdropClick\" | \"escapeKeyDown\") => void"
+            },
+            "description": "Callback fired when the component requests to be closed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "node_modules/@mui/material/Dialog/Dialog.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "node_modules/@mui/material/Dialog/Dialog.d.mts"
+              }
+            ]
+          },
+          "open": {
+            "name": "open",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, the component is shown.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "node_modules/@mui/material/Dialog/Dialog.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "node_modules/@mui/material/Dialog/Dialog.d.mts"
+              }
+            ]
+          },
+          "role": {
+            "name": "role",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"dialog\" | \"alertdialog\"",
+              "value": [
+                {
+                  "value": "\"dialog\""
+                },
+                {
+                  "value": "\"alertdialog\""
+                }
+              ]
+            },
+            "description": "The ARIA role for the dialog element.\nThe main dialog role is `dialog`, but `alertdialog` can be used if the content of the dialog requires immediate attention.\nSee https://www.w3.org/TR/wai-aria-1.2/#dialog and https://www.w3.org/TR/wai-aria-1.2/#alertdialog for more details.",
+            "defaultValue": {
+              "value": "'dialog'"
+            },
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "node_modules/@mui/material/Dialog/Dialog.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "node_modules/@mui/material/Dialog/Dialog.d.mts"
+              }
+            ]
+          },
+          "PaperComponent": {
+            "name": "PaperComponent",
+            "required": false,
+            "type": {
+              "name": "JSXElementConstructor<PaperProps> | undefined"
+            },
+            "description": "The component used to render the body of the dialog.",
+            "defaultValue": {
+              "value": "Paper"
+            },
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "node_modules/@mui/material/Dialog/Dialog.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "node_modules/@mui/material/Dialog/Dialog.d.mts"
+              }
+            ]
+          },
+          "scroll": {
+            "name": "scroll",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"body\" | \"paper\"",
+              "value": [
+                {
+                  "value": "\"body\""
+                },
+                {
+                  "value": "\"paper\""
+                }
+              ]
+            },
+            "description": "Determine the container for scrolling the dialog.",
+            "defaultValue": {
+              "value": "'paper'"
+            },
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "node_modules/@mui/material/Dialog/Dialog.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "node_modules/@mui/material/Dialog/Dialog.d.mts"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "SxProps<Theme> | undefined"
+            },
+            "description": "The system prop that allows defining system overrides as well as additional CSS styles.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "node_modules/@mui/material/Dialog/Dialog.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "node_modules/@mui/material/Dialog/Dialog.d.mts"
+              }
+            ]
+          },
+          "transitionDuration": {
+            "name": "transitionDuration",
+            "required": false,
+            "type": {
+              "name": "number | { appear?: number | undefined; enter?: number | undefined; exit?: number | undefined; } | undefined"
+            },
+            "description": "The duration for the transition, in milliseconds.\nYou may specify a single timeout for all transitions, or individually with an object.",
+            "defaultValue": {
+              "value": "{\nenter: theme.transitions.duration.enteringScreen,\nexit: theme.transitions.duration.leavingScreen,\n}"
+            },
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "node_modules/@mui/material/Dialog/Dialog.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "node_modules/@mui/material/Dialog/Dialog.d.mts"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "((instance: HTMLDivElement | null) => void | (() => VoidOrUndefinedOnly)) | RefObject<HTMLDivElement | null> | null | undefined"
+            },
+            "description": "Allows getting a ref to the component instance.\nOnce the component unmounts, React will set `ref.current` to `null`\n(or call the ref with `null` if you passed a callback ref).",
+            "defaultValue": null,
+            "parent": {
+              "name": "RefAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "RefAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@mui/material/internal/index.d.mts"
+              }
+            ]
+          },
+          "slots": {
+            "name": "slots",
+            "required": false,
+            "type": {
+              "name": "Partial<DialogSlots>"
+            },
+            "description": "The components used for each slot inside.",
+            "defaultValue": {
+              "value": "{}"
+            },
+            "parent": {
+              "name": "CreateSlotsAndSlotProps",
+              "fileName": "node_modules/@mui/material/utils/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@mui/material/utils/types.d.mts"
+              }
+            ]
+          },
+          "slotProps": {
+            "name": "slotProps",
+            "required": false,
+            "type": {
+              "name": "{ root?: SlotProps<ElementType<ModalProps, keyof IntrinsicElements>, DialogRootSlotPropsOverrides, DialogOwnerState> | undefined; backdrop?: SlotProps<...> | undefined; container?: SlotProps<...> | undefined; transition?: SlotComponentProps<...> | undefined; paper?: SlotProps<...> | undefined; }"
+            },
+            "description": "The props used for each slot inside.",
+            "defaultValue": {
+              "value": "{}"
+            },
+            "parent": {
+              "name": "CreateSlotsAndSlotProps",
+              "fileName": "node_modules/@mui/material/utils/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@mui/material/utils/types.d.mts"
+              }
+            ]
+          },
+          "component": {
+            "name": "component",
+            "required": false,
+            "type": {
+              "name": "ElementType<any, keyof IntrinsicElements> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "node_modules/@mui/material/Modal/Modal.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@mui/material/Modal/Modal.d.mts"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "packages/ui/dist/components/Dialog.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/ui/dist/components/Dialog.d.ts"
+              }
+            ]
+          },
+          "actions": {
+            "name": "actions",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "packages/ui/dist/components/Dialog.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/ui/dist/components/Dialog.d.ts"
+              }
+            ]
+          },
+          "closeLabel": {
+            "name": "closeLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "packages/ui/dist/components/Dialog.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/ui/dist/components/Dialog.d.ts"
+              }
+            ]
+          },
+          "onRequestClose": {
+            "name": "onRequestClose",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "packages/ui/dist/components/Dialog.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/ui/dist/components/Dialog.d.ts"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes"
+            ],
+            "count": 271
+          }
+        ]
+      },
+      "argTypes": {
+        "closeAfterTransition": {
+          "name": "closeAfterTransition",
+          "description": "When set to true the Modal waits until a nested Transition is completed before closing.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "container": {
+          "name": "container",
+          "description": "An HTML element or function that returns one.\nThe `container` will have the portal children appended to it.\n\nYou can also provide a callback, which is called in a React layout effect.\nThis lets you set the container from a ref, and also makes server-side rendering possible.\n\nBy default, it uses the body of the top-level document object,\nso it's simply `document.body` most of the time.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Element | (() => Element | null) | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Element | (() => Element | null) | null | undefined"
+            }
+          }
+        },
+        "disableAutoFocus": {
+          "name": "disableAutoFocus",
+          "description": "If `true`, the modal will not automatically shift focus to itself when it opens, and\nreplace it to the last focused element when it closes.\nThis also works correctly with any modal children that have the `disableAutoFocus` prop.\n\nGenerally this should never be set to `true` as it makes the modal less\naccessible to assistive technologies, like screen readers.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "disableEnforceFocus": {
+          "name": "disableEnforceFocus",
+          "description": "If `true`, the modal will not prevent focus from leaving the modal while open.\n\nGenerally this should never be set to `true` as it makes the modal less\naccessible to assistive technologies, like screen readers.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "disablePortal": {
+          "name": "disablePortal",
+          "description": "The `children` will be under the DOM hierarchy of the parent component.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "disableRestoreFocus": {
+          "name": "disableRestoreFocus",
+          "description": "If `true`, the modal will not restore focus to previously focused element once\nmodal is hidden or unmounted.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "disableScrollLock": {
+          "name": "disableScrollLock",
+          "description": "Disable the scroll lock behavior.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "hideBackdrop": {
+          "name": "hideBackdrop",
+          "description": "If `true`, the backdrop is not rendered.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "keepMounted": {
+          "name": "keepMounted",
+          "description": "Always keep the children in the DOM.\nThis prop can be useful in SEO situation or\nwhen you want to maximize the responsiveness of the Modal.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onTransitionEnter": {
+          "name": "onTransitionEnter",
+          "description": "A function called when a transition enters.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onTransitionExited": {
+          "name": "onTransitionExited",
+          "description": "A function called when a transition has exited.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "aria-describedby": {
+          "name": "aria-describedby",
+          "description": "The id(s) of the element(s) that describe the dialog.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "The id(s) of the element(s) that label the dialog.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-modal": {
+          "name": "aria-modal",
+          "description": "Informs assistive technologies that the element is modal.\nIt's added on the element with role=\"dialog\".",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "boolean | \"true\" | \"false\" | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | \"true\" | \"false\" | undefined"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Dialog children, usually the included sub-components.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "classes": {
+          "name": "classes",
+          "description": "Override or extend the styles applied to the component.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<DialogClasses>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<DialogClasses>"
+            }
+          }
+        },
+        "fullScreen": {
+          "name": "fullScreen",
+          "description": "If `true`, the dialog is full-screen.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "fullWidth": {
+          "name": "fullWidth",
+          "description": "If `true`, the dialog stretches to `maxWidth`.\n\nNotice that the dialog width grow is limited by the default margin.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "maxWidth": {
+          "name": "maxWidth",
+          "description": "Determine the max-width of the dialog.\nThe dialog width grows with the size of the screen.\nSet to `false` to disable `maxWidth`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "false | Breakpoint | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "false | Breakpoint | undefined"
+            },
+            "defaultValue": {
+              "summary": "'sm'"
+            }
+          }
+        },
+        "onClose": {
+          "name": "onClose",
+          "description": "Callback fired when the component requests to be closed.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(event: {}, reason: \"backdropClick\" | \"escapeKeyDown\") => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(event: {}, reason: \"backdropClick\" | \"escapeKeyDown\") => void"
+            }
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "If `true`, the component is shown.",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "role": {
+          "name": "role",
+          "description": "The ARIA role for the dialog element.\nThe main dialog role is `dialog`, but `alertdialog` can be used if the content of the dialog requires immediate attention.\nSee https://www.w3.org/TR/wai-aria-1.2/#dialog and https://www.w3.org/TR/wai-aria-1.2/#alertdialog for more details.",
+          "type": {
+            "required": false,
+            "raw": "\"dialog\" | \"alertdialog\"",
+            "name": "enum",
+            "value": [
+              "dialog",
+              "alertdialog"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"dialog\" | \"alertdialog\""
+            },
+            "defaultValue": {
+              "summary": "'dialog'"
+            }
+          }
+        },
+        "PaperComponent": {
+          "name": "PaperComponent",
+          "description": "The component used to render the body of the dialog.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "JSXElementConstructor<PaperProps> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "JSXElementConstructor<PaperProps> | undefined"
+            },
+            "defaultValue": {
+              "summary": "Paper"
+            }
+          }
+        },
+        "scroll": {
+          "name": "scroll",
+          "description": "Determine the container for scrolling the dialog.",
+          "type": {
+            "required": false,
+            "raw": "\"body\" | \"paper\"",
+            "name": "enum",
+            "value": [
+              "body",
+              "paper"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"body\" | \"paper\""
+            },
+            "defaultValue": {
+              "summary": "'paper'"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "The system prop that allows defining system overrides as well as additional CSS styles.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SxProps<Theme> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "SxProps<Theme> | undefined"
+            }
+          }
+        },
+        "transitionDuration": {
+          "name": "transitionDuration",
+          "description": "The duration for the transition, in milliseconds.\nYou may specify a single timeout for all transitions, or individually with an object.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "number | { appear?: number | undefined; enter?: number | undefined; exit?: number | undefined; } | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number | { appear?: number | undefined; enter?: number | undefined; exit?: number | undefined; } | undefined"
+            },
+            "defaultValue": {
+              "summary": "object",
+              "detail": "{\n  enter: theme.transitions.duration.enteringScreen,\n  exit: theme.transitions.duration.leavingScreen\n}"
+            }
+          }
+        },
+        "slots": {
+          "name": "slots",
+          "description": "The components used for each slot inside.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<DialogSlots>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<DialogSlots>"
+            },
+            "defaultValue": {
+              "summary": "{  }"
+            }
+          }
+        },
+        "slotProps": {
+          "name": "slotProps",
+          "description": "The props used for each slot inside.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "{ root?: SlotProps<ElementType<ModalProps, keyof IntrinsicElements>, DialogRootSlotPropsOverrides, DialogOwnerState> | undefined; backdrop?: SlotProps<...> | undefined; container?: SlotProps<...> | undefined; transition?: SlotComponentProps<...> | undefined; paper?: SlotProps<...> | undefined; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ root?: SlotProps<ElementType<ModalProps, keyof IntrinsicElements>, DialogRootSlotPropsOverrides, DialogOwnerState> | undefined; backdrop?: SlotProps<...> | undefined; container?: SlotProps<...> | undefined; transition?: SlotComponentProps<...> | undefined; paper?: SlotProps<...> | undefined; }"
+            },
+            "defaultValue": {
+              "summary": "{  }"
+            }
+          }
+        },
+        "component": {
+          "name": "component",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ElementType<any, keyof IntrinsicElements> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ElementType<any, keyof IntrinsicElements> | undefined"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "actions": {
+          "name": "actions",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "closeLabel": {
+          "name": "closeLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onRequestClose": {
+          "name": "onRequestClose",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

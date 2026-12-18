@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-numericfield--docs": {
+      "id": "api-numericfield--docs",
+      "name": "api-numericfield--docs",
+      "docs": {
+        "api-numericfield--docs": {
+          "id": "api-numericfield--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/NumericField.mdx",
+          "title": "API/NumericField",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/numeric-field.md?raw\";\n\n<Meta title=\"API/NumericField\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-textfield--docs": {
+      "id": "api-textfield--docs",
+      "name": "api-textfield--docs",
+      "docs": {
+        "api-textfield--docs": {
+          "id": "api-textfield--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/TextField.mdx",
+          "title": "API/TextField",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/text-field.md?raw\";\n\n<Meta title=\"API/TextField\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

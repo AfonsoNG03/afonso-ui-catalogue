@@ -1,0 +1,45 @@
+{
+  "components": {
+    "feedback-states": {
+      "id": "feedback-states",
+      "name": "States",
+      "path": "./apps/storybook/stories/States.stories.tsx",
+      "import": "import { Button, EmptyState, LoadingState, ResponsiveGrid, TaskFeedback } from '@afonsong03/ui';\nimport Stack from '@mui/material/Stack';",
+      "stories": {
+        "feedback-states--empty": {
+          "id": "feedback-states--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => (\n  <EmptyState\n    title=\"No projects yet\"\n    description=\"Create your first project to organize your work.\"\n    actionLabel=\"Create project\"\n    onAction={() => undefined}\n  />\n);",
+          "template": [
+            "const Empty = () => (\n  <EmptyState\n    title=\"No projects yet\"\n    description=\"Create your first project to organize your work.\"\n    actionLabel=\"Create project\"\n    onAction={() => undefined}\n  />\n);"
+          ]
+        },
+        "feedback-states--illustrations": {
+          "id": "feedback-states--illustrations",
+          "name": "Illustrations",
+          "snippet": "const Illustrations = () => (\n  <ResponsiveGrid minColumnWidth=\"15rem\">\n    {(\n      [\n        \"records\",\n        \"search\",\n        \"notifications\",\n        \"checklist\",\n        \"calendar\",\n        \"rules\",\n        \"chart\",\n        \"goals\",\n      ] as EmptyStateVariant[]\n    ).map((illustration) => (\n      <EmptyState key={illustration} title={illustration} illustration={illustration} compact />\n    ))}\n  </ResponsiveGrid>\n);",
+          "template": [
+            "const Illustrations = () => (\n  <ResponsiveGrid minColumnWidth=\"15rem\">\n    {(\n      [\n        \"records\",\n        \"search\",\n        \"notifications\",\n        \"checklist\",\n        \"calendar\",\n        \"rules\",\n        \"chart\",\n        \"goals\",\n      ] as EmptyStateVariant[]\n    ).map((illustration) => (\n      <EmptyState key={illustration} title={illustration} illustration={illustration} compact />\n    ))}\n  </ResponsiveGrid>\n);"
+          ]
+        },
+        "feedback-states--loading": {
+          "id": "feedback-states--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => <LoadingState label=\"Loading projects\" />;",
+          "template": [
+            "const Loading = () => <LoadingState label=\"Loading projects\" />;"
+          ]
+        },
+        "feedback-states--local-errors": {
+          "id": "feedback-states--local-errors",
+          "name": "Local Errors",
+          "snippet": "const LocalErrors = () => <LocalFailure />;",
+          "template": [
+            "const LocalErrors = () => <LocalFailure />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

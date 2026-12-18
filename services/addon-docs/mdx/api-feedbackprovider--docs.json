@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-feedbackprovider--docs": {
+      "id": "api-feedbackprovider--docs",
+      "name": "api-feedbackprovider--docs",
+      "docs": {
+        "api-feedbackprovider--docs": {
+          "id": "api-feedbackprovider--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/FeedbackProvider.mdx",
+          "title": "API/FeedbackProvider",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/feedback-provider.md?raw\";\n\n<Meta title=\"API/FeedbackProvider\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

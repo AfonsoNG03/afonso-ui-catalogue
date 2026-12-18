@@ -1,0 +1,109 @@
+{
+  "components": {
+    "help-infohint": {
+      "id": "help-infohint",
+      "name": "InfoHint",
+      "path": "./apps/storybook/stories/Help.stories.tsx",
+      "import": "import { InfoHint, Surface } from '@afonsong03/ui';\nimport Stack from '@mui/material/Stack';\nimport Typography from '@mui/material/Typography';",
+      "stories": {
+        "help-infohint--playground": {
+          "id": "help-infohint--playground",
+          "name": "Playground",
+          "snippet": "const Playground = () => (\n  <InfoHint\n    label=\"project capacity\"\n    text={\"Choose how many people can join this project.\\n\\nYou can change this limit later. Existing members are not removed automatically.\"}\n  />\n);",
+          "template": [
+            "const Playground = () => (\n  <InfoHint",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"project capacity\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "text",
+              "text": "\n    text={\"Choose how many people can join this project.\\n\\nYou can change this limit later. Existing members are not removed automatically.\"}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "text"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "help-infohint--beside-heading": {
+          "id": "help-infohint--beside-heading",
+          "name": "Beside Heading",
+          "snippet": "const BesideHeading = () => <Surface>\n  <Stack direction=\"row\" spacing={0.25} sx={{ alignItems: \"center\" }}>\n    <Typography variant=\"h6\">Project capacity</Typography>\n    <InfoHint\n      label=\"project capacity\"\n      text={\"Choose how many people can join this project.\\n\\nYou can change this limit later. Existing members are not removed automatically.\"}\n    />\n  </Stack>\n</Surface>;",
+          "template": [
+            "const BesideHeading = () => <Surface>\n  <Stack direction=\"row\" spacing={0.25} sx={{ alignItems: \"center\" }}>\n    <Typography variant=\"h6\">Project capacity</Typography>\n    <InfoHint",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n      label=\"project capacity\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "text",
+              "text": "\n      text={\"Choose how many people can join this project.\\n\\nYou can change this limit later. Existing members are not removed automatically.\"}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "text"
+              ],
+              "separator": "\n      ",
+              "text": "",
+              "space": "\n      "
+            },
+            "\n    />\n  </Stack>\n</Surface>;"
+          ]
+        },
+        "help-infohint--structured-content": {
+          "id": "help-infohint--structured-content",
+          "name": "Structured Content",
+          "snippet": "const StructuredContent = () => (\n  <InfoHint\n    label=\"options\"\n    text={<>\n      <p>Choose an option for this workspace.</p>\n      <ul>\n        <li>Private: available only to members.</li>\n        <li>Shared: available to invited collaborators.</li>\n      </ul>\n    </>}\n  />\n);",
+          "template": [
+            "const StructuredContent = () => (\n  <InfoHint",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"options\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "text",
+              "text": "\n    text={<>\n      <p>Choose an option for this workspace.</p>\n      <ul>\n        <li>Private: available only to members.</li>\n        <li>Shared: available to invited collaborators.</li>\n      </ul>\n    </>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "text"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

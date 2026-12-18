@@ -1,0 +1,165 @@
+{
+  "v": 1,
+  "docs": {
+    "api-button--docs": {
+      "id": "api-button--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-button--docs.json#/components/api-button--docs/docs/api-button--docs"
+      },
+      "title": "API/Button"
+    },
+    "api-datefield--docs": {
+      "id": "api-datefield--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-datefield--docs.json#/components/api-datefield--docs/docs/api-datefield--docs"
+      },
+      "title": "API/DateField"
+    },
+    "api-dialog--docs": {
+      "id": "api-dialog--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-dialog--docs.json#/components/api-dialog--docs/docs/api-dialog--docs"
+      },
+      "title": "API/Dialog"
+    },
+    "api-emptystate--docs": {
+      "id": "api-emptystate--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-emptystate--docs.json#/components/api-emptystate--docs/docs/api-emptystate--docs"
+      },
+      "title": "API/EmptyState"
+    },
+    "api-feedbackprovider--docs": {
+      "id": "api-feedbackprovider--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-feedbackprovider--docs.json#/components/api-feedbackprovider--docs/docs/api-feedbackprovider--docs"
+      },
+      "title": "API/FeedbackProvider"
+    },
+    "api-formactionbar--docs": {
+      "id": "api-formactionbar--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-formactionbar--docs.json#/components/api-formactionbar--docs/docs/api-formactionbar--docs"
+      },
+      "title": "API/FormActionBar"
+    },
+    "api-iconbutton--docs": {
+      "id": "api-iconbutton--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-iconbutton--docs.json#/components/api-iconbutton--docs/docs/api-iconbutton--docs"
+      },
+      "title": "API/IconButton"
+    },
+    "api-infohint--docs": {
+      "id": "api-infohint--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-infohint--docs.json#/components/api-infohint--docs/docs/api-infohint--docs"
+      },
+      "title": "API/InfoHint"
+    },
+    "api-integerfield--docs": {
+      "id": "api-integerfield--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-integerfield--docs.json#/components/api-integerfield--docs/docs/api-integerfield--docs"
+      },
+      "title": "API/IntegerField"
+    },
+    "start-here-welcome--docs": {
+      "id": "start-here-welcome--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/start-here-welcome--docs.json#/components/start-here-welcome--docs/docs/start-here-welcome--docs"
+      },
+      "title": "Start here/Welcome"
+    },
+    "api-loadingstate--docs": {
+      "id": "api-loadingstate--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-loadingstate--docs.json#/components/api-loadingstate--docs/docs/api-loadingstate--docs"
+      },
+      "title": "API/LoadingState"
+    },
+    "api-moneyfield--docs": {
+      "id": "api-moneyfield--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-moneyfield--docs.json#/components/api-moneyfield--docs/docs/api-moneyfield--docs"
+      },
+      "title": "API/MoneyField"
+    },
+    "api-numericfield--docs": {
+      "id": "api-numericfield--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-numericfield--docs.json#/components/api-numericfield--docs/docs/api-numericfield--docs"
+      },
+      "title": "API/NumericField"
+    },
+    "api-responsivegrid--docs": {
+      "id": "api-responsivegrid--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-responsivegrid--docs.json#/components/api-responsivegrid--docs/docs/api-responsivegrid--docs"
+      },
+      "title": "API/ResponsiveGrid"
+    },
+    "api-surface--docs": {
+      "id": "api-surface--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-surface--docs.json#/components/api-surface--docs/docs/api-surface--docs"
+      },
+      "title": "API/Surface"
+    },
+    "api-taskfeedback--docs": {
+      "id": "api-taskfeedback--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-taskfeedback--docs.json#/components/api-taskfeedback--docs/docs/api-taskfeedback--docs"
+      },
+      "title": "API/TaskFeedback"
+    },
+    "api-textfield--docs": {
+      "id": "api-textfield--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-textfield--docs.json#/components/api-textfield--docs/docs/api-textfield--docs"
+      },
+      "title": "API/TextField"
+    },
+    "api-uiprovider--docs": {
+      "id": "api-uiprovider--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-uiprovider--docs.json#/components/api-uiprovider--docs/docs/api-uiprovider--docs"
+      },
+      "title": "API/UIProvider"
+    },
+    "api-utilities-and-tokens--docs": {
+      "id": "api-utilities-and-tokens--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-utilities-and-tokens--docs.json#/components/api-utilities-and-tokens--docs/docs/api-utilities-and-tokens--docs"
+      },
+      "title": "API/Utilities and tokens"
+    },
+    "api-createuitheme--docs": {
+      "id": "api-createuitheme--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-createuitheme--docs.json#/components/api-createuitheme--docs/docs/api-createuitheme--docs"
+      },
+      "title": "API/createUITheme"
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "components": {
+    "actions-button": {
+      "id": "actions-button",
+      "name": "Button",
+      "path": "./apps/storybook/stories/Button.stories.tsx",
+      "import": "import { Button, IconButton, Surface } from '@afonsong03/ui';\nimport Stack from '@mui/material/Stack';\nimport Typography from '@mui/material/Typography';",
+      "stories": {
+        "actions-button--playground": {
+          "id": "actions-button--playground",
+          "name": "Playground",
+          "snippet": "const Playground = () => (\n  <Button variant=\"contained\" color=\"primary\" size=\"medium\">\n    Save changes\n  </Button>\n);",
+          "template": [
+            "const Playground = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"contained\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": " color=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"medium\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "color",
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Save changes",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ]
+        },
+        "actions-button--loading": {
+          "id": "actions-button--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => (\n  <Button variant=\"contained\" color=\"primary\" size=\"medium\" loading>\n    Saving\n  </Button>\n);",
+          "template": [
+            "const Loading = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"contained\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": " color=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"medium\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "loading",
+              "text": " loading",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "color",
+                "size",
+                "loading",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Saving",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ]
+        },
+        "actions-button--variants": {
+          "id": "actions-button--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n  <Stack spacing={2}>\n    {([\"contained\", \"outlined\", \"text\"] as const).map((variant) => (\n      <Stack key={variant} direction=\"row\" useFlexGap spacing={1} sx={{ flexWrap: \"wrap\" }}>\n        <Button variant={variant}>Primary</Button>\n        <Button variant={variant} color=\"secondary\">\n          Secondary\n        </Button>\n        <Button variant={variant} color=\"error\">\n          Destructive\n        </Button>\n        <Button variant={variant} disabled>\n          Unavailable\n        </Button>\n      </Stack>\n    ))}\n  </Stack>\n);",
+          "template": [
+            "const Variants = () => (\n  <Stack spacing={2}>\n    {([\"contained\", \"outlined\", \"text\"] as const).map((variant) => (\n      <Stack key={variant} direction=\"row\" useFlexGap spacing={1} sx={{ flexWrap: \"wrap\" }}>\n        <Button variant={variant}>Primary</Button>\n        <Button variant={variant} color=\"secondary\">\n          Secondary\n        </Button>\n        <Button variant={variant} color=\"error\">\n          Destructive\n        </Button>\n        <Button variant={variant} disabled>\n          Unavailable\n        </Button>\n      </Stack>\n    ))}\n  </Stack>\n);"
+          ]
+        },
+        "actions-button--sizes-and-icons": {
+          "id": "actions-button--sizes-and-icons",
+          "name": "Sizes And Icons",
+          "snippet": "const SizesAndIcons = () => (\n  <Stack spacing={2}>\n    <Stack direction=\"row\" spacing={1} useFlexGap sx={{ alignItems: \"center\", flexWrap: \"wrap\" }}>\n      {([\"small\", \"medium\", \"large\"] as const).map((size) => (\n        <Button\n          key={size}\n          size={size}\n          variant=\"outlined\"\n          startIcon={<span aria-hidden=\"true\">+</span>}\n        >\n          {size}\n        </Button>\n      ))}\n    </Stack>\n    <Stack direction=\"row\" spacing={1}>\n      <Button variant=\"contained\" endIcon={<span aria-hidden=\"true\">→</span>}>\n        Continue\n      </Button>\n      <IconButton aria-label=\"Add item\" color=\"primary\">\n        <span aria-hidden=\"true\">+</span>\n      </IconButton>\n    </Stack>\n  </Stack>\n);",
+          "template": [
+            "const SizesAndIcons = () => (\n  <Stack spacing={2}>\n    <Stack direction=\"row\" spacing={1} useFlexGap sx={{ alignItems: \"center\", flexWrap: \"wrap\" }}>\n      {([\"small\", \"medium\", \"large\"] as const).map((size) => (\n        <Button\n          key={size}\n          size={size}\n          variant=\"outlined\"\n          startIcon={<span aria-hidden=\"true\">+</span>}\n        >\n          {size}\n        </Button>\n      ))}\n    </Stack>\n    <Stack direction=\"row\" spacing={1}>\n      <Button variant=\"contained\" endIcon={<span aria-hidden=\"true\">→</span>}>\n        Continue\n      </Button>\n      <IconButton aria-label=\"Add item\" color=\"primary\">\n        <span aria-hidden=\"true\">+</span>\n      </IconButton>\n    </Stack>\n  </Stack>\n);"
+          ]
+        },
+        "actions-button--contained-toolbar": {
+          "id": "actions-button--contained-toolbar",
+          "name": "Contained Toolbar",
+          "snippet": "const ContainedToolbar = () => (\n  <Stack spacing={2}>\n    <Typography component=\"p\">Hover, press and focus the first and last actions.</Typography>\n    <Surface\n      sx={{ p: 0, borderRadius: 999, overflow: \"hidden\", width: \"fit-content\", maxWidth: \"100%\" }}\n    >\n      <Stack direction=\"row\" sx={{ overflowX: \"auto\" }}>\n        <Button sx={{ borderRadius: \"999px 0 0 999px\" }}>Overview</Button>\n        <Button sx={{ borderRadius: 0 }}>Projects</Button>\n        <Button sx={{ borderRadius: \"0 999px 999px 0\" }}>Settings</Button>\n      </Stack>\n    </Surface>\n  </Stack>\n);",
+          "template": [
+            "const ContainedToolbar = () => (\n  <Stack spacing={2}>\n    <Typography component=\"p\">Hover, press and focus the first and last actions.</Typography>\n    <Surface\n      sx={{ p: 0, borderRadius: 999, overflow: \"hidden\", width: \"fit-content\", maxWidth: \"100%\" }}\n    >\n      <Stack direction=\"row\" sx={{ overflowX: \"auto\" }}>\n        <Button sx={{ borderRadius: \"999px 0 0 999px\" }}>Overview</Button>\n        <Button sx={{ borderRadius: 0 }}>Projects</Button>\n        <Button sx={{ borderRadius: \"0 999px 999px 0\" }}>Settings</Button>\n      </Stack>\n    </Surface>\n  </Stack>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

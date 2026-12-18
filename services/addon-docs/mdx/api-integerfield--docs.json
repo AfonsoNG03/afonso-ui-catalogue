@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-integerfield--docs": {
+      "id": "api-integerfield--docs",
+      "name": "api-integerfield--docs",
+      "docs": {
+        "api-integerfield--docs": {
+          "id": "api-integerfield--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/IntegerField.mdx",
+          "title": "API/IntegerField",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/integer-field.md?raw\";\n\n<Meta title=\"API/IntegerField\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

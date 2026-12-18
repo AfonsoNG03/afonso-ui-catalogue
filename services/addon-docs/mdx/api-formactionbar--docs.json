@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-formactionbar--docs": {
+      "id": "api-formactionbar--docs",
+      "name": "api-formactionbar--docs",
+      "docs": {
+        "api-formactionbar--docs": {
+          "id": "api-formactionbar--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/FormActionBar.mdx",
+          "title": "API/FormActionBar",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/form-action-bar.md?raw\";\n\n<Meta title=\"API/FormActionBar\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

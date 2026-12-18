@@ -1,0 +1,21 @@
+{
+  "components": {
+    "overlays-dialog": {
+      "id": "overlays-dialog",
+      "name": "Dialog",
+      "path": "./apps/storybook/stories/Dialog.stories.tsx",
+      "import": "import { Button, Dialog, InfoHint, TextField } from '@afonsong03/ui';\nimport Stack from '@mui/material/Stack';\nimport Typography from '@mui/material/Typography';",
+      "stories": {
+        "overlays-dialog--focus-and-help": {
+          "id": "overlays-dialog--focus-and-help",
+          "name": "Focus And Help",
+          "snippet": "const FocusAndHelp = () => <DialogDemo />;",
+          "template": [
+            "const FocusAndHelp = () => <DialogDemo />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

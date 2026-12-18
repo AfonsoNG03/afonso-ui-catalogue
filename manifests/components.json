@@ -1,0 +1,79 @@
+{
+  "v": 1,
+  "components": {
+    "actions-button": {
+      "id": "actions-button",
+      "name": "Button",
+      "docgen": {
+        "$ref": "../services/core/docgen/actions-button.json#/components/actions-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/actions-button.json#/components/actions-button"
+      }
+    },
+    "forms-optional-date-field": {
+      "id": "forms-optional-date-field",
+      "name": "Optionaldatefield",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-optional-date-field.json#/components/forms-optional-date-field"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-optional-date-field.json#/components/forms-optional-date-field"
+      }
+    },
+    "overlays-dialog": {
+      "id": "overlays-dialog",
+      "name": "Dialog",
+      "docgen": {
+        "$ref": "../services/core/docgen/overlays-dialog.json#/components/overlays-dialog"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/overlays-dialog.json#/components/overlays-dialog"
+      }
+    },
+    "forms-fields": {
+      "id": "forms-fields",
+      "name": "Fields",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-fields.json#/components/forms-fields"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-fields.json#/components/forms-fields"
+      }
+    },
+    "help-infohint": {
+      "id": "help-infohint",
+      "name": "InfoHint",
+      "docgen": {
+        "$ref": "../services/core/docgen/help-infohint.json#/components/help-infohint"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/help-infohint.json#/components/help-infohint"
+      }
+    },
+    "feedback-states": {
+      "id": "feedback-states",
+      "name": "States",
+      "docgen": {
+        "$ref": "../services/core/docgen/feedback-states.json#/components/feedback-states"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/feedback-states.json#/components/feedback-states"
+      }
+    },
+    "foundations-themes": {
+      "id": "foundations-themes",
+      "name": "Themes",
+      "docgen": {
+        "$ref": "../services/core/docgen/foundations-themes.json#/components/foundations-themes"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/foundations-themes.json#/components/foundations-themes"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "react-component-meta",
+    "durationMs": 0
+  }
+}

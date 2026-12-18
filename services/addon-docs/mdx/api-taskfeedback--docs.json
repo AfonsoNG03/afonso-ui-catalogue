@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-taskfeedback--docs": {
+      "id": "api-taskfeedback--docs",
+      "name": "api-taskfeedback--docs",
+      "docs": {
+        "api-taskfeedback--docs": {
+          "id": "api-taskfeedback--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/TaskFeedback.mdx",
+          "title": "API/TaskFeedback",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/task-feedback.md?raw\";\n\n<Meta title=\"API/TaskFeedback\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-uiprovider--docs": {
+      "id": "api-uiprovider--docs",
+      "name": "api-uiprovider--docs",
+      "docs": {
+        "api-uiprovider--docs": {
+          "id": "api-uiprovider--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/UIProvider.mdx",
+          "title": "API/UIProvider",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/uiprovider.md?raw\";\n\n<Meta title=\"API/UIProvider\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

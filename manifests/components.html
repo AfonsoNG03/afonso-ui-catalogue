@@ -1,0 +1,3592 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Components Manifest</title>
+  <style>
+      :root {
+          --bg: #0b0c10;
+          --panel: #121318;
+          --muted: #9aa0a6;
+          --fg: #e8eaed;
+          --ok: #22c55e;
+          --info: #1e88e5;
+          --err: #c62828;
+          --ok-bg: #0c1a13;
+          --info-bg: #0c1624;
+          --err-bg: #1a0e0e;
+          --chip: #1f2330;
+          --border: #2b2f3a;
+          --link: #8ab4f8;
+          --active-ring: 1px; /* 1px active ring for pills and toggles */
+      }
+
+      * {
+          box-sizing: border-box;
+      }
+
+      html,
+      body {
+          margin: 0;
+          background: var(--bg);
+          color: var(--fg);
+          font: 14px/1.5 system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Ubuntu,
+          Cantarell,
+          'Helvetica Neue',
+          Arial,
+          'Noto Sans';
+      }
+
+      .wrap {
+          max-width: 1100px;
+          margin: 0 auto;
+          padding: 16px 20px;
+      }
+
+      header {
+          position: sticky;
+          top: 0;
+          backdrop-filter: blur(6px);
+          background: color-mix(in srgb, var(--bg) 84%, transparent);
+          border-bottom: 1px solid var(--border);
+          z-index: 10;
+      }
+
+      h1 {
+          font-size: 20px;
+          margin: 0 0 6px;
+      }
+
+      .summary {
+          display: flex;
+          gap: 12px;
+          flex-wrap: wrap;
+          align-items: center;
+      }
+
+      /* Top filter pills */
+      .filter-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 6px 12px;
+          border: 1px solid var(--border);
+          border-radius: 999px;
+          background: var(--panel);
+          text-decoration: none;
+          cursor: pointer;
+          user-select: none;
+          color: var(--fg);
+      }
+
+      .filter-pill.ok {
+          color: #b9f6ca;
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+          background: color-mix(in srgb, var(--ok) 18%, #000);
+      }
+
+      .filter-pill.info {
+          color: #b3d9ff;
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+          background: var(--info-bg);
+      }
+
+      .filter-pill.err {
+          color: #ff9aa0;
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+          background: var(--err-bg);
+      }
+
+      .filter-pill.all {
+          color: #d7dbe0;
+          border-color: var(--border);
+          background: var(--panel);
+      }
+
+      .filter-pill[aria-disabled='true'] {
+          cursor: default;
+          text-decoration: none;
+      }
+
+      .filter-pill:focus,
+      .filter-pill:active {
+          outline: none;
+          box-shadow: none;
+      }
+
+      /* Selected top pill ring via :target */
+      #filter-all:target ~ header .filter-pill[data-k='all'],
+      #filter-errors:target ~ header .filter-pill[data-k='errors'],
+      #filter-infos:target ~ header .filter-pill[data-k='infos'],
+      #filter-story-errors:target ~ header .filter-pill[data-k='story-errors'],
+      #filter-story-warnings:target ~ header .filter-pill[data-k='story-warnings'],
+      #filter-no-api:target ~ header .filter-pill[data-k='no-api'],
+      #filter-doc-errors:target ~ header .filter-pill[data-k='docs'],
+      #filter-docs:target ~ header .filter-pill[data-k='docs'] {
+          box-shadow: 0 0 0 var(--active-ring) currentColor;
+          border-color: currentColor;
+      }
+
+      /* Hidden targets for filtering */
+      #filter-all,
+      #filter-errors,
+      #filter-infos,
+      #filter-story-errors,
+      #filter-story-warnings,
+      #filter-no-api,
+      #filter-doc-errors,
+      #filter-docs {
+          display: none;
+      }
+
+      main {
+          padding: 36px 0 40px;
+      }
+
+      .grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 18px;
+      }
+
+      /* one card per row */
+
+      .card {
+          border: 1px solid var(--border);
+          background: var(--panel);
+          border-radius: 14px;
+          padding: 14px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          /* Keep a deep-linked card clear of the sticky header when scrolled into view */
+          scroll-margin-top: 110px;
+      }
+
+      /* Highlight the card deep-linked via components.html#<manifest-id> */
+      .card:target {
+          box-shadow: 0 0 0 2px var(--info);
+          border-color: var(--info);
+      }
+
+      .head {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+      }
+
+      .title {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+      }
+
+      .title h2 {
+          font-size: 16px;
+          margin: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+      }
+
+      .meta {
+          font-size: 12px;
+          color: var(--muted);
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+      }
+
+      .kv {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+      }
+
+      .chip {
+          font-size: 12px;
+          padding: 4px 8px;
+          border-radius: 999px;
+          background: var(--chip);
+          border: 1px solid var(--border);
+      }
+
+      .hint {
+          color: var(--muted);
+          font-size: 12px;
+      }
+
+      .badges {
+          display: flex;
+          gap: 8px;
+          flex-wrap: wrap;
+      }
+
+      /* Per-card badges: labels become toggles when clickable */
+      .badge {
+          font-size: 12px;
+          padding: 3px 8px;
+          border-radius: 999px;
+          border: 1px solid var(--border);
+          background: var(--chip);
+          color: #d7dbe0;
+      }
+
+      .badge.ok {
+          color: #b9f6ca;
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+      }
+
+      .badge.info {
+          color: #b3d9ff;
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+      }
+
+      .badge.err {
+          color: #ff9aa0;
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+      }
+
+      .snippet-warning {
+          margin-top: 8px;
+          padding: 8px 10px;
+          border-radius: 8px;
+          border: 1px solid color-mix(in srgb, var(--info) 45%, var(--border));
+          background: var(--info-bg);
+          color: #b3d9ff;
+          font-size: 12px;
+      }
+
+      .as-toggle {
+          cursor: pointer;
+      }
+
+      /* 1px ring on active toggle */
+      .tg-err:checked + label.as-toggle,
+      .tg-info:checked + label.as-toggle,
+      .tg-stories:checked + label.as-toggle,
+      .tg-docs:checked + label.as-toggle,
+      .tg-subcomponents:checked + label.as-toggle,
+      .tg-content:checked + label.as-toggle,
+      .tg-props:checked + label.as-toggle {
+          box-shadow: 0 0 0 var(--active-ring) currentColor;
+          border-color: currentColor;
+      }
+
+      /* Panels: hidden by default, shown when respective toggle checked */
+      .panels {
+          display: grid;
+          gap: 10px;
+      }
+
+      .panel {
+          display: none;
+      }
+
+      .tg-err:checked ~ .panels .panel-err {
+          display: grid;
+      }
+
+      .tg-info:checked ~ .panels .panel-info {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-stories:checked ~ .panels .panel-stories {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-docs:checked ~ .panels .panel-docs {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-subcomponents:checked ~ .panels .panel-subcomponents {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-content:checked ~ .panels .panel-content {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-props:checked ~ .panels .panel-props {
+          display: grid;
+      }
+
+      /* Colored notes for API error + info */
+      .note {
+          padding: 12px;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+      }
+
+      .note.err {
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+          background: var(--err-bg);
+          color: #ffd1d4;
+      }
+
+      .note.info {
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+          background: var(--info-bg);
+          color: #d6e8ff;
+      }
+
+      .note.ok {
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+          background: var(--ok-bg);
+          color: var(--fg);
+      }
+
+      .note-title {
+          font-weight: 600;
+          margin-bottom: 6px;
+      }
+
+      .note-body {
+          white-space: normal;
+      }
+
+      /* Story error cards */
+      .ex {
+          padding: 10px;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          background: #0f131b;
+      }
+
+      .ex.err {
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+      }
+
+      .row {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          flex-wrap: wrap;
+      }
+
+      .status-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          display: inline-block;
+      }
+
+      .dot-ok {
+          background: var(--ok);
+      }
+
+      .dot-err {
+          background: var(--err);
+      }
+
+      .ex-name {
+          font-weight: 600;
+      }
+
+      /* Error groups (visible in errors filter) */
+      .error-groups {
+          display: none;
+          margin-bottom: 16px;
+      }
+
+      .group {
+          border: 1px solid var(--border);
+          background: var(--panel);
+          border-radius: 14px;
+          overflow: hidden;
+      }
+
+      .group + .group {
+          margin-top: 12px;
+      }
+
+      .group-header {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 12px 14px;
+          cursor: pointer;
+          border-bottom: 1px solid var(--border);
+      }
+
+      .group-header:hover {
+          background: #141722;
+      }
+
+      .group-title {
+          font-weight: 600;
+          flex: 1;
+      }
+
+      .group-count {
+          font-size: 12px;
+          color: var(--muted);
+      }
+
+      .group-cards {
+          display: none;
+          padding: 12px;
+      }
+
+      .group .card {
+          margin: 12px 0;
+      }
+
+      .group .card:first-child {
+          margin-top: 0;
+      }
+
+      .group .card:last-child {
+          margin-bottom: 0;
+      }
+
+      /* caret rotation */
+      .group-tg:checked + label .caret {
+          transform: rotate(90deg);
+      }
+
+      .caret {
+          transition: transform 0.15s ease;
+      }
+
+      /* toggle body */
+      .group-tg:checked ~ .group-cards {
+          display: block;
+      }
+
+      /* CSS-only filtering of cards via top pills */
+      #filter-errors:target ~ main .card:not(.has-error):not(.has-story-error) {
+          display: none;
+      }
+
+      #filter-infos:target ~ main .card:not(.has-info) {
+          display: none;
+      }
+
+      #filter-story-errors:target ~ main .card:not(.has-story-error) {
+          display: none;
+      }
+
+      #filter-story-warnings:target ~ main .card:not(.has-story-warning) {
+          display: none;
+      }
+
+      #filter-no-api:target ~ main .card:not(.missing-api) {
+          display: none;
+      }
+
+      #filter-doc-errors:target ~ main .card:not(.has-doc-error) {
+          display: none;
+      }
+
+      #filter-docs:target ~ main .card:has(> .tg-docs),
+      #filter-docs:target ~ main .card.is-doc {
+          display: block;
+      }
+
+      #filter-docs:target ~ main .card:not(:has(> .tg-docs)):not(.is-doc) {
+          display: none;
+      }
+
+      #filter-all:target ~ main .card {
+          display: block;
+      }
+
+      /* In errors view, hide standalone component-error cards in the regular grid (they will appear in groups) */
+      #filter-errors:target ~ main .grid .card.has-error {
+          display: none;
+      }
+
+      /* Show grouped section only in errors view */
+      #filter-errors:target ~ main .error-groups {
+          display: block;
+      }
+
+      /* Section titles */
+      .section-title {
+          font-size: 16px;
+          font-weight: 600;
+          color: var(--muted);
+          margin: 24px 0 12px;
+          padding-bottom: 8px;
+          border-bottom: 1px solid var(--border);
+      }
+      .section-title:first-child {
+          margin-top: 0;
+      }
+
+      /* When a toggle is checked, show the corresponding panel */
+      .card > .tg-err:checked ~ .panels .panel-err {
+          display: grid;
+      }
+      
+      .card > .tg-info:checked ~ .panels .panel-info {
+          display: grid;
+      }
+      
+      .card > .tg-stories:checked ~ .panels .panel-stories {
+          display: grid;
+      }
+
+      .card > .tg-docs:checked ~ .panels .panel-docs {
+          display: grid;
+      }
+
+      .card > .tg-subcomponents:checked ~ .panels .panel-subcomponents {
+          display: grid;
+      }
+
+      .card > .tg-content:checked ~ .panels .panel-content {
+          display: grid;
+      }
+
+      /* Add vertical spacing around panels only when any panel is visible */
+      .card > .tg-err:checked ~ .panels,
+      .card > .tg-info:checked ~ .panels,
+      .card > .tg-stories:checked ~ .panels,
+      .card > .tg-docs:checked ~ .panels,
+      .card > .tg-subcomponents:checked ~ .panels,
+      .card > .tg-content:checked ~ .panels,
+      .card > .tg-props:checked ~ .panels {
+          margin: 10px 0;
+      }
+
+      /* Optional: a subtle 1px ring on the active badge, using :has() if available */
+      @supports selector(.card:has(.tg-err:checked)) {
+          .card:has(.tg-err:checked) label[for$='-err'],
+          .card:has(.tg-info:checked) label[for$='-info'],
+          .card:has(.tg-stories:checked) label[for$='-stories'],
+          .card:has(.tg-docs:checked) label[for$='-docs'],
+          .card:has(.tg-subcomponents:checked) label[for$='-subcomponents'],
+          .card:has(.tg-content:checked) label[for$='-content'],
+          .card:has(.tg-props:checked) label[for$='-props'] {
+              box-shadow: 0 0 0 1px currentColor;
+              border-color: currentColor;
+          }
+      }
+
+      /* Wrap long lines in code blocks at ~120 characters */
+      pre, code {
+          font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+      pre {
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+          word-break: break-word;
+          overflow-x: auto; /* fallback for extremely long tokens */
+          margin: 8px 0 0;
+      }
+      pre > code {
+          display: block;
+          white-space: inherit;
+          overflow-wrap: inherit;
+          word-break: inherit;
+          inline-size: min(100%, 120ch);
+      }
+
+      /* MDX content container for docs */
+      .mdx-content {
+          background: #0f131b;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          padding: 12px;
+          max-height: 400px;
+          overflow-y: auto;
+          margin-top: 8px;
+      }
+  </style>
+</head>
+<body>
+<!-- Hidden targets for the top-level filters -->
+<span id="filter-all"></span>
+<span id="filter-errors"></span>
+<span id="filter-infos"></span>
+<span id="filter-story-errors"></span>
+<span id="filter-story-warnings"></span>
+<span id="filter-no-api"></span>
+<span id="filter-doc-errors"></span>
+<span id="filter-docs"></span>
+<header>
+  <div class="wrap">
+    <h1>Manifest Debugger</h1>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">4/7 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">7/7 infos</a><span class="filter-pill ok" aria-disabled="true">17 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">20 docs ok</a></div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <div class="note ok" style="margin-bottom: 16px;">
+              Using <code>react-component-meta</code>. Generation took <strong>0.0s</strong>.
+            </div>
+    <h2 class="section-title">Components</h2>
+    <div class="grid" role="list">
+      
+<article
+  id="actions-button"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Button">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Button</h2>
+      <div class="badges">
+        <label for="c-0-actions-button-props" class="badge ok as-toggle">31 prop types</label>
+        <label for="c-0-actions-button-info" class="badge info as-toggle">1 info</label>
+        <label for="c-0-actions-button-stories" class="badge ok as-toggle">5 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/stories/Button.stories.tsx">actions-button · ./apps/storybook/stories/Button.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-0-actions-button-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-0-actions-button-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-0-actions-button-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">31 prop types</span>
+            </div>
+            <pre><code>Component: packages\ui\dist\index.js::Button</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * A ref for imperative actions.
+ * It currently only supports `focusVisible()` action.
+ */
+action?: Ref&lt;ButtonBaseActions&gt; | undefined
+
+/**
+ * If `true`, the ripples are centered.
+ * They won&#39;t start at the cursor interaction position.
+ */
+centerRipple?: boolean = false
+
+/**
+ * The content of the component.
+ */
+children?: ReactNode
+
+/**
+ * Override or extend the styles applied to the component.
+ */
+classes?: Partial&lt;ButtonClasses&gt; &amp; Partial&lt;ClassNameMap&lt;never&gt;&gt;
+
+/**
+ * A CSS class name applied to the root element.
+ */
+className?: string
+
+/**
+ * The color of the component.
+ * It supports both default and custom theme colors, which can be added as shown in the
+ * [palette customization guide](https://mui.com/material-ui/customization/palette/#custom-colors).
+ */
+color?: &quot;error&quot; | &quot;info&quot; | &quot;inherit&quot; | &quot;primary&quot; | &quot;secondary&quot; | &quot;success&quot; | &quot;warning&quot; = &#39;primary&#39;
+
+/**
+ * If `true`, the component is disabled.
+ */
+disabled?: boolean = false
+
+/**
+ * If `true`, no elevation is used.
+ */
+disableElevation?: boolean = false
+
+/**
+ * If `true`, the  keyboard focus ripple is disabled.
+ */
+disableFocusRipple?: boolean = false
+
+/**
+ * If `true`, the ripple effect is disabled.
+ * 
+ * ⚠️ Without a ripple there is no styling for :focus-visible by default. Be sure
+ * to highlight the element by applying separate styles with the `.Mui-focusVisible` class.
+ */
+disableRipple?: boolean = false
+
+/**
+ * If `true`, the touch ripple effect is disabled.
+ */
+disableTouchRipple?: boolean = false
+
+/**
+ * Element placed after the children.
+ */
+endIcon?: ReactNode
+
+/**
+ * If `true`, the base button will have a keyboard focus ripple.
+ */
+focusRipple?: boolean = false
+
+/**
+ * This prop can help identify which element has keyboard focus.
+ * The class name will be applied when the element gains the focus through keyboard interaction.
+ * It&#39;s a polyfill for the [CSS :focus-visible selector](https://drafts.csswg.org/selectors-4/#the-focus-visible-pseudo).
+ * The rationale for using this feature [is explained here](https://github.com/WICG/focus-visible/blob/HEAD/explainer.md).
+ * A [polyfill can be used](https://github.com/WICG/focus-visible) to apply a `focus-visible` class to other components
+ * if needed.
+ */
+focusVisibleClassName?: string
+
+/**
+ * If `true`, the button will take up the full width of its container.
+ */
+fullWidth?: boolean = false
+
+/**
+ * The URL to link to when the button is clicked.
+ * If defined, an `a` element will be used as the root node.
+ */
+href?: string
+
+/**
+ * The component used to render a link when the `href` prop is provided.
+ */
+LinkComponent?: ElementType&lt;any, keyof IntrinsicElements&gt; | undefined = &#39;a&#39;
+
+/**
+ * If `true`, the loading indicator is visible and the button is disabled.
+ * If `true | false`, the loading wrapper is always rendered before the children to prevent [Google Translation Crash](https://github.com/mui/material-ui/issues/27853).
+ */
+loading?: boolean | null | undefined = null
+
+/**
+ * Element placed before the children if the button is in loading state.
+ * The node should contain an element with `role=&quot;progressbar&quot;` with an accessible name.
+ * By default, it renders a `CircularProgress` that is labeled by the button itself.
+ */
+loadingIndicator?: ReactNode = &lt;CircularProgress color=&quot;inherit&quot; size={16} /&gt;
+
+/**
+ * The loading indicator can be positioned on the start, end, or the center of the button.
+ */
+loadingPosition?: &quot;start&quot; | &quot;end&quot; | &quot;center&quot; = &#39;center&#39;
+
+/**
+ * Whether the custom component is expected to render a native `&lt;button&gt;` element
+ * when passing a React component to the `component` or `slots` prop.
+ */
+nativeButton?: boolean
+
+/**
+ * Callback fired when the component is focused with a keyboard.
+ * We trigger a `onFocus` callback too.
+ */
+onFocusVisible?: FocusEventHandler&lt;any&gt;
+
+/**
+ * The size of the component.
+ * `small` is equivalent to the dense button styling.
+ */
+size?: &quot;large&quot; | &quot;medium&quot; | &quot;small&quot; = &#39;medium&#39;
+
+/**
+ * Element placed before the children.
+ */
+startIcon?: ReactNode
+
+style?: CSSProperties
+
+/**
+ * The system prop that allows defining system overrides as well as additional CSS styles.
+ */
+sx?: SxProps&lt;Theme&gt; | undefined
+
+/**
+ * The `tabIndex` of the root element.
+ */
+tabIndex?: number = 0
+
+/**
+ * Props applied to the `TouchRipple` element.
+ */
+TouchRippleProps?: Partial&lt;TouchRippleProps&gt;
+
+/**
+ * A ref that points to the `TouchRipple` element.
+ */
+touchRippleRef?: Ref&lt;TouchRippleActions&gt; | undefined
+
+/**
+ * The HTML [`type`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button#type)
+ * attribute applied to `button` and `a` elements.
+ * Ignored when rendering non-native buttons.
+ */
+type?: string = &#39;button&#39;
+
+/**
+ * The variant to use.
+ */
+variant?: &quot;contained&quot; | &quot;outlined&quot; | &quot;text&quot; = &#39;text&#39;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Button, IconButton, Surface } from '@afonsong03/ui';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Playground = () =&gt; (
+  &lt;Button variant=&quot;contained&quot; color=&quot;primary&quot; size=&quot;medium&quot;&gt;
+    Save changes
+  &lt;/Button&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Loading</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Loading = () =&gt; (
+  &lt;Button variant=&quot;contained&quot; color=&quot;primary&quot; size=&quot;medium&quot; loading&gt;
+    Saving
+  &lt;/Button&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Variants</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Variants = () =&gt; (
+  &lt;Stack spacing={2}&gt;
+    {([&quot;contained&quot;, &quot;outlined&quot;, &quot;text&quot;] as const).map((variant) =&gt; (
+      &lt;Stack key={variant} direction=&quot;row&quot; useFlexGap spacing={1} sx={{ flexWrap: &quot;wrap&quot; }}&gt;
+        &lt;Button variant={variant}&gt;Primary&lt;/Button&gt;
+        &lt;Button variant={variant} color=&quot;secondary&quot;&gt;
+          Secondary
+        &lt;/Button&gt;
+        &lt;Button variant={variant} color=&quot;error&quot;&gt;
+          Destructive
+        &lt;/Button&gt;
+        &lt;Button variant={variant} disabled&gt;
+          Unavailable
+        &lt;/Button&gt;
+      &lt;/Stack&gt;
+    ))}
+  &lt;/Stack&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Sizes And Icons</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const SizesAndIcons = () =&gt; (
+  &lt;Stack spacing={2}&gt;
+    &lt;Stack direction=&quot;row&quot; spacing={1} useFlexGap sx={{ alignItems: &quot;center&quot;, flexWrap: &quot;wrap&quot; }}&gt;
+      {([&quot;small&quot;, &quot;medium&quot;, &quot;large&quot;] as const).map((size) =&gt; (
+        &lt;Button
+          key={size}
+          size={size}
+          variant=&quot;outlined&quot;
+          startIcon={&lt;span aria-hidden=&quot;true&quot;&gt;+&lt;/span&gt;}
+        &gt;
+          {size}
+        &lt;/Button&gt;
+      ))}
+    &lt;/Stack&gt;
+    &lt;Stack direction=&quot;row&quot; spacing={1}&gt;
+      &lt;Button variant=&quot;contained&quot; endIcon={&lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;}&gt;
+        Continue
+      &lt;/Button&gt;
+      &lt;IconButton aria-label=&quot;Add item&quot; color=&quot;primary&quot;&gt;
+        &lt;span aria-hidden=&quot;true&quot;&gt;+&lt;/span&gt;
+      &lt;/IconButton&gt;
+    &lt;/Stack&gt;
+  &lt;/Stack&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Contained Toolbar</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const ContainedToolbar = () =&gt; (
+  &lt;Stack spacing={2}&gt;
+    &lt;Typography component=&quot;p&quot;&gt;Hover, press and focus the first and last actions.&lt;/Typography&gt;
+    &lt;Surface
+      sx={{ p: 0, borderRadius: 999, overflow: &quot;hidden&quot;, width: &quot;fit-content&quot;, maxWidth: &quot;100%&quot; }}
+    &gt;
+      &lt;Stack direction=&quot;row&quot; sx={{ overflowX: &quot;auto&quot; }}&gt;
+        &lt;Button sx={{ borderRadius: &quot;999px 0 0 999px&quot; }}&gt;Overview&lt;/Button&gt;
+        &lt;Button sx={{ borderRadius: 0 }}&gt;Projects&lt;/Button&gt;
+        &lt;Button sx={{ borderRadius: &quot;0 999px 999px 0&quot; }}&gt;Settings&lt;/Button&gt;
+      &lt;/Stack&gt;
+    &lt;/Surface&gt;
+  &lt;/Stack&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="overlays-dialog"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Dialog">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Dialog</h2>
+      <div class="badges">
+        <label for="c-1-overlays-dialog-props" class="badge ok as-toggle">35 prop types</label>
+        <label for="c-1-overlays-dialog-info" class="badge info as-toggle">1 info</label>
+        <label for="c-1-overlays-dialog-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/stories/Dialog.stories.tsx">overlays-dialog · ./apps/storybook/stories/Dialog.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-1-overlays-dialog-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-1-overlays-dialog-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-1-overlays-dialog-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">35 prop types</span>
+            </div>
+            <pre><code>Component: packages\ui\dist\index.js::Dialog</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>actions?: ReactNode
+
+/**
+ * The id(s) of the element(s) that describe the dialog.
+ */
+aria-describedby?: string
+
+/**
+ * The id(s) of the element(s) that label the dialog.
+ */
+aria-labelledby?: string
+
+/**
+ * Informs assistive technologies that the element is modal.
+ * It&#39;s added on the element with role=&quot;dialog&quot;.
+ */
+aria-modal?: boolean | &quot;true&quot; | &quot;false&quot; | undefined = true
+
+/**
+ * Dialog children, usually the included sub-components.
+ */
+children?: ReactNode
+
+/**
+ * Override or extend the styles applied to the component.
+ */
+classes?: Partial&lt;DialogClasses&gt;
+
+/**
+ * When set to true the Modal waits until a nested Transition is completed before closing.
+ */
+closeAfterTransition?: boolean = false
+
+closeLabel?: string
+
+component?: ElementType&lt;any, keyof IntrinsicElements&gt; | undefined
+
+/**
+ * An HTML element or function that returns one.
+ * The `container` will have the portal children appended to it.
+ * 
+ * You can also provide a callback, which is called in a React layout effect.
+ * This lets you set the container from a ref, and also makes server-side rendering possible.
+ * 
+ * By default, it uses the body of the top-level document object,
+ * so it&#39;s simply `document.body` most of the time.
+ */
+container?: Element | (() =&gt; Element | null) | null | undefined
+
+/**
+ * If `true`, the modal will not automatically shift focus to itself when it opens, and
+ * replace it to the last focused element when it closes.
+ * This also works correctly with any modal children that have the `disableAutoFocus` prop.
+ * 
+ * Generally this should never be set to `true` as it makes the modal less
+ * accessible to assistive technologies, like screen readers.
+ */
+disableAutoFocus?: boolean = false
+
+/**
+ * If `true`, the modal will not prevent focus from leaving the modal while open.
+ * 
+ * Generally this should never be set to `true` as it makes the modal less
+ * accessible to assistive technologies, like screen readers.
+ */
+disableEnforceFocus?: boolean = false
+
+/**
+ * The `children` will be under the DOM hierarchy of the parent component.
+ */
+disablePortal?: boolean = false
+
+/**
+ * If `true`, the modal will not restore focus to previously focused element once
+ * modal is hidden or unmounted.
+ */
+disableRestoreFocus?: boolean = false
+
+/**
+ * Disable the scroll lock behavior.
+ */
+disableScrollLock?: boolean = false
+
+/**
+ * If `true`, the dialog is full-screen.
+ */
+fullScreen?: boolean = false
+
+/**
+ * If `true`, the dialog stretches to `maxWidth`.
+ * 
+ * Notice that the dialog width grow is limited by the default margin.
+ */
+fullWidth?: boolean = false
+
+/**
+ * If `true`, the backdrop is not rendered.
+ */
+hideBackdrop?: boolean = false
+
+/**
+ * Always keep the children in the DOM.
+ * This prop can be useful in SEO situation or
+ * when you want to maximize the responsiveness of the Modal.
+ */
+keepMounted?: boolean = false
+
+/**
+ * Determine the max-width of the dialog.
+ * The dialog width grows with the size of the screen.
+ * Set to `false` to disable `maxWidth`.
+ */
+maxWidth?: false | Breakpoint | undefined = &#39;sm&#39;
+
+/**
+ * Callback fired when the component requests to be closed.
+ */
+onClose?: (event: {}, reason: &quot;backdropClick&quot; | &quot;escapeKeyDown&quot;) =&gt; void
+
+onRequestClose?: () =&gt; void
+
+/**
+ * A function called when a transition enters.
+ */
+onTransitionEnter?: () =&gt; void
+
+/**
+ * A function called when a transition has exited.
+ */
+onTransitionExited?: () =&gt; void
+
+/**
+ * If `true`, the component is shown.
+ */
+open: boolean
+
+/**
+ * The component used to render the body of the dialog.
+ */
+PaperComponent?: JSXElementConstructor&lt;PaperProps&gt; | undefined = Paper
+
+/**
+ * Allows getting a ref to the component instance.
+ * Once the component unmounts, React will set `ref.current` to `null`
+ * (or call the ref with `null` if you passed a callback ref).
+ */
+ref?: ((instance: HTMLDivElement | null) =&gt; void | (() =&gt; VoidOrUndefinedOnly)) | RefObject&lt;HTMLDivElement | null&gt; | null | undefined
+
+/**
+ * The ARIA role for the dialog element.
+ * The main dialog role is `dialog`, but `alertdialog` can be used if the content of the dialog requires immediate attention.
+ * See https://www.w3.org/TR/wai-aria-1.2/#dialog and https://www.w3.org/TR/wai-aria-1.2/#alertdialog for more details.
+ */
+role?: &quot;dialog&quot; | &quot;alertdialog&quot; = &#39;dialog&#39;
+
+/**
+ * Determine the container for scrolling the dialog.
+ */
+scroll?: &quot;body&quot; | &quot;paper&quot; = &#39;paper&#39;
+
+/**
+ * The props used for each slot inside.
+ */
+slotProps?: { root?: SlotProps&lt;ElementType&lt;ModalProps, keyof IntrinsicElements&gt;, DialogRootSlotPropsOverrides, DialogOwnerState&gt; | undefined; backdrop?: SlotProps&lt;...&gt; | undefined; container?: SlotProps&lt;...&gt; | undefined; transition?: SlotComponentProps&lt;...&gt; | undefined; paper?: SlotProps&lt;...&gt; | undefined; } = {}
+
+/**
+ * The components used for each slot inside.
+ */
+slots?: Partial&lt;DialogSlots&gt; = {}
+
+style?: CSSProperties
+
+/**
+ * The system prop that allows defining system overrides as well as additional CSS styles.
+ */
+sx?: SxProps&lt;Theme&gt; | undefined
+
+title: ReactNode
+
+/**
+ * The duration for the transition, in milliseconds.
+ * You may specify a single timeout for all transitions, or individually with an object.
+ */
+transitionDuration?: number | { appear?: number | undefined; enter?: number | undefined; exit?: number | undefined; } | undefined = {
+enter: theme.transitions.duration.enteringScreen,
+exit: theme.transitions.duration.leavingScreen,
+}</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Button, Dialog, InfoHint, TextField } from '@afonsong03/ui';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Focus And Help</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const FocusAndHelp = () =&gt; &lt;DialogDemo /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="forms-fields"
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Fields">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Fields</h2>
+      <div class="badges">
+        <label for="c-2-forms-fields-err" class="badge err as-toggle">API error</label>
+        <label for="c-2-forms-fields-info" class="badge info as-toggle">1 info</label>
+        <label for="c-2-forms-fields-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/stories/Fields.stories.tsx">forms-fields · ./apps/storybook/stories/Fields.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-2-forms-fields-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-2-forms-fields-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-2-forms-fields-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+apps/storybook/stories/Fields.stories.tsx: (14:0)
+&gt; 14 | const meta = {
+     | ^
+
+./apps/storybook/stories/Fields.stories.tsx:
+import { useState } from &quot;react&quot;;
+import type { Meta, StoryObj } from &quot;@storybook/react-vite&quot;;
+import Stack from &quot;@mui/material/Stack&quot;;
+import Typography from &quot;@mui/material/Typography&quot;;
+import {
+  MoneyField,
+  IntegerField,
+  TextField,
+  FormActionBar,
+  Surface,
+  isNumericValid,
+} from &quot;@afonsong03/ui&quot;;
+
+const meta = {
+  title: &quot;Forms/Fields&quot;,
+  parameters: {
+    docs: {
+      description: {
+        component:
+          &quot;Editing text is preserved. Invalid signs, characters, precision and bounds produce local errors. Consumers own submit eligibility and server validation. Decimal inputs accept comma or dot by default, reject grouping/exponent notation and can require the locale separator. Currency precision follows Intl unless explicitly configured.&quot;,
+      },
+    },
+  },
+} satisfies Meta;
+export default meta;
+type Story = StoryObj&lt;typeof meta&gt;;
+function ValidatedForm() {
+  const [amount, setAmount] = useState(&quot;&quot;);
+  const [name, setName] = useState(&quot;&quot;);
+  const [saved, setSaved] = useState(false);
+  const valid = name.trim() &amp;&amp; isNumericValid(amount, { required: true, mode: &quot;positive&quot; });
+  return (
+    &lt;Surface
+      component=&quot;form&quot;
+      aria-label=&quot;Example settings&quot;
+      onSubmit={(event) =&gt; {
+        event.preventDefault();
+        if (valid) setSaved(true);
+      }}
+      sx={{ maxWidth: 560 }}
+    &gt;
+      &lt;Stack spacing={2}&gt;
+        &lt;TextField
+          label=&quot;Project name&quot;
+          required
+          value={name}
+          onChange={(event) =&gt; {
+            setName(event.target.value);
+            setSaved(false);
+          }}
+          placeholder=&quot;A new project&quot;
+        /&gt;
+        &lt;MoneyField
+          label=&quot;Amount&quot;
+          required
+          currency=&quot;EUR&quot;
+          value={amount}
+          onValueChange={(value) =&gt; {
+            setAmount(value);
+            setSaved(false);
+          }}
+          placeholder=&quot;1250,00&quot;
+        /&gt;
+        &lt;FormActionBar
+          primaryLabel=&quot;Save changes&quot;
+          pendingLabel=&quot;Saving&quot;
+          disabled={!valid}
+          cancelLabel=&quot;Reset&quot;
+          onCancel={() =&gt; {
+            setName(&quot;&quot;);
+            setAmount(&quot;&quot;);
+            setSaved(false);
+          }}
+        /&gt;
+        {saved &amp;&amp; &lt;Typography role=&quot;status&quot;&gt;Settings saved.&lt;/Typography&gt;}
+      &lt;/Stack&gt;
+    &lt;/Surface&gt;
+  );
+}
+export const Validation: Story = { render: () =&gt; &lt;ValidatedForm /&gt; };
+function CurrenciesDemo() {
+  const [eur, setEur] = useState(&quot;12,50&quot;);
+  const [jpy, setJpy] = useState(&quot;100&quot;);
+  const [kwd, setKwd] = useState(&quot;1.234&quot;);
+  const [count, setCount] = useState(&quot;0&quot;);
+  return (
+    &lt;Stack spacing={2} sx={{ maxWidth: 560 }}&gt;
+      &lt;MoneyField label=&quot;Euro amount&quot; currency=&quot;EUR&quot; value={eur} onValueChange={setEur} /&gt;
+      &lt;MoneyField label=&quot;Yen amount&quot; currency=&quot;JPY&quot; value={jpy} onValueChange={setJpy} /&gt;
+      &lt;MoneyField label=&quot;Dinar amount&quot; currency=&quot;KWD&quot; value={kwd} onValueChange={setKwd} /&gt;
+      &lt;IntegerField label=&quot;Whole number&quot; min={0} max={20} value={count} onValueChange={setCount} /&gt;
+      &lt;TextField
+        label=&quot;Read-only value&quot;
+        defaultValue=&quot;Controlled by the product&quot;
+        slotProps={{ input: { readOnly: true } }}
+      /&gt;
+    &lt;/Stack&gt;
+  );
+}
+export const CurrenciesAndBounds: Story = { render: () =&gt; &lt;CurrenciesDemo /&gt; };
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { FormActionBar, IntegerField, MoneyField, Surface, TextField } from '@afonsong03/ui';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Validation</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Validation = () =&gt; &lt;ValidatedForm /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Currencies And Bounds</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const CurrenciesAndBounds = () =&gt; &lt;CurrenciesDemo /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="help-infohint"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="InfoHint">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> InfoHint</h2>
+      <div class="badges">
+        <label for="c-3-help-infohint-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-3-help-infohint-info" class="badge info as-toggle">1 info</label>
+        <label for="c-3-help-infohint-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/stories/Help.stories.tsx">help-infohint · ./apps/storybook/stories/Help.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-3-help-infohint-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-3-help-infohint-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-3-help-infohint-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">4 prop types</span>
+            </div>
+            <pre><code>Component: packages\ui\dist\index.js::InfoHint</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>icon?: ReactNode
+
+label: string
+
+placement?: &quot;top&quot; | &quot;right&quot; | &quot;bottom&quot; | &quot;left&quot;
+
+text: ReactNode</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { InfoHint, Surface } from '@afonsong03/ui';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Playground = () =&gt; (
+  &lt;InfoHint
+    label=&quot;project capacity&quot;
+    text={&quot;Choose how many people can join this project.\n\nYou can change this limit later. Existing members are not removed automatically.&quot;}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Beside Heading</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const BesideHeading = () =&gt; &lt;Surface&gt;
+  &lt;Stack direction=&quot;row&quot; spacing={0.25} sx={{ alignItems: &quot;center&quot; }}&gt;
+    &lt;Typography variant=&quot;h6&quot;&gt;Project capacity&lt;/Typography&gt;
+    &lt;InfoHint
+      label=&quot;project capacity&quot;
+      text={&quot;Choose how many people can join this project.\n\nYou can change this limit later. Existing members are not removed automatically.&quot;}
+    /&gt;
+  &lt;/Stack&gt;
+&lt;/Surface&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Structured Content</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const StructuredContent = () =&gt; (
+  &lt;InfoHint
+    label=&quot;options&quot;
+    text={&lt;&gt;
+      &lt;p&gt;Choose an option for this workspace.&lt;/p&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Private: available only to members.&lt;/li&gt;
+        &lt;li&gt;Shared: available to invited collaborators.&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/&gt;}
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="forms-optional-date-field"
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Optionaldatefield">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Optionaldatefield</h2>
+      <div class="badges">
+        <label for="c-4-forms-optional-date-field-err" class="badge err as-toggle">API error</label>
+        <label for="c-4-forms-optional-date-field-info" class="badge info as-toggle">1 info</label>
+        <label for="c-4-forms-optional-date-field-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/stories/Date.stories.tsx">forms-optional-date-field · ./apps/storybook/stories/Date.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-4-forms-optional-date-field-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-4-forms-optional-date-field-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-4-forms-optional-date-field-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+apps/storybook/stories/Date.stories.tsx: (5:0)
+&gt; 5 | const meta = {
+    | ^
+
+./apps/storybook/stories/Date.stories.tsx:
+import { useState } from &quot;react&quot;;
+import type { Meta, StoryObj } from &quot;@storybook/react-vite&quot;;
+import { DateField } from &quot;@afonsong03/ui/date&quot;;
+
+const meta = {
+  title: &quot;Forms/Optional date field&quot;,
+  parameters: {
+    docs: {
+      description: {
+        component:
+          &quot;Import from @afonsong03/ui/date, not the core entry. Requires the optional @mui/x-date-pickers and dayjs peers. Values are date-only YYYY-MM-DD strings, never implicit UTC timestamps. The first adapter includes English and Portuguese calendar messages. Supply the calendar button label in the active product language.&quot;,
+      },
+    },
+  },
+} satisfies Meta;
+export default meta;
+type Story = StoryObj&lt;typeof meta&gt;;
+function DateDemo() {
+  const [date, setDate] = useState(&quot;2026-12-17&quot;);
+  return (
+    &lt;DateField
+      label=&quot;Target date&quot;
+      calendarLabel=&quot;Open target date calendar&quot;
+      value={date}
+      onValueChange={setDate}
+    /&gt;
+  );
+}
+export const Calendar: Story = { render: () =&gt; &lt;DateDemo /&gt; };
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { DateField } from '@afonsong03/ui/date';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Calendar</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Calendar = () =&gt; &lt;DateDemo /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="feedback-states"
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="States">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> States</h2>
+      <div class="badges">
+        <label for="c-5-feedback-states-err" class="badge err as-toggle">API error</label>
+        <label for="c-5-feedback-states-info" class="badge info as-toggle">1 info</label>
+        <label for="c-5-feedback-states-stories" class="badge ok as-toggle">4 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/stories/States.stories.tsx">feedback-states · ./apps/storybook/stories/States.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-5-feedback-states-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-5-feedback-states-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-5-feedback-states-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+apps/storybook/stories/States.stories.tsx: (13:0)
+&gt; 13 | const meta = {
+     | ^
+
+./apps/storybook/stories/States.stories.tsx:
+import { useState } from &quot;react&quot;;
+import type { Meta, StoryObj } from &quot;@storybook/react-vite&quot;;
+import Stack from &quot;@mui/material/Stack&quot;;
+import {
+  Button,
+  EmptyState,
+  LoadingState,
+  TaskFeedback,
+  ResponsiveGrid,
+  type EmptyStateVariant,
+} from &quot;@afonsong03/ui&quot;;
+
+const meta = {
+  title: &quot;Feedback/States&quot;,
+  parameters: {
+    docs: {
+      description: {
+        component:
+          &quot;Use illustrated EmptyState only after a successful empty read. Loading and failures are distinct. TaskFeedback is owned by a local operation; at most one banner is visible, and other issues remain discoverable. Dismissing an error does not clear a draft or make an invalid action valid.&quot;,
+      },
+    },
+  },
+} satisfies Meta;
+export default meta;
+type Story = StoryObj&lt;typeof meta&gt;;
+export const Empty: Story = {
+  render: () =&gt; (
+    &lt;EmptyState
+      title=&quot;No projects yet&quot;
+      description=&quot;Create your first project to organize your work.&quot;
+      actionLabel=&quot;Create project&quot;
+      onAction={() =&gt; undefined}
+    /&gt;
+  ),
+};
+export const Illustrations: Story = {
+  render: () =&gt; (
+    &lt;ResponsiveGrid minColumnWidth=&quot;15rem&quot;&gt;
+      {(
+        [
+          &quot;records&quot;,
+          &quot;search&quot;,
+          &quot;notifications&quot;,
+          &quot;checklist&quot;,
+          &quot;calendar&quot;,
+          &quot;rules&quot;,
+          &quot;chart&quot;,
+          &quot;goals&quot;,
+        ] as EmptyStateVariant[]
+      ).map((illustration) =&gt; (
+        &lt;EmptyState key={illustration} title={illustration} illustration={illustration} compact /&gt;
+      ))}
+    &lt;/ResponsiveGrid&gt;
+  ),
+};
+export const Loading: Story = { render: () =&gt; &lt;LoadingState label=&quot;Loading projects&quot; /&gt; };
+function LocalFailure() {
+  const [attempt, setAttempt] = useState(0);
+  return (
+    &lt;Stack spacing={2}&gt;
+      &lt;Button variant=&quot;outlined&quot; onClick={() =&gt; setAttempt((value) =&gt; value + 1)}&gt;
+        Simulate a new failed action
+      &lt;/Button&gt;
+      &lt;TaskFeedback
+        owner=&quot;catalogue.save&quot;
+        issueKey={`attempt-${attempt}`}
+        label=&quot;Save project&quot;
+        action={&lt;Button onClick={() =&gt; setAttempt((value) =&gt; value + 1)}&gt;Try again&lt;/Button&gt;}
+      &gt;
+        The project could not be saved. Your changes are still available.
+      &lt;/TaskFeedback&gt;
+      &lt;TaskFeedback owner=&quot;catalogue.background&quot; severity=&quot;warning&quot; label=&quot;Connection&quot;&gt;
+        Some data may be out of date.
+      &lt;/TaskFeedback&gt;
+    &lt;/Stack&gt;
+  );
+}
+export const LocalErrors: Story = { render: () =&gt; &lt;LocalFailure /&gt; };
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Button, EmptyState, LoadingState, ResponsiveGrid, TaskFeedback } from '@afonsong03/ui';
+import Stack from '@mui/material/Stack';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Empty</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Empty = () =&gt; (
+  &lt;EmptyState
+    title=&quot;No projects yet&quot;
+    description=&quot;Create your first project to organize your work.&quot;
+    actionLabel=&quot;Create project&quot;
+    onAction={() =&gt; undefined}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Illustrations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Illustrations = () =&gt; (
+  &lt;ResponsiveGrid minColumnWidth=&quot;15rem&quot;&gt;
+    {(
+      [
+        &quot;records&quot;,
+        &quot;search&quot;,
+        &quot;notifications&quot;,
+        &quot;checklist&quot;,
+        &quot;calendar&quot;,
+        &quot;rules&quot;,
+        &quot;chart&quot;,
+        &quot;goals&quot;,
+      ] as EmptyStateVariant[]
+    ).map((illustration) =&gt; (
+      &lt;EmptyState key={illustration} title={illustration} illustration={illustration} compact /&gt;
+    ))}
+  &lt;/ResponsiveGrid&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Loading</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Loading = () =&gt; &lt;LoadingState label=&quot;Loading projects&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Local Errors</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const LocalErrors = () =&gt; &lt;LocalFailure /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="foundations-themes"
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Themes">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Themes</h2>
+      <div class="badges">
+        <label for="c-6-foundations-themes-err" class="badge err as-toggle">API error</label>
+        <label for="c-6-foundations-themes-info" class="badge info as-toggle">1 info</label>
+        <label for="c-6-foundations-themes-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/stories/Theme.stories.tsx">foundations-themes · ./apps/storybook/stories/Theme.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-6-foundations-themes-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-6-foundations-themes-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-6-foundations-themes-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+apps/storybook/stories/Theme.stories.tsx: (6:0)
+&gt; 6 | const meta = {
+    | ^
+
+./apps/storybook/stories/Theme.stories.tsx:
+import type { Meta, StoryObj } from &quot;@storybook/react-vite&quot;;
+import Stack from &quot;@mui/material/Stack&quot;;
+import Typography from &quot;@mui/material/Typography&quot;;
+import { Button, UIProvider, Surface, ResponsiveGrid, InfoHint } from &quot;@afonsong03/ui&quot;;
+
+const meta = {
+  title: &quot;Foundations/Themes&quot;,
+  parameters: {
+    docs: {
+      description: {
+        component:
+          &quot;Branding comes from semantic theme tokens. The provider does not read or write local storage. Global baseline/scrollbar styles are opt-in. Pass createUITheme overrides or a complete compatible MUI theme; supported per-instance sx styling is retained. The toolbar also changes theme, brand and UI messages for every story.&quot;,
+      },
+    },
+  },
+} satisfies Meta;
+export default meta;
+type Story = StoryObj&lt;typeof meta&gt;;
+export const TwoBrands: Story = {
+  render: () =&gt; (
+    &lt;ResponsiveGrid equalHeight&gt;
+      {([&quot;violet&quot;, &quot;ocean&quot;] as const).map((brand) =&gt; (
+        &lt;UIProvider key={brand} brand={brand} mode=&quot;light&quot;&gt;
+          &lt;Surface&gt;
+            &lt;Stack spacing={2}&gt;
+              &lt;Typography variant=&quot;h5&quot;&gt;
+                {brand === &quot;violet&quot; ? &quot;Violet studio&quot; : &quot;Ocean workspace&quot;}
+              &lt;/Typography&gt;
+              &lt;Typography color=&quot;text.secondary&quot;&gt;
+                The same components with a different identity.
+              &lt;/Typography&gt;
+              &lt;Stack
+                direction=&quot;row&quot;
+                spacing={1}
+                useFlexGap
+                sx={{ flexWrap: &quot;wrap&quot;, alignItems: &quot;center&quot; }}
+              &gt;
+                &lt;Button variant=&quot;contained&quot;&gt;Continue&lt;/Button&gt;
+                &lt;Button variant=&quot;outlined&quot; color=&quot;secondary&quot;&gt;
+                  Details
+                &lt;/Button&gt;
+                &lt;InfoHint
+                  label=&quot;branding&quot;
+                  text=&quot;Configure semantic tokens instead of copying components.&quot;
+                /&gt;
+              &lt;/Stack&gt;
+            &lt;/Stack&gt;
+          &lt;/Surface&gt;
+        &lt;/UIProvider&gt;
+      ))}
+    &lt;/ResponsiveGrid&gt;
+  ),
+};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Button, InfoHint, ResponsiveGrid, Surface, UIProvider } from '@afonsong03/ui';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Two Brands</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const TwoBrands = () =&gt; (
+  &lt;ResponsiveGrid equalHeight&gt;
+    {([&quot;violet&quot;, &quot;ocean&quot;] as const).map((brand) =&gt; (
+      &lt;UIProvider key={brand} brand={brand} mode=&quot;light&quot;&gt;
+        &lt;Surface&gt;
+          &lt;Stack spacing={2}&gt;
+            &lt;Typography variant=&quot;h5&quot;&gt;
+              {brand === &quot;violet&quot; ? &quot;Violet studio&quot; : &quot;Ocean workspace&quot;}
+            &lt;/Typography&gt;
+            &lt;Typography color=&quot;text.secondary&quot;&gt;
+              The same components with a different identity.
+            &lt;/Typography&gt;
+            &lt;Stack
+              direction=&quot;row&quot;
+              spacing={1}
+              useFlexGap
+              sx={{ flexWrap: &quot;wrap&quot;, alignItems: &quot;center&quot; }}
+            &gt;
+              &lt;Button variant=&quot;contained&quot;&gt;Continue&lt;/Button&gt;
+              &lt;Button variant=&quot;outlined&quot; color=&quot;secondary&quot;&gt;
+                Details
+              &lt;/Button&gt;
+              &lt;InfoHint
+                label=&quot;branding&quot;
+                text=&quot;Configure semantic tokens instead of copying components.&quot;
+              /&gt;
+            &lt;/Stack&gt;
+          &lt;/Stack&gt;
+        &lt;/Surface&gt;
+      &lt;/UIProvider&gt;
+    ))}
+  &lt;/ResponsiveGrid&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+    </div>
+    <div class="error-groups" role="region" aria-label="API error groups">
+        <section class="group">
+          <input id="no-component-found-toggle" class="group-tg" type="checkbox" hidden />
+          <label for="no-component-found-toggle" class="group-header">
+            <span class="caret">▸</span>
+            <span class="group-title">No component found</span>
+            <span class="group-count">4</span>
+          </label>
+          <div class="group-cards">
+<article
+  
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Fields">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Fields</h2>
+      <div class="badges">
+        <label for="c-error-0-forms-fields-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-0-forms-fields-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-0-forms-fields-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/stories/Fields.stories.tsx">forms-fields · ./apps/storybook/stories/Fields.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-0-forms-fields-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-0-forms-fields-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-0-forms-fields-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+apps/storybook/stories/Fields.stories.tsx: (14:0)
+&gt; 14 | const meta = {
+     | ^
+
+./apps/storybook/stories/Fields.stories.tsx:
+import { useState } from &quot;react&quot;;
+import type { Meta, StoryObj } from &quot;@storybook/react-vite&quot;;
+import Stack from &quot;@mui/material/Stack&quot;;
+import Typography from &quot;@mui/material/Typography&quot;;
+import {
+  MoneyField,
+  IntegerField,
+  TextField,
+  FormActionBar,
+  Surface,
+  isNumericValid,
+} from &quot;@afonsong03/ui&quot;;
+
+const meta = {
+  title: &quot;Forms/Fields&quot;,
+  parameters: {
+    docs: {
+      description: {
+        component:
+          &quot;Editing text is preserved. Invalid signs, characters, precision and bounds produce local errors. Consumers own submit eligibility and server validation. Decimal inputs accept comma or dot by default, reject grouping/exponent notation and can require the locale separator. Currency precision follows Intl unless explicitly configured.&quot;,
+      },
+    },
+  },
+} satisfies Meta;
+export default meta;
+type Story = StoryObj&lt;typeof meta&gt;;
+function ValidatedForm() {
+  const [amount, setAmount] = useState(&quot;&quot;);
+  const [name, setName] = useState(&quot;&quot;);
+  const [saved, setSaved] = useState(false);
+  const valid = name.trim() &amp;&amp; isNumericValid(amount, { required: true, mode: &quot;positive&quot; });
+  return (
+    &lt;Surface
+      component=&quot;form&quot;
+      aria-label=&quot;Example settings&quot;
+      onSubmit={(event) =&gt; {
+        event.preventDefault();
+        if (valid) setSaved(true);
+      }}
+      sx={{ maxWidth: 560 }}
+    &gt;
+      &lt;Stack spacing={2}&gt;
+        &lt;TextField
+          label=&quot;Project name&quot;
+          required
+          value={name}
+          onChange={(event) =&gt; {
+            setName(event.target.value);
+            setSaved(false);
+          }}
+          placeholder=&quot;A new project&quot;
+        /&gt;
+        &lt;MoneyField
+          label=&quot;Amount&quot;
+          required
+          currency=&quot;EUR&quot;
+          value={amount}
+          onValueChange={(value) =&gt; {
+            setAmount(value);
+            setSaved(false);
+          }}
+          placeholder=&quot;1250,00&quot;
+        /&gt;
+        &lt;FormActionBar
+          primaryLabel=&quot;Save changes&quot;
+          pendingLabel=&quot;Saving&quot;
+          disabled={!valid}
+          cancelLabel=&quot;Reset&quot;
+          onCancel={() =&gt; {
+            setName(&quot;&quot;);
+            setAmount(&quot;&quot;);
+            setSaved(false);
+          }}
+        /&gt;
+        {saved &amp;&amp; &lt;Typography role=&quot;status&quot;&gt;Settings saved.&lt;/Typography&gt;}
+      &lt;/Stack&gt;
+    &lt;/Surface&gt;
+  );
+}
+export const Validation: Story = { render: () =&gt; &lt;ValidatedForm /&gt; };
+function CurrenciesDemo() {
+  const [eur, setEur] = useState(&quot;12,50&quot;);
+  const [jpy, setJpy] = useState(&quot;100&quot;);
+  const [kwd, setKwd] = useState(&quot;1.234&quot;);
+  const [count, setCount] = useState(&quot;0&quot;);
+  return (
+    &lt;Stack spacing={2} sx={{ maxWidth: 560 }}&gt;
+      &lt;MoneyField label=&quot;Euro amount&quot; currency=&quot;EUR&quot; value={eur} onValueChange={setEur} /&gt;
+      &lt;MoneyField label=&quot;Yen amount&quot; currency=&quot;JPY&quot; value={jpy} onValueChange={setJpy} /&gt;
+      &lt;MoneyField label=&quot;Dinar amount&quot; currency=&quot;KWD&quot; value={kwd} onValueChange={setKwd} /&gt;
+      &lt;IntegerField label=&quot;Whole number&quot; min={0} max={20} value={count} onValueChange={setCount} /&gt;
+      &lt;TextField
+        label=&quot;Read-only value&quot;
+        defaultValue=&quot;Controlled by the product&quot;
+        slotProps={{ input: { readOnly: true } }}
+      /&gt;
+    &lt;/Stack&gt;
+  );
+}
+export const CurrenciesAndBounds: Story = { render: () =&gt; &lt;CurrenciesDemo /&gt; };
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { FormActionBar, IntegerField, MoneyField, Surface, TextField } from '@afonsong03/ui';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Validation</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Validation = () =&gt; &lt;ValidatedForm /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Currencies And Bounds</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const CurrenciesAndBounds = () =&gt; &lt;CurrenciesDemo /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Optionaldatefield">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Optionaldatefield</h2>
+      <div class="badges">
+        <label for="c-error-1-forms-optional-date-field-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-1-forms-optional-date-field-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-1-forms-optional-date-field-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/stories/Date.stories.tsx">forms-optional-date-field · ./apps/storybook/stories/Date.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-1-forms-optional-date-field-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-1-forms-optional-date-field-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-1-forms-optional-date-field-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+apps/storybook/stories/Date.stories.tsx: (5:0)
+&gt; 5 | const meta = {
+    | ^
+
+./apps/storybook/stories/Date.stories.tsx:
+import { useState } from &quot;react&quot;;
+import type { Meta, StoryObj } from &quot;@storybook/react-vite&quot;;
+import { DateField } from &quot;@afonsong03/ui/date&quot;;
+
+const meta = {
+  title: &quot;Forms/Optional date field&quot;,
+  parameters: {
+    docs: {
+      description: {
+        component:
+          &quot;Import from @afonsong03/ui/date, not the core entry. Requires the optional @mui/x-date-pickers and dayjs peers. Values are date-only YYYY-MM-DD strings, never implicit UTC timestamps. The first adapter includes English and Portuguese calendar messages. Supply the calendar button label in the active product language.&quot;,
+      },
+    },
+  },
+} satisfies Meta;
+export default meta;
+type Story = StoryObj&lt;typeof meta&gt;;
+function DateDemo() {
+  const [date, setDate] = useState(&quot;2026-12-17&quot;);
+  return (
+    &lt;DateField
+      label=&quot;Target date&quot;
+      calendarLabel=&quot;Open target date calendar&quot;
+      value={date}
+      onValueChange={setDate}
+    /&gt;
+  );
+}
+export const Calendar: Story = { render: () =&gt; &lt;DateDemo /&gt; };
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { DateField } from '@afonsong03/ui/date';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Calendar</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Calendar = () =&gt; &lt;DateDemo /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="States">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> States</h2>
+      <div class="badges">
+        <label for="c-error-2-feedback-states-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-2-feedback-states-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-2-feedback-states-stories" class="badge ok as-toggle">4 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/stories/States.stories.tsx">feedback-states · ./apps/storybook/stories/States.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-2-feedback-states-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-2-feedback-states-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-2-feedback-states-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+apps/storybook/stories/States.stories.tsx: (13:0)
+&gt; 13 | const meta = {
+     | ^
+
+./apps/storybook/stories/States.stories.tsx:
+import { useState } from &quot;react&quot;;
+import type { Meta, StoryObj } from &quot;@storybook/react-vite&quot;;
+import Stack from &quot;@mui/material/Stack&quot;;
+import {
+  Button,
+  EmptyState,
+  LoadingState,
+  TaskFeedback,
+  ResponsiveGrid,
+  type EmptyStateVariant,
+} from &quot;@afonsong03/ui&quot;;
+
+const meta = {
+  title: &quot;Feedback/States&quot;,
+  parameters: {
+    docs: {
+      description: {
+        component:
+          &quot;Use illustrated EmptyState only after a successful empty read. Loading and failures are distinct. TaskFeedback is owned by a local operation; at most one banner is visible, and other issues remain discoverable. Dismissing an error does not clear a draft or make an invalid action valid.&quot;,
+      },
+    },
+  },
+} satisfies Meta;
+export default meta;
+type Story = StoryObj&lt;typeof meta&gt;;
+export const Empty: Story = {
+  render: () =&gt; (
+    &lt;EmptyState
+      title=&quot;No projects yet&quot;
+      description=&quot;Create your first project to organize your work.&quot;
+      actionLabel=&quot;Create project&quot;
+      onAction={() =&gt; undefined}
+    /&gt;
+  ),
+};
+export const Illustrations: Story = {
+  render: () =&gt; (
+    &lt;ResponsiveGrid minColumnWidth=&quot;15rem&quot;&gt;
+      {(
+        [
+          &quot;records&quot;,
+          &quot;search&quot;,
+          &quot;notifications&quot;,
+          &quot;checklist&quot;,
+          &quot;calendar&quot;,
+          &quot;rules&quot;,
+          &quot;chart&quot;,
+          &quot;goals&quot;,
+        ] as EmptyStateVariant[]
+      ).map((illustration) =&gt; (
+        &lt;EmptyState key={illustration} title={illustration} illustration={illustration} compact /&gt;
+      ))}
+    &lt;/ResponsiveGrid&gt;
+  ),
+};
+export const Loading: Story = { render: () =&gt; &lt;LoadingState label=&quot;Loading projects&quot; /&gt; };
+function LocalFailure() {
+  const [attempt, setAttempt] = useState(0);
+  return (
+    &lt;Stack spacing={2}&gt;
+      &lt;Button variant=&quot;outlined&quot; onClick={() =&gt; setAttempt((value) =&gt; value + 1)}&gt;
+        Simulate a new failed action
+      &lt;/Button&gt;
+      &lt;TaskFeedback
+        owner=&quot;catalogue.save&quot;
+        issueKey={`attempt-${attempt}`}
+        label=&quot;Save project&quot;
+        action={&lt;Button onClick={() =&gt; setAttempt((value) =&gt; value + 1)}&gt;Try again&lt;/Button&gt;}
+      &gt;
+        The project could not be saved. Your changes are still available.
+      &lt;/TaskFeedback&gt;
+      &lt;TaskFeedback owner=&quot;catalogue.background&quot; severity=&quot;warning&quot; label=&quot;Connection&quot;&gt;
+        Some data may be out of date.
+      &lt;/TaskFeedback&gt;
+    &lt;/Stack&gt;
+  );
+}
+export const LocalErrors: Story = { render: () =&gt; &lt;LocalFailure /&gt; };
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Button, EmptyState, LoadingState, ResponsiveGrid, TaskFeedback } from '@afonsong03/ui';
+import Stack from '@mui/material/Stack';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Empty</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Empty = () =&gt; (
+  &lt;EmptyState
+    title=&quot;No projects yet&quot;
+    description=&quot;Create your first project to organize your work.&quot;
+    actionLabel=&quot;Create project&quot;
+    onAction={() =&gt; undefined}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Illustrations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Illustrations = () =&gt; (
+  &lt;ResponsiveGrid minColumnWidth=&quot;15rem&quot;&gt;
+    {(
+      [
+        &quot;records&quot;,
+        &quot;search&quot;,
+        &quot;notifications&quot;,
+        &quot;checklist&quot;,
+        &quot;calendar&quot;,
+        &quot;rules&quot;,
+        &quot;chart&quot;,
+        &quot;goals&quot;,
+      ] as EmptyStateVariant[]
+    ).map((illustration) =&gt; (
+      &lt;EmptyState key={illustration} title={illustration} illustration={illustration} compact /&gt;
+    ))}
+  &lt;/ResponsiveGrid&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Loading</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Loading = () =&gt; &lt;LoadingState label=&quot;Loading projects&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Local Errors</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const LocalErrors = () =&gt; &lt;LocalFailure /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Themes">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Themes</h2>
+      <div class="badges">
+        <label for="c-error-3-foundations-themes-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-3-foundations-themes-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-3-foundations-themes-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/stories/Theme.stories.tsx">foundations-themes · ./apps/storybook/stories/Theme.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-3-foundations-themes-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-3-foundations-themes-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-3-foundations-themes-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+apps/storybook/stories/Theme.stories.tsx: (6:0)
+&gt; 6 | const meta = {
+    | ^
+
+./apps/storybook/stories/Theme.stories.tsx:
+import type { Meta, StoryObj } from &quot;@storybook/react-vite&quot;;
+import Stack from &quot;@mui/material/Stack&quot;;
+import Typography from &quot;@mui/material/Typography&quot;;
+import { Button, UIProvider, Surface, ResponsiveGrid, InfoHint } from &quot;@afonsong03/ui&quot;;
+
+const meta = {
+  title: &quot;Foundations/Themes&quot;,
+  parameters: {
+    docs: {
+      description: {
+        component:
+          &quot;Branding comes from semantic theme tokens. The provider does not read or write local storage. Global baseline/scrollbar styles are opt-in. Pass createUITheme overrides or a complete compatible MUI theme; supported per-instance sx styling is retained. The toolbar also changes theme, brand and UI messages for every story.&quot;,
+      },
+    },
+  },
+} satisfies Meta;
+export default meta;
+type Story = StoryObj&lt;typeof meta&gt;;
+export const TwoBrands: Story = {
+  render: () =&gt; (
+    &lt;ResponsiveGrid equalHeight&gt;
+      {([&quot;violet&quot;, &quot;ocean&quot;] as const).map((brand) =&gt; (
+        &lt;UIProvider key={brand} brand={brand} mode=&quot;light&quot;&gt;
+          &lt;Surface&gt;
+            &lt;Stack spacing={2}&gt;
+              &lt;Typography variant=&quot;h5&quot;&gt;
+                {brand === &quot;violet&quot; ? &quot;Violet studio&quot; : &quot;Ocean workspace&quot;}
+              &lt;/Typography&gt;
+              &lt;Typography color=&quot;text.secondary&quot;&gt;
+                The same components with a different identity.
+              &lt;/Typography&gt;
+              &lt;Stack
+                direction=&quot;row&quot;
+                spacing={1}
+                useFlexGap
+                sx={{ flexWrap: &quot;wrap&quot;, alignItems: &quot;center&quot; }}
+              &gt;
+                &lt;Button variant=&quot;contained&quot;&gt;Continue&lt;/Button&gt;
+                &lt;Button variant=&quot;outlined&quot; color=&quot;secondary&quot;&gt;
+                  Details
+                &lt;/Button&gt;
+                &lt;InfoHint
+                  label=&quot;branding&quot;
+                  text=&quot;Configure semantic tokens instead of copying components.&quot;
+                /&gt;
+              &lt;/Stack&gt;
+            &lt;/Stack&gt;
+          &lt;/Surface&gt;
+        &lt;/UIProvider&gt;
+      ))}
+    &lt;/ResponsiveGrid&gt;
+  ),
+};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Button, InfoHint, ResponsiveGrid, Surface, UIProvider } from '@afonsong03/ui';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Two Brands</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const TwoBrands = () =&gt; (
+  &lt;ResponsiveGrid equalHeight&gt;
+    {([&quot;violet&quot;, &quot;ocean&quot;] as const).map((brand) =&gt; (
+      &lt;UIProvider key={brand} brand={brand} mode=&quot;light&quot;&gt;
+        &lt;Surface&gt;
+          &lt;Stack spacing={2}&gt;
+            &lt;Typography variant=&quot;h5&quot;&gt;
+              {brand === &quot;violet&quot; ? &quot;Violet studio&quot; : &quot;Ocean workspace&quot;}
+            &lt;/Typography&gt;
+            &lt;Typography color=&quot;text.secondary&quot;&gt;
+              The same components with a different identity.
+            &lt;/Typography&gt;
+            &lt;Stack
+              direction=&quot;row&quot;
+              spacing={1}
+              useFlexGap
+              sx={{ flexWrap: &quot;wrap&quot;, alignItems: &quot;center&quot; }}
+            &gt;
+              &lt;Button variant=&quot;contained&quot;&gt;Continue&lt;/Button&gt;
+              &lt;Button variant=&quot;outlined&quot; color=&quot;secondary&quot;&gt;
+                Details
+              &lt;/Button&gt;
+              &lt;InfoHint
+                label=&quot;branding&quot;
+                text=&quot;Configure semantic tokens instead of copying components.&quot;
+              /&gt;
+            &lt;/Stack&gt;
+          &lt;/Stack&gt;
+        &lt;/Surface&gt;
+      &lt;/UIProvider&gt;
+    ))}
+  &lt;/ResponsiveGrid&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article></div>
+        </section>
+      </div>
+    <h2 class="section-title">Unattached Docs</h2>
+    <div class="grid" role="list">
+      
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/Button</h2>
+      <div class="badges">
+        
+        <label for="doc-0-api-button-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/Button.mdx">api-button--docs · ./apps/storybook/reference/Button.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-0-api-button-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/button.md?raw&quot;;
+
+&lt;Meta title=&quot;API/Button&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/DateField</h2>
+      <div class="badges">
+        
+        <label for="doc-1-api-datefield-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/DateField.mdx">api-datefield--docs · ./apps/storybook/reference/DateField.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-1-api-datefield-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/date-field.md?raw&quot;;
+
+&lt;Meta title=&quot;API/DateField&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/Dialog</h2>
+      <div class="badges">
+        
+        <label for="doc-2-api-dialog-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/Dialog.mdx">api-dialog--docs · ./apps/storybook/reference/Dialog.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-2-api-dialog-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/dialog.md?raw&quot;;
+
+&lt;Meta title=&quot;API/Dialog&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/EmptyState</h2>
+      <div class="badges">
+        
+        <label for="doc-3-api-emptystate-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/EmptyState.mdx">api-emptystate--docs · ./apps/storybook/reference/EmptyState.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-3-api-emptystate-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/empty-state.md?raw&quot;;
+
+&lt;Meta title=&quot;API/EmptyState&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/FeedbackProvider</h2>
+      <div class="badges">
+        
+        <label for="doc-4-api-feedbackprovider-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/FeedbackProvider.mdx">api-feedbackprovider--docs · ./apps/storybook/reference/FeedbackProvider.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-4-api-feedbackprovider-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/feedback-provider.md?raw&quot;;
+
+&lt;Meta title=&quot;API/FeedbackProvider&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/FormActionBar</h2>
+      <div class="badges">
+        
+        <label for="doc-5-api-formactionbar-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/FormActionBar.mdx">api-formactionbar--docs · ./apps/storybook/reference/FormActionBar.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-5-api-formactionbar-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/form-action-bar.md?raw&quot;;
+
+&lt;Meta title=&quot;API/FormActionBar&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/IconButton</h2>
+      <div class="badges">
+        
+        <label for="doc-6-api-iconbutton-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/IconButton.mdx">api-iconbutton--docs · ./apps/storybook/reference/IconButton.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-6-api-iconbutton-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/icon-button.md?raw&quot;;
+
+&lt;Meta title=&quot;API/IconButton&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/InfoHint</h2>
+      <div class="badges">
+        
+        <label for="doc-7-api-infohint-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/InfoHint.mdx">api-infohint--docs · ./apps/storybook/reference/InfoHint.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-7-api-infohint-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/info-hint.md?raw&quot;;
+
+&lt;Meta title=&quot;API/InfoHint&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/IntegerField</h2>
+      <div class="badges">
+        
+        <label for="doc-8-api-integerfield-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/IntegerField.mdx">api-integerfield--docs · ./apps/storybook/reference/IntegerField.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-8-api-integerfield-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/integer-field.md?raw&quot;;
+
+&lt;Meta title=&quot;API/IntegerField&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Start here/Welcome</h2>
+      <div class="badges">
+        
+        <label for="doc-9-start-here-welcome-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/Introduction.mdx">start-here-welcome--docs · ./apps/storybook/reference/Introduction.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-9-start-here-welcome-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/catalogue.md?raw&quot;;
+
+&lt;Meta title=&quot;Start here/Welcome&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/LoadingState</h2>
+      <div class="badges">
+        
+        <label for="doc-10-api-loadingstate-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/LoadingState.mdx">api-loadingstate--docs · ./apps/storybook/reference/LoadingState.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-10-api-loadingstate-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/loading-state.md?raw&quot;;
+
+&lt;Meta title=&quot;API/LoadingState&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/MoneyField</h2>
+      <div class="badges">
+        
+        <label for="doc-11-api-moneyfield-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/MoneyField.mdx">api-moneyfield--docs · ./apps/storybook/reference/MoneyField.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-11-api-moneyfield-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/money-field.md?raw&quot;;
+
+&lt;Meta title=&quot;API/MoneyField&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/NumericField</h2>
+      <div class="badges">
+        
+        <label for="doc-12-api-numericfield-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/NumericField.mdx">api-numericfield--docs · ./apps/storybook/reference/NumericField.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-12-api-numericfield-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/numeric-field.md?raw&quot;;
+
+&lt;Meta title=&quot;API/NumericField&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/ResponsiveGrid</h2>
+      <div class="badges">
+        
+        <label for="doc-13-api-responsivegrid-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/ResponsiveGrid.mdx">api-responsivegrid--docs · ./apps/storybook/reference/ResponsiveGrid.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-13-api-responsivegrid-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/responsive-grid.md?raw&quot;;
+
+&lt;Meta title=&quot;API/ResponsiveGrid&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/Surface</h2>
+      <div class="badges">
+        
+        <label for="doc-14-api-surface-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/Surface.mdx">api-surface--docs · ./apps/storybook/reference/Surface.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-14-api-surface-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/surface.md?raw&quot;;
+
+&lt;Meta title=&quot;API/Surface&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/TaskFeedback</h2>
+      <div class="badges">
+        
+        <label for="doc-15-api-taskfeedback-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/TaskFeedback.mdx">api-taskfeedback--docs · ./apps/storybook/reference/TaskFeedback.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-15-api-taskfeedback-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/task-feedback.md?raw&quot;;
+
+&lt;Meta title=&quot;API/TaskFeedback&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/TextField</h2>
+      <div class="badges">
+        
+        <label for="doc-16-api-textfield-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/TextField.mdx">api-textfield--docs · ./apps/storybook/reference/TextField.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-16-api-textfield-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/text-field.md?raw&quot;;
+
+&lt;Meta title=&quot;API/TextField&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/UIProvider</h2>
+      <div class="badges">
+        
+        <label for="doc-17-api-uiprovider-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/UIProvider.mdx">api-uiprovider--docs · ./apps/storybook/reference/UIProvider.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-17-api-uiprovider-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/uiprovider.md?raw&quot;;
+
+&lt;Meta title=&quot;API/UIProvider&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/Utilities and tokens</h2>
+      <div class="badges">
+        
+        <label for="doc-18-api-utilities-and-tokens-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/Utilities.mdx">api-utilities-and-tokens--docs · ./apps/storybook/reference/Utilities.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-18-api-utilities-and-tokens-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/utilities.md?raw&quot;;
+
+&lt;Meta title=&quot;API/Utilities and tokens&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/createUITheme</h2>
+      <div class="badges">
+        
+        <label for="doc-19-api-createuitheme-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/createUITheme.mdx">api-createuitheme--docs · ./apps/storybook/reference/createUITheme.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-19-api-createuitheme-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/create-uitheme.md?raw&quot;;
+
+&lt;Meta title=&quot;API/createUITheme&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+    </div>
+    
+  </div>
+</main>
+</body>
+</html>  

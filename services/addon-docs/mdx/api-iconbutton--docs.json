@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-iconbutton--docs": {
+      "id": "api-iconbutton--docs",
+      "name": "api-iconbutton--docs",
+      "docs": {
+        "api-iconbutton--docs": {
+          "id": "api-iconbutton--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/IconButton.mdx",
+          "title": "API/IconButton",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/icon-button.md?raw\";\n\n<Meta title=\"API/IconButton\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "forms-optional-date-field": {
+      "id": "forms-optional-date-field",
+      "name": "Optionaldatefield",
+      "path": "./apps/storybook/stories/Date.stories.tsx",
+      "import": "import { DateField } from '@afonsong03/ui/date';",
+      "stories": {
+        "forms-optional-date-field--calendar": {
+          "id": "forms-optional-date-field--calendar",
+          "name": "Calendar",
+          "snippet": "const Calendar = () => <DateDemo />;",
+          "template": [
+            "const Calendar = () => <DateDemo />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

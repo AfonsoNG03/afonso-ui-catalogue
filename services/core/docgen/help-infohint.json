@@ -1,0 +1,171 @@
+{
+  "components": {
+    "help-infohint": {
+      "id": "help-infohint",
+      "path": "./apps/storybook/stories/Help.stories.tsx",
+      "name": "InfoHint",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "InfoHint",
+        "exportName": "InfoHint",
+        "filePath": "packages/ui/dist/index.js",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "InfoHintProps",
+              "fileName": "packages/ui/dist/components/InfoHint.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "InfoHintProps",
+                "fileName": "packages/ui/dist/components/InfoHint.d.ts"
+              }
+            ]
+          },
+          "text": {
+            "name": "text",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "InfoHintProps",
+              "fileName": "packages/ui/dist/components/InfoHint.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "InfoHintProps",
+                "fileName": "packages/ui/dist/components/InfoHint.d.ts"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "InfoHintProps",
+              "fileName": "packages/ui/dist/components/InfoHint.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "InfoHintProps",
+                "fileName": "packages/ui/dist/components/InfoHint.d.ts"
+              }
+            ]
+          },
+          "placement": {
+            "name": "placement",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+              "value": [
+                {
+                  "value": "\"top\""
+                },
+                {
+                  "value": "\"right\""
+                },
+                {
+                  "value": "\"bottom\""
+                },
+                {
+                  "value": "\"left\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "InfoHintProps",
+              "fileName": "packages/ui/dist/components/InfoHint.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "InfoHintProps",
+                "fileName": "packages/ui/dist/components/InfoHint.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "text": {
+          "name": "text",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "placement": {
+          "name": "placement",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+            "name": "enum",
+            "value": [
+              "top",
+              "right",
+              "bottom",
+              "left"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"top\" | \"right\" | \"bottom\" | \"left\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

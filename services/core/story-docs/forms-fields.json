@@ -1,0 +1,29 @@
+{
+  "components": {
+    "forms-fields": {
+      "id": "forms-fields",
+      "name": "Fields",
+      "path": "./apps/storybook/stories/Fields.stories.tsx",
+      "import": "import { FormActionBar, IntegerField, MoneyField, Surface, TextField } from '@afonsong03/ui';\nimport Stack from '@mui/material/Stack';\nimport Typography from '@mui/material/Typography';",
+      "stories": {
+        "forms-fields--validation": {
+          "id": "forms-fields--validation",
+          "name": "Validation",
+          "snippet": "const Validation = () => <ValidatedForm />;",
+          "template": [
+            "const Validation = () => <ValidatedForm />;"
+          ]
+        },
+        "forms-fields--currencies-and-bounds": {
+          "id": "forms-fields--currencies-and-bounds",
+          "name": "Currencies And Bounds",
+          "snippet": "const CurrenciesAndBounds = () => <CurrenciesDemo />;",
+          "template": [
+            "const CurrenciesAndBounds = () => <CurrenciesDemo />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

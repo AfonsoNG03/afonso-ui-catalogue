@@ -1,0 +1,1213 @@
+{
+  "components": {
+    "actions-button": {
+      "id": "actions-button",
+      "path": "./apps/storybook/stories/Button.stories.tsx",
+      "name": "Button",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Button",
+        "exportName": "Button",
+        "filePath": "packages/ui/dist/index.js",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The content of the component.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonOwnProps",
+              "fileName": "node_modules/@mui/material/Button/Button.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonOwnProps",
+                "fileName": "node_modules/@mui/material/Button/Button.d.mts"
+              }
+            ]
+          },
+          "classes": {
+            "name": "classes",
+            "required": false,
+            "type": {
+              "name": "Partial<ButtonClasses> & Partial<ClassNameMap<never>>"
+            },
+            "description": "Override or extend the styles applied to the component.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonOwnProps",
+              "fileName": "node_modules/@mui/material/Button/Button.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonOwnProps",
+                "fileName": "node_modules/@mui/material/Button/Button.d.mts"
+              },
+              {
+                "name": "StyledComponentProps",
+                "fileName": "node_modules/@mui/material/styles/index.d.mts"
+              }
+            ]
+          },
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"error\" | \"info\" | \"inherit\" | \"primary\" | \"secondary\" | \"success\" | \"warning\"",
+              "value": [
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"inherit\""
+                },
+                {
+                  "value": "\"primary\""
+                },
+                {
+                  "value": "\"secondary\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                }
+              ]
+            },
+            "description": "The color of the component.\nIt supports both default and custom theme colors, which can be added as shown in the\n[palette customization guide](https://mui.com/material-ui/customization/palette/#custom-colors).",
+            "defaultValue": {
+              "value": "'primary'"
+            },
+            "parent": {
+              "name": "ButtonOwnProps",
+              "fileName": "node_modules/@mui/material/Button/Button.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonOwnProps",
+                "fileName": "node_modules/@mui/material/Button/Button.d.mts"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, the component is disabled.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ButtonOwnProps",
+              "fileName": "node_modules/@mui/material/Button/Button.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonOwnProps",
+                "fileName": "node_modules/@mui/material/Button/Button.d.mts"
+              }
+            ]
+          },
+          "disableElevation": {
+            "name": "disableElevation",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, no elevation is used.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ButtonOwnProps",
+              "fileName": "node_modules/@mui/material/Button/Button.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonOwnProps",
+                "fileName": "node_modules/@mui/material/Button/Button.d.mts"
+              }
+            ]
+          },
+          "disableFocusRipple": {
+            "name": "disableFocusRipple",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, the  keyboard focus ripple is disabled.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ButtonOwnProps",
+              "fileName": "node_modules/@mui/material/Button/Button.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonOwnProps",
+                "fileName": "node_modules/@mui/material/Button/Button.d.mts"
+              }
+            ]
+          },
+          "endIcon": {
+            "name": "endIcon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Element placed after the children.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonOwnProps",
+              "fileName": "node_modules/@mui/material/Button/Button.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonOwnProps",
+                "fileName": "node_modules/@mui/material/Button/Button.d.mts"
+              }
+            ]
+          },
+          "fullWidth": {
+            "name": "fullWidth",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, the button will take up the full width of its container.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ButtonOwnProps",
+              "fileName": "node_modules/@mui/material/Button/Button.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonOwnProps",
+                "fileName": "node_modules/@mui/material/Button/Button.d.mts"
+              }
+            ]
+          },
+          "href": {
+            "name": "href",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The URL to link to when the button is clicked.\nIf defined, an `a` element will be used as the root node.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonOwnProps",
+              "fileName": "node_modules/@mui/material/Button/Button.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonOwnProps",
+                "fileName": "node_modules/@mui/material/Button/Button.d.mts"
+              }
+            ]
+          },
+          "loading": {
+            "name": "loading",
+            "required": false,
+            "type": {
+              "name": "boolean | null | undefined"
+            },
+            "description": "If `true`, the loading indicator is visible and the button is disabled.\nIf `true | false`, the loading wrapper is always rendered before the children to prevent [Google Translation Crash](https://github.com/mui/material-ui/issues/27853).",
+            "defaultValue": {
+              "value": "null"
+            },
+            "parent": {
+              "name": "ButtonOwnProps",
+              "fileName": "node_modules/@mui/material/Button/Button.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonOwnProps",
+                "fileName": "node_modules/@mui/material/Button/Button.d.mts"
+              }
+            ]
+          },
+          "loadingIndicator": {
+            "name": "loadingIndicator",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Element placed before the children if the button is in loading state.\nThe node should contain an element with `role=\"progressbar\"` with an accessible name.\nBy default, it renders a `CircularProgress` that is labeled by the button itself.",
+            "defaultValue": {
+              "value": "<CircularProgress color=\"inherit\" size={16} />"
+            },
+            "parent": {
+              "name": "ButtonOwnProps",
+              "fileName": "node_modules/@mui/material/Button/Button.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonOwnProps",
+                "fileName": "node_modules/@mui/material/Button/Button.d.mts"
+              }
+            ]
+          },
+          "loadingPosition": {
+            "name": "loadingPosition",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"start\" | \"end\" | \"center\"",
+              "value": [
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"end\""
+                },
+                {
+                  "value": "\"center\""
+                }
+              ]
+            },
+            "description": "The loading indicator can be positioned on the start, end, or the center of the button.",
+            "defaultValue": {
+              "value": "'center'"
+            },
+            "parent": {
+              "name": "ButtonOwnProps",
+              "fileName": "node_modules/@mui/material/Button/Button.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonOwnProps",
+                "fileName": "node_modules/@mui/material/Button/Button.d.mts"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"large\" | \"medium\" | \"small\"",
+              "value": [
+                {
+                  "value": "\"large\""
+                },
+                {
+                  "value": "\"medium\""
+                },
+                {
+                  "value": "\"small\""
+                }
+              ]
+            },
+            "description": "The size of the component.\n`small` is equivalent to the dense button styling.",
+            "defaultValue": {
+              "value": "'medium'"
+            },
+            "parent": {
+              "name": "ButtonOwnProps",
+              "fileName": "node_modules/@mui/material/Button/Button.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonOwnProps",
+                "fileName": "node_modules/@mui/material/Button/Button.d.mts"
+              }
+            ]
+          },
+          "startIcon": {
+            "name": "startIcon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Element placed before the children.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonOwnProps",
+              "fileName": "node_modules/@mui/material/Button/Button.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonOwnProps",
+                "fileName": "node_modules/@mui/material/Button/Button.d.mts"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "SxProps<Theme> | undefined"
+            },
+            "description": "The system prop that allows defining system overrides as well as additional CSS styles.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonOwnProps",
+              "fileName": "node_modules/@mui/material/Button/Button.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonOwnProps",
+                "fileName": "node_modules/@mui/material/Button/Button.d.mts"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"contained\" | \"outlined\" | \"text\"",
+              "value": [
+                {
+                  "value": "\"contained\""
+                },
+                {
+                  "value": "\"outlined\""
+                },
+                {
+                  "value": "\"text\""
+                }
+              ]
+            },
+            "description": "The variant to use.",
+            "defaultValue": {
+              "value": "'text'"
+            },
+            "parent": {
+              "name": "ButtonOwnProps",
+              "fileName": "node_modules/@mui/material/Button/Button.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonOwnProps",
+                "fileName": "node_modules/@mui/material/Button/Button.d.mts"
+              }
+            ]
+          },
+          "action": {
+            "name": "action",
+            "required": false,
+            "type": {
+              "name": "Ref<ButtonBaseActions> | undefined"
+            },
+            "description": "A ref for imperative actions.\nIt currently only supports `focusVisible()` action.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonBaseOwnProps",
+              "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonBaseOwnProps",
+                "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.mts"
+              }
+            ]
+          },
+          "centerRipple": {
+            "name": "centerRipple",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, the ripples are centered.\nThey won't start at the cursor interaction position.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ButtonBaseOwnProps",
+              "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonBaseOwnProps",
+                "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.mts"
+              }
+            ]
+          },
+          "disableRipple": {
+            "name": "disableRipple",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, the ripple effect is disabled.\n\n⚠️ Without a ripple there is no styling for :focus-visible by default. Be sure\nto highlight the element by applying separate styles with the `.Mui-focusVisible` class.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ButtonBaseOwnProps",
+              "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonBaseOwnProps",
+                "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.mts"
+              }
+            ]
+          },
+          "disableTouchRipple": {
+            "name": "disableTouchRipple",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, the touch ripple effect is disabled.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ButtonBaseOwnProps",
+              "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonBaseOwnProps",
+                "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.mts"
+              }
+            ]
+          },
+          "focusRipple": {
+            "name": "focusRipple",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, the base button will have a keyboard focus ripple.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ButtonBaseOwnProps",
+              "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonBaseOwnProps",
+                "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.mts"
+              }
+            ]
+          },
+          "focusVisibleClassName": {
+            "name": "focusVisibleClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "This prop can help identify which element has keyboard focus.\nThe class name will be applied when the element gains the focus through keyboard interaction.\nIt's a polyfill for the [CSS :focus-visible selector](https://drafts.csswg.org/selectors-4/#the-focus-visible-pseudo).\nThe rationale for using this feature [is explained here](https://github.com/WICG/focus-visible/blob/HEAD/explainer.md).\nA [polyfill can be used](https://github.com/WICG/focus-visible) to apply a `focus-visible` class to other components\nif needed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonBaseOwnProps",
+              "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonBaseOwnProps",
+                "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.mts"
+              }
+            ]
+          },
+          "LinkComponent": {
+            "name": "LinkComponent",
+            "required": false,
+            "type": {
+              "name": "ElementType<any, keyof IntrinsicElements> | undefined"
+            },
+            "description": "The component used to render a link when the `href` prop is provided.",
+            "defaultValue": {
+              "value": "'a'"
+            },
+            "parent": {
+              "name": "ButtonBaseOwnProps",
+              "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonBaseOwnProps",
+                "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.mts"
+              }
+            ]
+          },
+          "nativeButton": {
+            "name": "nativeButton",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the custom component is expected to render a native `<button>` element\nwhen passing a React component to the `component` or `slots` prop.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonBaseOwnProps",
+              "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonBaseOwnProps",
+                "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.mts"
+              }
+            ]
+          },
+          "onFocusVisible": {
+            "name": "onFocusVisible",
+            "required": false,
+            "type": {
+              "name": "FocusEventHandler<any>"
+            },
+            "description": "Callback fired when the component is focused with a keyboard.\nWe trigger a `onFocus` callback too.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonBaseOwnProps",
+              "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonBaseOwnProps",
+                "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.mts"
+              }
+            ]
+          },
+          "tabIndex": {
+            "name": "tabIndex",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The `tabIndex` of the root element.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "ButtonBaseOwnProps",
+              "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonBaseOwnProps",
+                "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.mts"
+              }
+            ]
+          },
+          "TouchRippleProps": {
+            "name": "TouchRippleProps",
+            "required": false,
+            "type": {
+              "name": "Partial<TouchRippleProps>"
+            },
+            "description": "Props applied to the `TouchRipple` element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonBaseOwnProps",
+              "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonBaseOwnProps",
+                "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.mts"
+              }
+            ]
+          },
+          "touchRippleRef": {
+            "name": "touchRippleRef",
+            "required": false,
+            "type": {
+              "name": "Ref<TouchRippleActions> | undefined"
+            },
+            "description": "A ref that points to the `TouchRipple` element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonBaseOwnProps",
+              "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonBaseOwnProps",
+                "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.mts"
+              }
+            ]
+          },
+          "type": {
+            "name": "type",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The HTML [`type`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button#type)\nattribute applied to `button` and `a` elements.\nIgnored when rendering non-native buttons.",
+            "defaultValue": {
+              "value": "'button'"
+            },
+            "parent": {
+              "name": "ButtonBaseOwnProps",
+              "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonBaseOwnProps",
+                "fileName": "node_modules/@mui/material/ButtonBase/ButtonBase.d.mts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "A CSS class name applied to the root element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommonProps",
+              "fileName": "node_modules/@mui/material/OverridableComponent/index.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "CommonProps",
+                "fileName": "node_modules/@mui/material/OverridableComponent/index.d.mts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommonProps",
+              "fileName": "node_modules/@mui/material/OverridableComponent/index.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "CommonProps",
+                "fileName": "node_modules/@mui/material/OverridableComponent/index.d.mts"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "AriaAttributes",
+              "HTMLAttributes",
+              "ButtonHTMLAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 283
+          }
+        ]
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "The content of the component.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "classes": {
+          "name": "classes",
+          "description": "Override or extend the styles applied to the component.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<ButtonClasses> & Partial<ClassNameMap<never>>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<ButtonClasses> & Partial<ClassNameMap<never>>"
+            }
+          }
+        },
+        "color": {
+          "name": "color",
+          "description": "The color of the component.\nIt supports both default and custom theme colors, which can be added as shown in the\n[palette customization guide](https://mui.com/material-ui/customization/palette/#custom-colors).",
+          "type": {
+            "required": false,
+            "raw": "\"error\" | \"info\" | \"inherit\" | \"primary\" | \"secondary\" | \"success\" | \"warning\"",
+            "name": "enum",
+            "value": [
+              "error",
+              "info",
+              "inherit",
+              "primary",
+              "secondary",
+              "success",
+              "warning"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"error\" | \"info\" | \"inherit\" | \"primary\" | \"secondary\" | \"success\" | \"warning\""
+            },
+            "defaultValue": {
+              "summary": "'primary'"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "If `true`, the component is disabled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "disableElevation": {
+          "name": "disableElevation",
+          "description": "If `true`, no elevation is used.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "disableFocusRipple": {
+          "name": "disableFocusRipple",
+          "description": "If `true`, the  keyboard focus ripple is disabled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "endIcon": {
+          "name": "endIcon",
+          "description": "Element placed after the children.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "fullWidth": {
+          "name": "fullWidth",
+          "description": "If `true`, the button will take up the full width of its container.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "href": {
+          "name": "href",
+          "description": "The URL to link to when the button is clicked.\nIf defined, an `a` element will be used as the root node.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "If `true`, the loading indicator is visible and the button is disabled.\nIf `true | false`, the loading wrapper is always rendered before the children to prevent [Google Translation Crash](https://github.com/mui/material-ui/issues/27853).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "boolean | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | null | undefined"
+            }
+          }
+        },
+        "loadingIndicator": {
+          "name": "loadingIndicator",
+          "description": "Element placed before the children if the button is in loading state.\nThe node should contain an element with `role=\"progressbar\"` with an accessible name.\nBy default, it renders a `CircularProgress` that is labeled by the button itself.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "defaultValue": {
+              "summary": "<CircularProgress />",
+              "detail": "<CircularProgress color=\"inherit\" size={16} />"
+            }
+          }
+        },
+        "loadingPosition": {
+          "name": "loadingPosition",
+          "description": "The loading indicator can be positioned on the start, end, or the center of the button.",
+          "type": {
+            "required": false,
+            "raw": "\"start\" | \"end\" | \"center\"",
+            "name": "enum",
+            "value": [
+              "start",
+              "end",
+              "center"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"start\" | \"end\" | \"center\""
+            },
+            "defaultValue": {
+              "summary": "'center'"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "The size of the component.\n`small` is equivalent to the dense button styling.",
+          "type": {
+            "required": false,
+            "raw": "\"large\" | \"medium\" | \"small\"",
+            "name": "enum",
+            "value": [
+              "large",
+              "medium",
+              "small"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"large\" | \"medium\" | \"small\""
+            },
+            "defaultValue": {
+              "summary": "'medium'"
+            }
+          }
+        },
+        "startIcon": {
+          "name": "startIcon",
+          "description": "Element placed before the children.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "The system prop that allows defining system overrides as well as additional CSS styles.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SxProps<Theme> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "SxProps<Theme> | undefined"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "The variant to use.",
+          "type": {
+            "required": false,
+            "raw": "\"contained\" | \"outlined\" | \"text\"",
+            "name": "enum",
+            "value": [
+              "contained",
+              "outlined",
+              "text"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"contained\" | \"outlined\" | \"text\""
+            },
+            "defaultValue": {
+              "summary": "'text'"
+            }
+          }
+        },
+        "action": {
+          "name": "action",
+          "description": "A ref for imperative actions.\nIt currently only supports `focusVisible()` action.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<ButtonBaseActions> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<ButtonBaseActions> | undefined"
+            }
+          }
+        },
+        "centerRipple": {
+          "name": "centerRipple",
+          "description": "If `true`, the ripples are centered.\nThey won't start at the cursor interaction position.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "disableRipple": {
+          "name": "disableRipple",
+          "description": "If `true`, the ripple effect is disabled.\n\n⚠️ Without a ripple there is no styling for :focus-visible by default. Be sure\nto highlight the element by applying separate styles with the `.Mui-focusVisible` class.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "disableTouchRipple": {
+          "name": "disableTouchRipple",
+          "description": "If `true`, the touch ripple effect is disabled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "focusRipple": {
+          "name": "focusRipple",
+          "description": "If `true`, the base button will have a keyboard focus ripple.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "focusVisibleClassName": {
+          "name": "focusVisibleClassName",
+          "description": "This prop can help identify which element has keyboard focus.\nThe class name will be applied when the element gains the focus through keyboard interaction.\nIt's a polyfill for the [CSS :focus-visible selector](https://drafts.csswg.org/selectors-4/#the-focus-visible-pseudo).\nThe rationale for using this feature [is explained here](https://github.com/WICG/focus-visible/blob/HEAD/explainer.md).\nA [polyfill can be used](https://github.com/WICG/focus-visible) to apply a `focus-visible` class to other components\nif needed.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "LinkComponent": {
+          "name": "LinkComponent",
+          "description": "The component used to render a link when the `href` prop is provided.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ElementType<any, keyof IntrinsicElements> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ElementType<any, keyof IntrinsicElements> | undefined"
+            },
+            "defaultValue": {
+              "summary": "'a'"
+            }
+          }
+        },
+        "nativeButton": {
+          "name": "nativeButton",
+          "description": "Whether the custom component is expected to render a native `<button>` element\nwhen passing a React component to the `component` or `slots` prop.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onFocusVisible": {
+          "name": "onFocusVisible",
+          "description": "Callback fired when the component is focused with a keyboard.\nWe trigger a `onFocus` callback too.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "FocusEventHandler<any>"
+          },
+          "table": {
+            "type": {
+              "summary": "FocusEventHandler<any>"
+            }
+          }
+        },
+        "tabIndex": {
+          "name": "tabIndex",
+          "description": "The `tabIndex` of the root element.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "TouchRippleProps": {
+          "name": "TouchRippleProps",
+          "description": "Props applied to the `TouchRipple` element.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<TouchRippleProps>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<TouchRippleProps>"
+            }
+          }
+        },
+        "touchRippleRef": {
+          "name": "touchRippleRef",
+          "description": "A ref that points to the `TouchRipple` element.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<TouchRippleActions> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<TouchRippleActions> | undefined"
+            }
+          }
+        },
+        "type": {
+          "name": "type",
+          "description": "The HTML [`type`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button#type)\nattribute applied to `button` and `a` elements.\nIgnored when rendering non-native buttons.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'button'"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "A CSS class name applied to the root element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        }
+      }
+    }
+  }
+}

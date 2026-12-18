@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-surface--docs": {
+      "id": "api-surface--docs",
+      "name": "api-surface--docs",
+      "docs": {
+        "api-surface--docs": {
+          "id": "api-surface--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/Surface.mdx",
+          "title": "API/Surface",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/surface.md?raw\";\n\n<Meta title=\"API/Surface\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

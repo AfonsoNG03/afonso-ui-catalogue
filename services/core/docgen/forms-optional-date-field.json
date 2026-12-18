@@ -1,0 +1,14 @@
+{
+  "components": {
+    "forms-optional-date-field": {
+      "id": "forms-optional-date-field",
+      "path": "./apps/storybook/stories/Date.stories.tsx",
+      "name": "Optionaldatefield",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\napps/storybook/stories/Date.stories.tsx: (5:0)\n> 5 | const meta = {\n    | ^\n\n./apps/storybook/stories/Date.stories.tsx:\nimport { useState } from \"react\";\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport { DateField } from \"@afonsong03/ui/date\";\n\nconst meta = {\n  title: \"Forms/Optional date field\",\n  parameters: {\n    docs: {\n      description: {\n        component:\n          \"Import from @afonsong03/ui/date, not the core entry. Requires the optional @mui/x-date-pickers and dayjs peers. Values are date-only YYYY-MM-DD strings, never implicit UTC timestamps. The first adapter includes English and Portuguese calendar messages. Supply the calendar button label in the active product language.\",\n      },\n    },\n  },\n} satisfies Meta;\nexport default meta;\ntype Story = StoryObj<typeof meta>;\nfunction DateDemo() {\n  const [date, setDate] = useState(\"2026-12-17\");\n  return (\n    <DateField\n      label=\"Target date\"\n      calendarLabel=\"Open target date calendar\"\n      value={date}\n      onValueChange={setDate}\n    />\n  );\n}\nexport const Calendar: Story = { render: () => <DateDemo /> };\n"
+      }
+    }
+  }
+}
