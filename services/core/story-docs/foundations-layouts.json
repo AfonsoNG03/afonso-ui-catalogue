@@ -1,0 +1,109 @@
+{
+  "components": {
+    "foundations-layouts": {
+      "id": "foundations-layouts",
+      "name": "ResponsiveGrid",
+      "path": "./apps/storybook/stories/Layouts.stories.tsx",
+      "import": "import Box from '@mui/material/Box';\nimport { ResponsiveGrid, Surface } from '@afonsong03/ui';\nimport Stack from '@mui/material/Stack';\nimport Typography from '@mui/material/Typography';",
+      "stories": {
+        "foundations-layouts--auto-fit": {
+          "id": "foundations-layouts--auto-fit",
+          "name": "Auto Fit",
+          "snippet": "const AutoFit = () => (\n  <ResponsiveGrid minColumnWidth=\"18rem\">\n    <Tiles />\n  </ResponsiveGrid>\n);",
+          "template": [
+            "const AutoFit = () => (\n  <ResponsiveGrid",
+            {
+              "kind": "attr",
+              "arg": "minColumnWidth",
+              "text": " minColumnWidth=\"18rem\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "minColumnWidth",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Tiles />",
+              "space": "\n    "
+            },
+            "\n  </ResponsiveGrid>\n);"
+          ],
+          "warning": "Incomplete snippet: `Tiles` could not be resolved statically."
+        },
+        "foundations-layouts--height-modes": {
+          "id": "foundations-layouts--height-modes",
+          "name": "Height Modes",
+          "snippet": "const HeightModes = () => (\n  <Stack spacing={3}>\n    {([false, true, \"all\"] as const).map((height) => (\n      <Box key={String(height)}>\n        <Typography variant=\"h6\">\n          {height === false\n            ? \"Natural\"\n            : height === true\n              ? \"Equal within each row\"\n              : \"Equal across all rows\"}\n        </Typography>\n        <ResponsiveGrid minColumnWidth=\"18rem\" equalHeight={height}>\n          <Tiles />\n        </ResponsiveGrid>\n      </Box>\n    ))}\n  </Stack>\n);",
+          "template": [
+            "const HeightModes = () => (\n  <Stack spacing={3}>\n    {([false, true, \"all\"] as const).map((height) => (\n      <Box key={String(height)}>\n        <Typography variant=\"h6\">\n          {height === false\n            ? \"Natural\"\n            : height === true\n              ? \"Equal within each row\"\n              : \"Equal across all rows\"}\n        </Typography>\n        <ResponsiveGrid minColumnWidth=\"18rem\" equalHeight={height}>\n          <Tiles />\n        </ResponsiveGrid>\n      </Box>\n    ))}\n  </Stack>\n);"
+          ]
+        },
+        "foundations-layouts--named-areas": {
+          "id": "foundations-layouts--named-areas",
+          "name": "Named Areas",
+          "snippet": "const NamedAreas = () => (\n  <ResponsiveGrid\n    gap={{ xs: 2, lg: 3 }}\n    gridTemplateColumns={{ xs: \"minmax(0, 1fr)\", lg: \"minmax(0, 2fr) minmax(0, 3fr)\" }}\n    gridTemplateAreas={{ xs: '\"intro\" \"detail\" \"summary\"', lg: '\"intro detail\" \"summary detail\"' }}\n    gridTemplateRows={{ lg: \"max-content max-content\" }}\n  >\n    {[\n      <Surface key=\"intro\" sx={{ gridArea: \"intro\" }}>\n        Introduction\n      </Surface>,\n      <Surface key=\"detail\" sx={{ gridArea: \"detail\" }}>\n        {Array.from({ length: 10 }, (_, index) => (\n          <Typography key={index}>Detail row {index + 1}</Typography>\n        ))}\n      </Surface>,\n      <Surface key=\"summary\" sx={{ gridArea: \"summary\" }}>\n        Following summary\n      </Surface>,\n    ]}\n  </ResponsiveGrid>\n);",
+          "template": [
+            "const NamedAreas = () => (\n  <ResponsiveGrid",
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": "\n    gap={{ xs: 2, lg: 3 }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "gridTemplateColumns",
+              "text": "\n    gridTemplateColumns={{ xs: \"minmax(0, 1fr)\", lg: \"minmax(0, 2fr) minmax(0, 3fr)\" }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "gridTemplateAreas",
+              "text": "\n    gridTemplateAreas={{ xs: '\"intro\" \"detail\" \"summary\"', lg: '\"intro detail\" \"summary detail\"' }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "gridTemplateRows",
+              "text": "\n    gridTemplateRows={{ lg: \"max-content max-content\" }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "gap",
+                "gridTemplateColumns",
+                "gridTemplateAreas",
+                "gridTemplateRows",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {[\n      <Surface key=\"intro\" sx={{ gridArea: \"intro\" }}>\n        Introduction\n      </Surface>,\n      <Surface key=\"detail\" sx={{ gridArea: \"detail\" }}>\n        {Array.from({ length: 10 }, (_, index) => (\n          <Typography key={index}>Detail row {index + 1}</Typography>\n        ))}\n      </Surface>,\n      <Surface key=\"summary\" sx={{ gridArea: \"summary\" }}>\n        Following summary\n      </Surface>,\n    ]}",
+              "space": "\n    "
+            },
+            "\n  </ResponsiveGrid>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

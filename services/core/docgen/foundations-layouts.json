@@ -1,0 +1,557 @@
+{
+  "components": {
+    "foundations-layouts": {
+      "id": "foundations-layouts",
+      "path": "./apps/storybook/stories/Layouts.stories.tsx",
+      "name": "ResponsiveGrid",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ResponsiveGrid",
+        "exportName": "ResponsiveGrid",
+        "filePath": "packages/ui/dist/index.js",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The content of the component.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BoxOwnProps",
+              "fileName": "node_modules/@mui/system/Box/Box.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "BoxOwnProps",
+                "fileName": "node_modules/@mui/system/Box/Box.d.mts"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<unknown> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BoxOwnProps",
+              "fileName": "node_modules/@mui/system/Box/Box.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "BoxOwnProps",
+                "fileName": "node_modules/@mui/system/Box/Box.d.mts"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "SxProps<Theme> | undefined"
+            },
+            "description": "The system prop that allows defining system overrides as well as additional CSS styles.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BoxOwnProps",
+              "fileName": "node_modules/@mui/system/Box/Box.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "BoxOwnProps",
+                "fileName": "node_modules/@mui/system/Box/Box.d.mts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "A CSS class name applied to the root element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommonProps",
+              "fileName": "node_modules/@mui/material/OverridableComponent/index.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "CommonProps",
+                "fileName": "node_modules/@mui/material/OverridableComponent/index.d.mts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommonProps",
+              "fileName": "node_modules/@mui/material/OverridableComponent/index.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "CommonProps",
+                "fileName": "node_modules/@mui/material/OverridableComponent/index.d.mts"
+              }
+            ]
+          },
+          "classes": {
+            "name": "classes",
+            "required": false,
+            "type": {
+              "name": "Partial<ClassNameMap<never>>"
+            },
+            "description": "Override or extend the styles applied to the component.",
+            "defaultValue": null,
+            "parent": {
+              "name": "StyledComponentProps",
+              "fileName": "node_modules/@mui/material/styles/index.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "StyledComponentProps",
+                "fileName": "node_modules/@mui/material/styles/index.d.mts"
+              }
+            ]
+          },
+          "component": {
+            "name": "component",
+            "required": false,
+            "type": {
+              "name": "ElementType<any, keyof IntrinsicElements> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BoxProps",
+              "fileName": "node_modules/@mui/material/Box/Box.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@mui/material/Box/Box.d.mts"
+              }
+            ]
+          },
+          "minColumnWidth": {
+            "name": "minColumnWidth",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ResponsiveGridProps",
+              "fileName": "packages/ui/dist/components/Surface.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/ui/dist/components/Surface.d.ts"
+              }
+            ]
+          },
+          "equalHeight": {
+            "name": "equalHeight",
+            "required": false,
+            "type": {
+              "name": "boolean | \"all\" | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ResponsiveGridProps",
+              "fileName": "packages/ui/dist/components/Surface.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/ui/dist/components/Surface.d.ts"
+              }
+            ]
+          },
+          "gridTemplateColumns": {
+            "name": "gridTemplateColumns",
+            "required": false,
+            "type": {
+              "name": "ResponsiveStyleValue<GridTemplateColumns<string | number> | readonly NonNullable<GridTemplateColumns<string | number> | undefined>[] | undefined> | ((theme: Theme) => ResponsiveStyleValue<...>) | null"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ResponsiveGridProps",
+              "fileName": "packages/ui/dist/components/Surface.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/ui/dist/components/Surface.d.ts"
+              }
+            ]
+          },
+          "gridTemplateAreas": {
+            "name": "gridTemplateAreas",
+            "required": false,
+            "type": {
+              "name": "ResponsiveStyleValue<readonly string[] | GridTemplateAreas | undefined> | ((theme: Theme) => ResponsiveStyleValue<readonly string[] | GridTemplateAreas | undefined>) | null"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ResponsiveGridProps",
+              "fileName": "packages/ui/dist/components/Surface.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/ui/dist/components/Surface.d.ts"
+              }
+            ]
+          },
+          "gridTemplateRows": {
+            "name": "gridTemplateRows",
+            "required": false,
+            "type": {
+              "name": "ResponsiveStyleValue<GridTemplateRows<string | number> | readonly NonNullable<GridTemplateRows<string | number> | undefined>[] | undefined> | ((theme: Theme) => ResponsiveStyleValue<...>) | null"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ResponsiveGridProps",
+              "fileName": "packages/ui/dist/components/Surface.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/ui/dist/components/Surface.d.ts"
+              }
+            ]
+          },
+          "gridAutoRows": {
+            "name": "gridAutoRows",
+            "required": false,
+            "type": {
+              "name": "ResponsiveStyleValue<GridAutoRows<string | number> | readonly NonNullable<GridAutoRows<string | number> | undefined>[] | undefined> | ((theme: Theme) => ResponsiveStyleValue<...>) | null"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ResponsiveGridProps",
+              "fileName": "packages/ui/dist/components/Surface.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/ui/dist/components/Surface.d.ts"
+              }
+            ]
+          },
+          "gap": {
+            "name": "gap",
+            "required": false,
+            "type": {
+              "name": "ResponsiveStyleValue<Gap<string | number> | readonly NonNullable<Gap<string | number> | undefined>[] | undefined> | ((theme: Theme) => ResponsiveStyleValue<...>) | null"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ResponsiveGridProps",
+              "fileName": "packages/ui/dist/components/Surface.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/ui/dist/components/Surface.d.ts"
+              }
+            ]
+          },
+          "alignItems": {
+            "name": "alignItems",
+            "required": false,
+            "type": {
+              "name": "ResponsiveStyleValue<readonly string[] | AlignItems | undefined> | ((theme: Theme) => ResponsiveStyleValue<readonly string[] | AlignItems | undefined>) | null"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ResponsiveGridProps",
+              "fileName": "packages/ui/dist/components/Surface.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/ui/dist/components/Surface.d.ts"
+              }
+            ]
+          },
+          "alignContent": {
+            "name": "alignContent",
+            "required": false,
+            "type": {
+              "name": "ResponsiveStyleValue<readonly string[] | AlignContent | undefined> | ((theme: Theme) => ResponsiveStyleValue<readonly string[] | AlignContent | undefined>) | null"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ResponsiveGridProps",
+              "fileName": "packages/ui/dist/components/Surface.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/ui/dist/components/Surface.d.ts"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "AriaAttributes",
+              "HTMLAttributes",
+              "Attributes"
+            ],
+            "count": 276
+          }
+        ]
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "The content of the component.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "ref": {
+          "name": "ref",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<unknown> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<unknown> | undefined"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "The system prop that allows defining system overrides as well as additional CSS styles.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SxProps<Theme> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "SxProps<Theme> | undefined"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "A CSS class name applied to the root element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "classes": {
+          "name": "classes",
+          "description": "Override or extend the styles applied to the component.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<ClassNameMap<never>>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<ClassNameMap<never>>"
+            }
+          }
+        },
+        "component": {
+          "name": "component",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ElementType<any, keyof IntrinsicElements> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ElementType<any, keyof IntrinsicElements> | undefined"
+            }
+          }
+        },
+        "minColumnWidth": {
+          "name": "minColumnWidth",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "equalHeight": {
+          "name": "equalHeight",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "boolean | \"all\" | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | \"all\" | undefined"
+            }
+          }
+        },
+        "gridTemplateColumns": {
+          "name": "gridTemplateColumns",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ResponsiveStyleValue<GridTemplateColumns<string | number> | readonly NonNullable<GridTemplateColumns<string | number> | undefined>[] | undefined> | ((theme: Theme) => ResponsiveStyleValue<...>) | null"
+          },
+          "table": {
+            "type": {
+              "summary": "ResponsiveStyleValue<GridTemplateColumns<string | number> | readonly NonNullable<GridTemplateColumns<string | number> | undefined>[] | undefined> | ((theme: Theme) => ResponsiveStyleValue<...>) | null"
+            }
+          }
+        },
+        "gridTemplateAreas": {
+          "name": "gridTemplateAreas",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ResponsiveStyleValue<readonly string[] | GridTemplateAreas | undefined> | ((theme: Theme) => ResponsiveStyleValue<readonly string[] | GridTemplateAreas | undefined>) | null"
+          },
+          "table": {
+            "type": {
+              "summary": "ResponsiveStyleValue<readonly string[] | GridTemplateAreas | undefined> | ((theme: Theme) => ResponsiveStyleValue<readonly string[] | GridTemplateAreas | undefined>) | null"
+            }
+          }
+        },
+        "gridTemplateRows": {
+          "name": "gridTemplateRows",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ResponsiveStyleValue<GridTemplateRows<string | number> | readonly NonNullable<GridTemplateRows<string | number> | undefined>[] | undefined> | ((theme: Theme) => ResponsiveStyleValue<...>) | null"
+          },
+          "table": {
+            "type": {
+              "summary": "ResponsiveStyleValue<GridTemplateRows<string | number> | readonly NonNullable<GridTemplateRows<string | number> | undefined>[] | undefined> | ((theme: Theme) => ResponsiveStyleValue<...>) | null"
+            }
+          }
+        },
+        "gridAutoRows": {
+          "name": "gridAutoRows",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ResponsiveStyleValue<GridAutoRows<string | number> | readonly NonNullable<GridAutoRows<string | number> | undefined>[] | undefined> | ((theme: Theme) => ResponsiveStyleValue<...>) | null"
+          },
+          "table": {
+            "type": {
+              "summary": "ResponsiveStyleValue<GridAutoRows<string | number> | readonly NonNullable<GridAutoRows<string | number> | undefined>[] | undefined> | ((theme: Theme) => ResponsiveStyleValue<...>) | null"
+            }
+          }
+        },
+        "gap": {
+          "name": "gap",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ResponsiveStyleValue<Gap<string | number> | readonly NonNullable<Gap<string | number> | undefined>[] | undefined> | ((theme: Theme) => ResponsiveStyleValue<...>) | null"
+          },
+          "table": {
+            "type": {
+              "summary": "ResponsiveStyleValue<Gap<string | number> | readonly NonNullable<Gap<string | number> | undefined>[] | undefined> | ((theme: Theme) => ResponsiveStyleValue<...>) | null"
+            }
+          }
+        },
+        "alignItems": {
+          "name": "alignItems",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ResponsiveStyleValue<readonly string[] | AlignItems | undefined> | ((theme: Theme) => ResponsiveStyleValue<readonly string[] | AlignItems | undefined>) | null"
+          },
+          "table": {
+            "type": {
+              "summary": "ResponsiveStyleValue<readonly string[] | AlignItems | undefined> | ((theme: Theme) => ResponsiveStyleValue<readonly string[] | AlignItems | undefined>) | null"
+            }
+          }
+        },
+        "alignContent": {
+          "name": "alignContent",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ResponsiveStyleValue<readonly string[] | AlignContent | undefined> | ((theme: Theme) => ResponsiveStyleValue<readonly string[] | AlignContent | undefined>) | null"
+          },
+          "table": {
+            "type": {
+              "summary": "ResponsiveStyleValue<readonly string[] | AlignContent | undefined> | ((theme: Theme) => ResponsiveStyleValue<readonly string[] | AlignContent | undefined>) | null"
+            }
+          }
+        }
+      }
+    }
+  }
+}

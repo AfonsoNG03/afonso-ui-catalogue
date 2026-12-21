@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">6/9 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">9/9 infos</a><span class="filter-pill ok" aria-disabled="true">32 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">31 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">6/10 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">10/10 infos</a><span class="filter-pill ok" aria-disabled="true">35 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">1/35 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">31 docs ok</a></div>
   </div>
 </header>
 <main>
@@ -2498,6 +2498,199 @@ export const EmptyAndLoading: Story = {
   </div>
 </article>
 <article
+  id="foundations-layouts"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  has-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ResponsiveGrid">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ResponsiveGrid</h2>
+      <div class="badges">
+        <label for="c-7-foundations-layouts-props" class="badge ok as-toggle">16 prop types</label>
+        <label for="c-7-foundations-layouts-info" class="badge info as-toggle">1 info</label>
+        <label for="c-7-foundations-layouts-stories" class="badge ok as-toggle">3 stories · 1 incomplete</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/stories/Layouts.stories.tsx">foundations-layouts · ./apps/storybook/stories/Layouts.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-7-foundations-layouts-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-7-foundations-layouts-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-7-foundations-layouts-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">16 prop types</span>
+            </div>
+            <pre><code>Component: packages\ui\dist\index.js::ResponsiveGrid</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>alignContent?: ResponsiveStyleValue&lt;readonly string[] | AlignContent | undefined&gt; | ((theme: Theme) =&gt; ResponsiveStyleValue&lt;readonly string[] | AlignContent | undefined&gt;) | null
+
+alignItems?: ResponsiveStyleValue&lt;readonly string[] | AlignItems | undefined&gt; | ((theme: Theme) =&gt; ResponsiveStyleValue&lt;readonly string[] | AlignItems | undefined&gt;) | null
+
+/**
+ * The content of the component.
+ */
+children?: ReactNode
+
+/**
+ * Override or extend the styles applied to the component.
+ */
+classes?: Partial&lt;ClassNameMap&lt;never&gt;&gt;
+
+/**
+ * A CSS class name applied to the root element.
+ */
+className?: string
+
+component?: ElementType&lt;any, keyof IntrinsicElements&gt; | undefined
+
+equalHeight?: boolean | &quot;all&quot; | undefined
+
+gap?: ResponsiveStyleValue&lt;Gap&lt;string | number&gt; | readonly NonNullable&lt;Gap&lt;string | number&gt; | undefined&gt;[] | undefined&gt; | ((theme: Theme) =&gt; ResponsiveStyleValue&lt;...&gt;) | null
+
+gridAutoRows?: ResponsiveStyleValue&lt;GridAutoRows&lt;string | number&gt; | readonly NonNullable&lt;GridAutoRows&lt;string | number&gt; | undefined&gt;[] | undefined&gt; | ((theme: Theme) =&gt; ResponsiveStyleValue&lt;...&gt;) | null
+
+gridTemplateAreas?: ResponsiveStyleValue&lt;readonly string[] | GridTemplateAreas | undefined&gt; | ((theme: Theme) =&gt; ResponsiveStyleValue&lt;readonly string[] | GridTemplateAreas | undefined&gt;) | null
+
+gridTemplateColumns?: ResponsiveStyleValue&lt;GridTemplateColumns&lt;string | number&gt; | readonly NonNullable&lt;GridTemplateColumns&lt;string | number&gt; | undefined&gt;[] | undefined&gt; | ((theme: Theme) =&gt; ResponsiveStyleValue&lt;...&gt;) | null
+
+gridTemplateRows?: ResponsiveStyleValue&lt;GridTemplateRows&lt;string | number&gt; | readonly NonNullable&lt;GridTemplateRows&lt;string | number&gt; | undefined&gt;[] | undefined&gt; | ((theme: Theme) =&gt; ResponsiveStyleValue&lt;...&gt;) | null
+
+minColumnWidth?: string
+
+ref?: Ref&lt;unknown&gt; | undefined
+
+style?: CSSProperties
+
+/**
+ * The system prop that allows defining system overrides as well as additional CSS styles.
+ */
+sx?: SxProps&lt;Theme&gt; | undefined</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import Box from '@mui/material/Box';
+import { ResponsiveGrid, Surface } from '@afonsong03/ui';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Auto Fit</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const AutoFit = () =&gt; (
+  &lt;ResponsiveGrid minColumnWidth=&quot;18rem&quot;&gt;
+    &lt;Tiles /&gt;
+  &lt;/ResponsiveGrid&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `Tiles` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Height Modes</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const HeightModes = () =&gt; (
+  &lt;Stack spacing={3}&gt;
+    {([false, true, &quot;all&quot;] as const).map((height) =&gt; (
+      &lt;Box key={String(height)}&gt;
+        &lt;Typography variant=&quot;h6&quot;&gt;
+          {height === false
+            ? &quot;Natural&quot;
+            : height === true
+              ? &quot;Equal within each row&quot;
+              : &quot;Equal across all rows&quot;}
+        &lt;/Typography&gt;
+        &lt;ResponsiveGrid minColumnWidth=&quot;18rem&quot; equalHeight={height}&gt;
+          &lt;Tiles /&gt;
+        &lt;/ResponsiveGrid&gt;
+      &lt;/Box&gt;
+    ))}
+  &lt;/Stack&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Named Areas</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const NamedAreas = () =&gt; (
+  &lt;ResponsiveGrid
+    gap={{ xs: 2, lg: 3 }}
+    gridTemplateColumns={{ xs: &quot;minmax(0, 1fr)&quot;, lg: &quot;minmax(0, 2fr) minmax(0, 3fr)&quot; }}
+    gridTemplateAreas={{ xs: &#39;&quot;intro&quot; &quot;detail&quot; &quot;summary&quot;&#39;, lg: &#39;&quot;intro detail&quot; &quot;summary detail&quot;&#39; }}
+    gridTemplateRows={{ lg: &quot;max-content max-content&quot; }}
+  &gt;
+    {[
+      &lt;Surface key=&quot;intro&quot; sx={{ gridArea: &quot;intro&quot; }}&gt;
+        Introduction
+      &lt;/Surface&gt;,
+      &lt;Surface key=&quot;detail&quot; sx={{ gridArea: &quot;detail&quot; }}&gt;
+        {Array.from({ length: 10 }, (_, index) =&gt; (
+          &lt;Typography key={index}&gt;Detail row {index + 1}&lt;/Typography&gt;
+        ))}
+      &lt;/Surface&gt;,
+      &lt;Surface key=&quot;summary&quot; sx={{ gridArea: &quot;summary&quot; }}&gt;
+        Following summary
+      &lt;/Surface&gt;,
+    ]}
+  &lt;/ResponsiveGrid&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="feedback-states"
   class="card 
   has-error
@@ -2512,9 +2705,9 @@ export const EmptyAndLoading: Story = {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> States</h2>
       <div class="badges">
-        <label for="c-7-feedback-states-err" class="badge err as-toggle">API error</label>
-        <label for="c-7-feedback-states-info" class="badge info as-toggle">1 info</label>
-        <label for="c-7-feedback-states-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-8-feedback-states-err" class="badge err as-toggle">API error</label>
+        <label for="c-8-feedback-states-info" class="badge info as-toggle">1 info</label>
+        <label for="c-8-feedback-states-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -2526,9 +2719,9 @@ export const EmptyAndLoading: Story = {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-7-feedback-states-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-7-feedback-states-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-7-feedback-states-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-8-feedback-states-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-8-feedback-states-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-8-feedback-states-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -2733,9 +2926,9 @@ import Stack from '@mui/material/Stack';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Themes</h2>
       <div class="badges">
-        <label for="c-8-foundations-themes-err" class="badge err as-toggle">API error</label>
-        <label for="c-8-foundations-themes-info" class="badge info as-toggle">1 info</label>
-        <label for="c-8-foundations-themes-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-9-foundations-themes-err" class="badge err as-toggle">API error</label>
+        <label for="c-9-foundations-themes-info" class="badge info as-toggle">1 info</label>
+        <label for="c-9-foundations-themes-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -2747,9 +2940,9 @@ import Stack from '@mui/material/Stack';</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-8-foundations-themes-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-8-foundations-themes-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-8-foundations-themes-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-9-foundations-themes-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-9-foundations-themes-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-9-foundations-themes-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   

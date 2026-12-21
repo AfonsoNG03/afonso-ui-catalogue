@@ -71,6 +71,16 @@
         "$ref": "../services/core/story-docs/help-infohint.json#/components/help-infohint"
       }
     },
+    "foundations-layouts": {
+      "id": "foundations-layouts",
+      "name": "ResponsiveGrid",
+      "docgen": {
+        "$ref": "../services/core/docgen/foundations-layouts.json#/components/foundations-layouts"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/foundations-layouts.json#/components/foundations-layouts"
+      }
+    },
     "feedback-states": {
       "id": "feedback-states",
       "name": "States",
