@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-pageheader--docs": {
+      "id": "api-pageheader--docs",
+      "name": "api-pageheader--docs",
+      "docs": {
+        "api-pageheader--docs": {
+          "id": "api-pageheader--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/PageHeader.mdx",
+          "title": "API/PageHeader",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/page-header.md?raw\";\n\n<Meta title=\"API/PageHeader\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

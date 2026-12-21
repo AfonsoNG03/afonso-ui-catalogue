@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-choicegroup--docs": {
+      "id": "api-choicegroup--docs",
+      "name": "api-choicegroup--docs",
+      "docs": {
+        "api-choicegroup--docs": {
+          "id": "api-choicegroup--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/ChoiceGroup.mdx",
+          "title": "API/ChoiceGroup",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/choice-group.md?raw\";\n\n<Meta title=\"API/ChoiceGroup\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-detaildrawer--docs": {
+      "id": "api-detaildrawer--docs",
+      "name": "api-detaildrawer--docs",
+      "docs": {
+        "api-detaildrawer--docs": {
+          "id": "api-detaildrawer--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/DetailDrawer.mdx",
+          "title": "API/DetailDrawer",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/detail-drawer.md?raw\";\n\n<Meta title=\"API/DetailDrawer\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

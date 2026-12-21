@@ -1,0 +1,69 @@
+{
+  "components": {
+    "patterns-catalogue": {
+      "id": "patterns-catalogue",
+      "name": "Catalogue",
+      "path": "./apps/storybook/stories/Patterns.stories.tsx",
+      "import": "import {\n  CalendarDemo,\n  CollectionsDemo,\n  ContentDemo,\n  FormsDemo,\n  NavigationDemo,\n  OverlaysDemo,\n  ValuesDemo,\n} from '../../../examples/consumer/src/PatternDemos';",
+      "stories": {
+        "patterns-catalogue--navigation": {
+          "id": "patterns-catalogue--navigation",
+          "name": "Navigation",
+          "snippet": "const Navigation = () => <NavigationDemo />;",
+          "template": [
+            "const Navigation = () => <NavigationDemo />;"
+          ]
+        },
+        "patterns-catalogue--forms": {
+          "id": "patterns-catalogue--forms",
+          "name": "Forms",
+          "snippet": "const Forms = () => <FormsDemo />;",
+          "template": [
+            "const Forms = () => <FormsDemo />;"
+          ]
+        },
+        "patterns-catalogue--collections": {
+          "id": "patterns-catalogue--collections",
+          "name": "Collections",
+          "snippet": "const Collections = () => <CollectionsDemo />;",
+          "template": [
+            "const Collections = () => <CollectionsDemo />;"
+          ]
+        },
+        "patterns-catalogue--overlays": {
+          "id": "patterns-catalogue--overlays",
+          "name": "Overlays",
+          "snippet": "const Overlays = () => <OverlaysDemo />;",
+          "template": [
+            "const Overlays = () => <OverlaysDemo />;"
+          ]
+        },
+        "patterns-catalogue--values": {
+          "id": "patterns-catalogue--values",
+          "name": "Values",
+          "snippet": "const Values = () => <ValuesDemo />;",
+          "template": [
+            "const Values = () => <ValuesDemo />;"
+          ]
+        },
+        "patterns-catalogue--calendar": {
+          "id": "patterns-catalogue--calendar",
+          "name": "Calendar",
+          "snippet": "const Calendar = () => <CalendarDemo />;",
+          "template": [
+            "const Calendar = () => <CalendarDemo />;"
+          ]
+        },
+        "patterns-catalogue--content": {
+          "id": "patterns-catalogue--content",
+          "name": "Content",
+          "snippet": "const Content = () => <ContentDemo />;",
+          "template": [
+            "const Content = () => <ContentDemo />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

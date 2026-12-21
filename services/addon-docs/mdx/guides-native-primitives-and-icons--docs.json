@@ -1,0 +1,17 @@
+{
+  "components": {
+    "guides-native-primitives-and-icons--docs": {
+      "id": "guides-native-primitives-and-icons--docs",
+      "name": "guides-native-primitives-and-icons--docs",
+      "docs": {
+        "guides-native-primitives-and-icons--docs": {
+          "id": "guides-native-primitives-and-icons--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/NativePrimitives.mdx",
+          "title": "Guides/Native primitives and icons",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/native-primitives.md?raw\";\n\n<Meta title=\"Guides/Native primitives and icons\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "components": {
+    "patterns-catalogue": {
+      "id": "patterns-catalogue",
+      "path": "./apps/storybook/stories/Patterns.stories.tsx",
+      "name": "Catalogue",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\napps/storybook/stories/Patterns.stories.tsx: (12:0)\n> 12 | const meta = {\n     | ^\n\n./apps/storybook/stories/Patterns.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport {\n  CalendarDemo,\n  CollectionsDemo,\n  ContentDemo,\n  FormsDemo,\n  NavigationDemo,\n  OverlaysDemo,\n  ValuesDemo,\n} from \"../../../examples/consumer/src/PatternDemos\";\n\nconst meta = {\n  title: \"Patterns/Catalogue\",\n  parameters: {\n    docs: {\n      description: {\n        component:\n          \"Prepared data, localized labels, icons, presentation slots and callbacks compose the same generic UI in an independently installed consumer. No product entity, route, backend or financial model is imported. Native MUI primitives and optional named icons have their own supported entries; structured props are documented in Guides/Data contracts.\",\n      },\n    },\n  },\n} satisfies Meta;\nexport default meta;\ntype Story = StoryObj<typeof meta>;\nexport const Navigation: Story = { render: () => <NavigationDemo /> };\nexport const Forms: Story = { render: () => <FormsDemo /> };\nexport const Collections: Story = { render: () => <CollectionsDemo /> };\nexport const Overlays: Story = { render: () => <OverlaysDemo /> };\nexport const Values: Story = { render: () => <ValuesDemo /> };\nexport const Calendar: Story = { render: () => <CalendarDemo /> };\nexport const Content: Story = { render: () => <ContentDemo /> };\n"
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-icontoggle--docs": {
+      "id": "api-icontoggle--docs",
+      "name": "api-icontoggle--docs",
+      "docs": {
+        "api-icontoggle--docs": {
+          "id": "api-icontoggle--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/IconToggle.mdx",
+          "title": "API/IconToggle",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/icon-toggle.md?raw\";\n\n<Meta title=\"API/IconToggle\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

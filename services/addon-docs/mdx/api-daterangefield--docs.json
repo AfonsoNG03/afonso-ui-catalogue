@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-daterangefield--docs": {
+      "id": "api-daterangefield--docs",
+      "name": "api-daterangefield--docs",
+      "docs": {
+        "api-daterangefield--docs": {
+          "id": "api-daterangefield--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/DateRangeField.mdx",
+          "title": "API/DateRangeField",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/date-range-field.md?raw\";\n\n<Meta title=\"API/DateRangeField\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

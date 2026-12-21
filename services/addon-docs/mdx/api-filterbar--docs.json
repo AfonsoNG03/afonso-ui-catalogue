@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-filterbar--docs": {
+      "id": "api-filterbar--docs",
+      "name": "api-filterbar--docs",
+      "docs": {
+        "api-filterbar--docs": {
+          "id": "api-filterbar--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/FilterBar.mdx",
+          "title": "API/FilterBar",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/filter-bar.md?raw\";\n\n<Meta title=\"API/FilterBar\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

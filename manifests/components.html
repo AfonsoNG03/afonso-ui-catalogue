@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">6/10 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">10/10 infos</a><span class="filter-pill ok" aria-disabled="true">35 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">1/35 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">31 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">7/11 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">11/11 infos</a><span class="filter-pill ok" aria-disabled="true">44 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">1/44 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">68 docs ok</a></div>
   </div>
 </header>
 <main>
@@ -1376,6 +1376,193 @@ import Typography from '@mui/material/Typography';</code></pre>
   </div>
 </article>
 <article
+  id="patterns-catalogue"
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Catalogue">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Catalogue</h2>
+      <div class="badges">
+        <label for="c-2-patterns-catalogue-err" class="badge err as-toggle">API error</label>
+        <label for="c-2-patterns-catalogue-info" class="badge info as-toggle">1 info</label>
+        <label for="c-2-patterns-catalogue-stories" class="badge ok as-toggle">7 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/stories/Patterns.stories.tsx">patterns-catalogue · ./apps/storybook/stories/Patterns.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-2-patterns-catalogue-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-2-patterns-catalogue-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-2-patterns-catalogue-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+apps/storybook/stories/Patterns.stories.tsx: (12:0)
+&gt; 12 | const meta = {
+     | ^
+
+./apps/storybook/stories/Patterns.stories.tsx:
+import type { Meta, StoryObj } from &quot;@storybook/react-vite&quot;;
+import {
+  CalendarDemo,
+  CollectionsDemo,
+  ContentDemo,
+  FormsDemo,
+  NavigationDemo,
+  OverlaysDemo,
+  ValuesDemo,
+} from &quot;../../../examples/consumer/src/PatternDemos&quot;;
+
+const meta = {
+  title: &quot;Patterns/Catalogue&quot;,
+  parameters: {
+    docs: {
+      description: {
+        component:
+          &quot;Prepared data, localized labels, icons, presentation slots and callbacks compose the same generic UI in an independently installed consumer. No product entity, route, backend or financial model is imported. Native MUI primitives and optional named icons have their own supported entries; structured props are documented in Guides/Data contracts.&quot;,
+      },
+    },
+  },
+} satisfies Meta;
+export default meta;
+type Story = StoryObj&lt;typeof meta&gt;;
+export const Navigation: Story = { render: () =&gt; &lt;NavigationDemo /&gt; };
+export const Forms: Story = { render: () =&gt; &lt;FormsDemo /&gt; };
+export const Collections: Story = { render: () =&gt; &lt;CollectionsDemo /&gt; };
+export const Overlays: Story = { render: () =&gt; &lt;OverlaysDemo /&gt; };
+export const Values: Story = { render: () =&gt; &lt;ValuesDemo /&gt; };
+export const Calendar: Story = { render: () =&gt; &lt;CalendarDemo /&gt; };
+export const Content: Story = { render: () =&gt; &lt;ContentDemo /&gt; };
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import {
+  CalendarDemo,
+  CollectionsDemo,
+  ContentDemo,
+  FormsDemo,
+  NavigationDemo,
+  OverlaysDemo,
+  ValuesDemo,
+} from '../../../examples/consumer/src/PatternDemos';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Navigation</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Navigation = () =&gt; &lt;NavigationDemo /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Forms</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Forms = () =&gt; &lt;FormsDemo /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Collections</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Collections = () =&gt; &lt;CollectionsDemo /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Overlays</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Overlays = () =&gt; &lt;OverlaysDemo /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Values</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Values = () =&gt; &lt;ValuesDemo /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Calendar</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Calendar = () =&gt; &lt;CalendarDemo /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Content</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Content = () =&gt; &lt;ContentDemo /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="overlays-dialog"
   class="card 
   no-error
@@ -1390,9 +1577,9 @@ import Typography from '@mui/material/Typography';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Dialog</h2>
       <div class="badges">
-        <label for="c-2-overlays-dialog-props" class="badge ok as-toggle">35 prop types</label>
-        <label for="c-2-overlays-dialog-info" class="badge info as-toggle">1 info</label>
-        <label for="c-2-overlays-dialog-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-3-overlays-dialog-props" class="badge ok as-toggle">35 prop types</label>
+        <label for="c-3-overlays-dialog-info" class="badge info as-toggle">1 info</label>
+        <label for="c-3-overlays-dialog-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -1405,11 +1592,11 @@ import Typography from '@mui/material/Typography';</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-2-overlays-dialog-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-2-overlays-dialog-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-3-overlays-dialog-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-3-overlays-dialog-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-2-overlays-dialog-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-3-overlays-dialog-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1664,9 +1851,9 @@ import Typography from '@mui/material/Typography';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Fields</h2>
       <div class="badges">
-        <label for="c-3-forms-fields-err" class="badge err as-toggle">API error</label>
-        <label for="c-3-forms-fields-info" class="badge info as-toggle">1 info</label>
-        <label for="c-3-forms-fields-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-4-forms-fields-err" class="badge err as-toggle">API error</label>
+        <label for="c-4-forms-fields-info" class="badge info as-toggle">1 info</label>
+        <label for="c-4-forms-fields-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -1678,9 +1865,9 @@ import Typography from '@mui/material/Typography';</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-3-forms-fields-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-3-forms-fields-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-3-forms-fields-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-4-forms-fields-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-4-forms-fields-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-4-forms-fields-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -1930,9 +2117,9 @@ import Typography from '@mui/material/Typography';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> InfoHint</h2>
       <div class="badges">
-        <label for="c-4-help-infohint-props" class="badge ok as-toggle">5 prop types</label>
-        <label for="c-4-help-infohint-info" class="badge info as-toggle">1 info</label>
-        <label for="c-4-help-infohint-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-5-help-infohint-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-5-help-infohint-info" class="badge info as-toggle">1 info</label>
+        <label for="c-5-help-infohint-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -1945,11 +2132,11 @@ import Typography from '@mui/material/Typography';</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-4-help-infohint-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-4-help-infohint-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-5-help-infohint-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-5-help-infohint-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-4-help-infohint-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-5-help-infohint-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2070,9 +2257,9 @@ import Typography from '@mui/material/Typography';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Optionaldatefield</h2>
       <div class="badges">
-        <label for="c-5-forms-optional-date-field-err" class="badge err as-toggle">API error</label>
-        <label for="c-5-forms-optional-date-field-info" class="badge info as-toggle">1 info</label>
-        <label for="c-5-forms-optional-date-field-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-6-forms-optional-date-field-err" class="badge err as-toggle">API error</label>
+        <label for="c-6-forms-optional-date-field-info" class="badge info as-toggle">1 info</label>
+        <label for="c-6-forms-optional-date-field-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -2084,9 +2271,9 @@ import Typography from '@mui/material/Typography';</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-5-forms-optional-date-field-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-5-forms-optional-date-field-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-5-forms-optional-date-field-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-6-forms-optional-date-field-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-6-forms-optional-date-field-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-6-forms-optional-date-field-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -2105,7 +2292,7 @@ apps/storybook/stories/Date.stories.tsx: (5:0)
 ./apps/storybook/stories/Date.stories.tsx:
 import { useState } from &quot;react&quot;;
 import type { Meta, StoryObj } from &quot;@storybook/react-vite&quot;;
-import { DateField } from &quot;@afonsong03/ui/date&quot;;
+import { DateField, MonthField, DateRangeField } from &quot;@afonsong03/ui/date&quot;;
 
 const meta = {
   title: &quot;Forms/Optional date field&quot;,
@@ -2132,6 +2319,33 @@ function DateDemo() {
   );
 }
 export const Calendar: Story = { render: () =&gt; &lt;DateDemo /&gt; };
+function MonthDemo() {
+  const [month, setMonth] = useState(&quot;2026-12&quot;);
+  return (
+    &lt;MonthField
+      label=&quot;Reporting month&quot;
+      calendarLabel=&quot;Choose reporting month&quot;
+      value={month}
+      onValueChange={setMonth}
+      minDate=&quot;2026-01&quot;
+      maxDate=&quot;2027-12&quot;
+    /&gt;
+  );
+}
+function RangeDemo() {
+  const [range, setRange] = useState&lt;[string, string]&gt;([&quot;2026-12-01&quot;, &quot;2026-12-31&quot;]);
+  return (
+    &lt;DateRangeField
+      labels={[&quot;Start date&quot;, &quot;End date&quot;]}
+      calendarLabels={[&quot;Choose start date&quot;, &quot;Choose end date&quot;]}
+      value={range}
+      onValueChange={setRange}
+      required
+    /&gt;
+  );
+}
+export const Month: Story = { render: () =&gt; &lt;MonthDemo /&gt; };
+export const Range: Story = { render: () =&gt; &lt;RangeDemo /&gt; };
 </code></pre></div>
     </div>
         </div>
@@ -2153,7 +2367,7 @@ export const Calendar: Story = { render: () =&gt; &lt;DateDemo /&gt; };
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { DateField } from '@afonsong03/ui/date';</code></pre>
+                <pre><code>import { DateField, DateRangeField, MonthField } from '@afonsong03/ui/date';</code></pre>
               </div>
           
           
@@ -2165,6 +2379,26 @@ export const Calendar: Story = { render: () =&gt; &lt;DateDemo /&gt; };
               
               
               <pre><code>const Calendar = () =&gt; &lt;DateDemo /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Month</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Month = () =&gt; &lt;MonthDemo /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Range</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Range = () =&gt; &lt;RangeDemo /&gt;;</code></pre>
               
             </div>
         </div>
@@ -2187,9 +2421,9 @@ export const Calendar: Story = { render: () =&gt; &lt;DateDemo /&gt; };
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Overview</h2>
       <div class="badges">
-        <label for="c-6-cards-overview-err" class="badge err as-toggle">API error</label>
-        <label for="c-6-cards-overview-info" class="badge info as-toggle">1 info</label>
-        <label for="c-6-cards-overview-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-7-cards-overview-err" class="badge err as-toggle">API error</label>
+        <label for="c-7-cards-overview-info" class="badge info as-toggle">1 info</label>
+        <label for="c-7-cards-overview-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -2201,9 +2435,9 @@ export const Calendar: Story = { render: () =&gt; &lt;DateDemo /&gt; };
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-6-cards-overview-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-6-cards-overview-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-6-cards-overview-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-7-cards-overview-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-7-cards-overview-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-7-cards-overview-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -2512,9 +2746,9 @@ export const EmptyAndLoading: Story = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ResponsiveGrid</h2>
       <div class="badges">
-        <label for="c-7-foundations-layouts-props" class="badge ok as-toggle">16 prop types</label>
-        <label for="c-7-foundations-layouts-info" class="badge info as-toggle">1 info</label>
-        <label for="c-7-foundations-layouts-stories" class="badge ok as-toggle">3 stories · 1 incomplete</label>
+        <label for="c-8-foundations-layouts-props" class="badge ok as-toggle">16 prop types</label>
+        <label for="c-8-foundations-layouts-info" class="badge info as-toggle">1 info</label>
+        <label for="c-8-foundations-layouts-stories" class="badge ok as-toggle">3 stories · 1 incomplete</label>
         
         
       </div>
@@ -2527,11 +2761,11 @@ export const EmptyAndLoading: Story = {
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-7-foundations-layouts-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-7-foundations-layouts-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-8-foundations-layouts-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-8-foundations-layouts-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-7-foundations-layouts-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-8-foundations-layouts-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2705,9 +2939,9 @@ import Typography from '@mui/material/Typography';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> States</h2>
       <div class="badges">
-        <label for="c-8-feedback-states-err" class="badge err as-toggle">API error</label>
-        <label for="c-8-feedback-states-info" class="badge info as-toggle">1 info</label>
-        <label for="c-8-feedback-states-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-9-feedback-states-err" class="badge err as-toggle">API error</label>
+        <label for="c-9-feedback-states-info" class="badge info as-toggle">1 info</label>
+        <label for="c-9-feedback-states-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -2719,9 +2953,9 @@ import Typography from '@mui/material/Typography';</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-8-feedback-states-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-8-feedback-states-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-8-feedback-states-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-9-feedback-states-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-9-feedback-states-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-9-feedback-states-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -2926,9 +3160,9 @@ import Stack from '@mui/material/Stack';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Themes</h2>
       <div class="badges">
-        <label for="c-9-foundations-themes-err" class="badge err as-toggle">API error</label>
-        <label for="c-9-foundations-themes-info" class="badge info as-toggle">1 info</label>
-        <label for="c-9-foundations-themes-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-10-foundations-themes-err" class="badge err as-toggle">API error</label>
+        <label for="c-10-foundations-themes-info" class="badge info as-toggle">1 info</label>
+        <label for="c-10-foundations-themes-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -2940,9 +3174,9 @@ import Stack from '@mui/material/Stack';</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-9-foundations-themes-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-9-foundations-themes-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-9-foundations-themes-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-10-foundations-themes-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-10-foundations-themes-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-10-foundations-themes-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -3137,7 +3371,7 @@ import Typography from '@mui/material/Typography';</code></pre>
           <label for="no-component-found-toggle" class="group-header">
             <span class="caret">▸</span>
             <span class="group-title">No component found</span>
-            <span class="group-count">6</span>
+            <span class="group-count">7</span>
           </label>
           <div class="group-cards">
 <article
@@ -3534,14 +3768,201 @@ import { CartesianChart, ChartTooltip, DonutChart } from '@afonsong03/ui/charts'
   
   no-doc-error"
   role="listitem"
+  aria-label="Catalogue">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Catalogue</h2>
+      <div class="badges">
+        <label for="c-error-1-patterns-catalogue-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-1-patterns-catalogue-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-1-patterns-catalogue-stories" class="badge ok as-toggle">7 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/stories/Patterns.stories.tsx">patterns-catalogue · ./apps/storybook/stories/Patterns.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-1-patterns-catalogue-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-1-patterns-catalogue-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-1-patterns-catalogue-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+apps/storybook/stories/Patterns.stories.tsx: (12:0)
+&gt; 12 | const meta = {
+     | ^
+
+./apps/storybook/stories/Patterns.stories.tsx:
+import type { Meta, StoryObj } from &quot;@storybook/react-vite&quot;;
+import {
+  CalendarDemo,
+  CollectionsDemo,
+  ContentDemo,
+  FormsDemo,
+  NavigationDemo,
+  OverlaysDemo,
+  ValuesDemo,
+} from &quot;../../../examples/consumer/src/PatternDemos&quot;;
+
+const meta = {
+  title: &quot;Patterns/Catalogue&quot;,
+  parameters: {
+    docs: {
+      description: {
+        component:
+          &quot;Prepared data, localized labels, icons, presentation slots and callbacks compose the same generic UI in an independently installed consumer. No product entity, route, backend or financial model is imported. Native MUI primitives and optional named icons have their own supported entries; structured props are documented in Guides/Data contracts.&quot;,
+      },
+    },
+  },
+} satisfies Meta;
+export default meta;
+type Story = StoryObj&lt;typeof meta&gt;;
+export const Navigation: Story = { render: () =&gt; &lt;NavigationDemo /&gt; };
+export const Forms: Story = { render: () =&gt; &lt;FormsDemo /&gt; };
+export const Collections: Story = { render: () =&gt; &lt;CollectionsDemo /&gt; };
+export const Overlays: Story = { render: () =&gt; &lt;OverlaysDemo /&gt; };
+export const Values: Story = { render: () =&gt; &lt;ValuesDemo /&gt; };
+export const Calendar: Story = { render: () =&gt; &lt;CalendarDemo /&gt; };
+export const Content: Story = { render: () =&gt; &lt;ContentDemo /&gt; };
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import {
+  CalendarDemo,
+  CollectionsDemo,
+  ContentDemo,
+  FormsDemo,
+  NavigationDemo,
+  OverlaysDemo,
+  ValuesDemo,
+} from '../../../examples/consumer/src/PatternDemos';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Navigation</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Navigation = () =&gt; &lt;NavigationDemo /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Forms</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Forms = () =&gt; &lt;FormsDemo /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Collections</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Collections = () =&gt; &lt;CollectionsDemo /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Overlays</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Overlays = () =&gt; &lt;OverlaysDemo /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Values</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Values = () =&gt; &lt;ValuesDemo /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Calendar</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Calendar = () =&gt; &lt;CalendarDemo /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Content</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Content = () =&gt; &lt;ContentDemo /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
   aria-label="Fields">
   <div class="head">
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Fields</h2>
       <div class="badges">
-        <label for="c-error-1-forms-fields-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-1-forms-fields-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-1-forms-fields-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-error-2-forms-fields-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-2-forms-fields-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-2-forms-fields-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -3553,9 +3974,9 @@ import { CartesianChart, ChartTooltip, DonutChart } from '@afonsong03/ui/charts'
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-1-forms-fields-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-1-forms-fields-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-1-forms-fields-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-2-forms-fields-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-2-forms-fields-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-2-forms-fields-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -3805,9 +4226,9 @@ import Typography from '@mui/material/Typography';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Optionaldatefield</h2>
       <div class="badges">
-        <label for="c-error-2-forms-optional-date-field-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-2-forms-optional-date-field-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-2-forms-optional-date-field-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-error-3-forms-optional-date-field-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-3-forms-optional-date-field-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-3-forms-optional-date-field-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -3819,9 +4240,9 @@ import Typography from '@mui/material/Typography';</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-2-forms-optional-date-field-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-2-forms-optional-date-field-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-2-forms-optional-date-field-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-3-forms-optional-date-field-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-3-forms-optional-date-field-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-3-forms-optional-date-field-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -3840,7 +4261,7 @@ apps/storybook/stories/Date.stories.tsx: (5:0)
 ./apps/storybook/stories/Date.stories.tsx:
 import { useState } from &quot;react&quot;;
 import type { Meta, StoryObj } from &quot;@storybook/react-vite&quot;;
-import { DateField } from &quot;@afonsong03/ui/date&quot;;
+import { DateField, MonthField, DateRangeField } from &quot;@afonsong03/ui/date&quot;;
 
 const meta = {
   title: &quot;Forms/Optional date field&quot;,
@@ -3867,6 +4288,33 @@ function DateDemo() {
   );
 }
 export const Calendar: Story = { render: () =&gt; &lt;DateDemo /&gt; };
+function MonthDemo() {
+  const [month, setMonth] = useState(&quot;2026-12&quot;);
+  return (
+    &lt;MonthField
+      label=&quot;Reporting month&quot;
+      calendarLabel=&quot;Choose reporting month&quot;
+      value={month}
+      onValueChange={setMonth}
+      minDate=&quot;2026-01&quot;
+      maxDate=&quot;2027-12&quot;
+    /&gt;
+  );
+}
+function RangeDemo() {
+  const [range, setRange] = useState&lt;[string, string]&gt;([&quot;2026-12-01&quot;, &quot;2026-12-31&quot;]);
+  return (
+    &lt;DateRangeField
+      labels={[&quot;Start date&quot;, &quot;End date&quot;]}
+      calendarLabels={[&quot;Choose start date&quot;, &quot;Choose end date&quot;]}
+      value={range}
+      onValueChange={setRange}
+      required
+    /&gt;
+  );
+}
+export const Month: Story = { render: () =&gt; &lt;MonthDemo /&gt; };
+export const Range: Story = { render: () =&gt; &lt;RangeDemo /&gt; };
 </code></pre></div>
     </div>
         </div>
@@ -3888,7 +4336,7 @@ export const Calendar: Story = { render: () =&gt; &lt;DateDemo /&gt; };
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { DateField } from '@afonsong03/ui/date';</code></pre>
+                <pre><code>import { DateField, DateRangeField, MonthField } from '@afonsong03/ui/date';</code></pre>
               </div>
           
           
@@ -3900,6 +4348,26 @@ export const Calendar: Story = { render: () =&gt; &lt;DateDemo /&gt; };
               
               
               <pre><code>const Calendar = () =&gt; &lt;DateDemo /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Month</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Month = () =&gt; &lt;MonthDemo /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Range</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Range = () =&gt; &lt;RangeDemo /&gt;;</code></pre>
               
             </div>
         </div>
@@ -3922,9 +4390,9 @@ export const Calendar: Story = { render: () =&gt; &lt;DateDemo /&gt; };
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Overview</h2>
       <div class="badges">
-        <label for="c-error-3-cards-overview-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-3-cards-overview-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-3-cards-overview-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-error-4-cards-overview-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-4-cards-overview-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-4-cards-overview-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -3936,9 +4404,9 @@ export const Calendar: Story = { render: () =&gt; &lt;DateDemo /&gt; };
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-3-cards-overview-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-3-cards-overview-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-3-cards-overview-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-4-cards-overview-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-4-cards-overview-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-4-cards-overview-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -4247,9 +4715,9 @@ export const EmptyAndLoading: Story = {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> States</h2>
       <div class="badges">
-        <label for="c-error-4-feedback-states-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-4-feedback-states-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-4-feedback-states-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-error-5-feedback-states-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-5-feedback-states-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-5-feedback-states-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -4261,9 +4729,9 @@ export const EmptyAndLoading: Story = {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-4-feedback-states-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-4-feedback-states-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-4-feedback-states-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-5-feedback-states-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-5-feedback-states-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-5-feedback-states-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -4468,9 +4936,9 @@ import Stack from '@mui/material/Stack';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Themes</h2>
       <div class="badges">
-        <label for="c-error-5-foundations-themes-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-5-foundations-themes-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-5-foundations-themes-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-error-6-foundations-themes-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-6-foundations-themes-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-6-foundations-themes-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -4482,9 +4950,9 @@ import Stack from '@mui/material/Stack';</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-5-foundations-themes-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-5-foundations-themes-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-5-foundations-themes-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-6-foundations-themes-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-6-foundations-themes-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-6-foundations-themes-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -4683,10 +5151,158 @@ import Typography from '@mui/material/Typography';</code></pre>
   aria-label="Docs">
   <div class="head">
     <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/AllocationBar</h2>
+      <div class="badges">
+        
+        <label for="doc-0-api-allocationbar-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/AllocationBar.mdx">api-allocationbar--docs · ./apps/storybook/reference/AllocationBar.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-0-api-allocationbar-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/allocation-bar.md?raw&quot;;
+
+&lt;Meta title=&quot;API/AllocationBar&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/AppHeader</h2>
+      <div class="badges">
+        
+        <label for="doc-1-api-appheader-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/AppHeader.mdx">api-appheader--docs · ./apps/storybook/reference/AppHeader.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-1-api-appheader-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/app-header.md?raw&quot;;
+
+&lt;Meta title=&quot;API/AppHeader&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/AppShell</h2>
+      <div class="badges">
+        
+        <label for="doc-2-api-appshell-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/AppShell.mdx">api-appshell--docs · ./apps/storybook/reference/AppShell.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-2-api-appshell-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/app-shell.md?raw&quot;;
+
+&lt;Meta title=&quot;API/AppShell&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/AutocompleteField</h2>
+      <div class="badges">
+        
+        <label for="doc-3-api-autocompletefield-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/AutocompleteField.mdx">api-autocompletefield--docs · ./apps/storybook/reference/AutocompleteField.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-3-api-autocompletefield-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/autocomplete-field.md?raw&quot;;
+
+&lt;Meta title=&quot;API/AutocompleteField&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
       <h2><span class="status-dot dot-ok"></span> API/Button</h2>
       <div class="badges">
         
-        <label for="doc-0-api-button-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-4-api-button-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/Button.mdx">api-button--docs · ./apps/storybook/reference/Button.mdx</div>
@@ -4695,7 +5311,7 @@ import Typography from '@mui/material/Typography';</code></pre>
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-0-api-button-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-4-api-button-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4720,10 +5336,47 @@ import content from &quot;../../../docs/components/button.md?raw&quot;;
   aria-label="Docs">
   <div class="head">
     <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/CalendarGrid</h2>
+      <div class="badges">
+        
+        <label for="doc-5-api-calendargrid-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/CalendarGrid.mdx">api-calendargrid--docs · ./apps/storybook/reference/CalendarGrid.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-5-api-calendargrid-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/calendar-grid.md?raw&quot;;
+
+&lt;Meta title=&quot;API/CalendarGrid&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
       <h2><span class="status-dot dot-ok"></span> API/CartesianChart</h2>
       <div class="badges">
         
-        <label for="doc-1-api-cartesianchart-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-6-api-cartesianchart-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/CartesianChart.mdx">api-cartesianchart--docs · ./apps/storybook/reference/CartesianChart.mdx</div>
@@ -4732,7 +5385,7 @@ import content from &quot;../../../docs/components/button.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-1-api-cartesianchart-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-6-api-cartesianchart-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4760,7 +5413,7 @@ import content from &quot;../../../docs/components/cartesian-chart.md?raw&quot;;
       <h2><span class="status-dot dot-ok"></span> API/ChartFrame</h2>
       <div class="badges">
         
-        <label for="doc-2-api-chartframe-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-7-api-chartframe-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/ChartFrame.mdx">api-chartframe--docs · ./apps/storybook/reference/ChartFrame.mdx</div>
@@ -4769,7 +5422,7 @@ import content from &quot;../../../docs/components/cartesian-chart.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-2-api-chartframe-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-7-api-chartframe-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4797,7 +5450,7 @@ import content from &quot;../../../docs/components/chart-frame.md?raw&quot;;
       <h2><span class="status-dot dot-ok"></span> API/ChartTooltip</h2>
       <div class="badges">
         
-        <label for="doc-3-api-charttooltip-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-8-api-charttooltip-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/ChartTooltip.mdx">api-charttooltip--docs · ./apps/storybook/reference/ChartTooltip.mdx</div>
@@ -4806,7 +5459,7 @@ import content from &quot;../../../docs/components/chart-frame.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-3-api-charttooltip-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-8-api-charttooltip-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4831,10 +5484,84 @@ import content from &quot;../../../docs/components/chart-tooltip.md?raw&quot;;
   aria-label="Docs">
   <div class="head">
     <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/ChoiceGroup</h2>
+      <div class="badges">
+        
+        <label for="doc-9-api-choicegroup-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/ChoiceGroup.mdx">api-choicegroup--docs · ./apps/storybook/reference/ChoiceGroup.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-9-api-choicegroup-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/choice-group.md?raw&quot;;
+
+&lt;Meta title=&quot;API/ChoiceGroup&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/CollectionPanel</h2>
+      <div class="badges">
+        
+        <label for="doc-10-api-collectionpanel-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/CollectionPanel.mdx">api-collectionpanel--docs · ./apps/storybook/reference/CollectionPanel.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-10-api-collectionpanel-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/collection-panel.md?raw&quot;;
+
+&lt;Meta title=&quot;API/CollectionPanel&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
       <h2><span class="status-dot dot-ok"></span> API/ComparisonCard</h2>
       <div class="badges">
         
-        <label for="doc-4-api-comparisoncard-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-11-api-comparisoncard-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/ComparisonCard.mdx">api-comparisoncard--docs · ./apps/storybook/reference/ComparisonCard.mdx</div>
@@ -4843,7 +5570,7 @@ import content from &quot;../../../docs/components/chart-tooltip.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-4-api-comparisoncard-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-11-api-comparisoncard-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4868,10 +5595,121 @@ import content from &quot;../../../docs/components/comparison-card.md?raw&quot;;
   aria-label="Docs">
   <div class="head">
     <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/ConfirmDialog</h2>
+      <div class="badges">
+        
+        <label for="doc-12-api-confirmdialog-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/ConfirmDialog.mdx">api-confirmdialog--docs · ./apps/storybook/reference/ConfirmDialog.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-12-api-confirmdialog-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/confirm-dialog.md?raw&quot;;
+
+&lt;Meta title=&quot;API/ConfirmDialog&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Guides/Data contracts</h2>
+      <div class="badges">
+        
+        <label for="doc-13-guides-data-contracts-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/DataContracts.mdx">guides-data-contracts--docs · ./apps/storybook/reference/DataContracts.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-13-guides-data-contracts-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/data-contracts.md?raw&quot;;
+
+&lt;Meta title=&quot;Guides/Data contracts&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/DataTable</h2>
+      <div class="badges">
+        
+        <label for="doc-14-api-datatable-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/DataTable.mdx">api-datatable--docs · ./apps/storybook/reference/DataTable.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-14-api-datatable-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/data-table.md?raw&quot;;
+
+&lt;Meta title=&quot;API/DataTable&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
       <h2><span class="status-dot dot-ok"></span> API/DateField</h2>
       <div class="badges">
         
-        <label for="doc-5-api-datefield-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-15-api-datefield-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/DateField.mdx">api-datefield--docs · ./apps/storybook/reference/DateField.mdx</div>
@@ -4880,7 +5718,7 @@ import content from &quot;../../../docs/components/comparison-card.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-5-api-datefield-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-15-api-datefield-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4905,10 +5743,121 @@ import content from &quot;../../../docs/components/date-field.md?raw&quot;;
   aria-label="Docs">
   <div class="head">
     <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/DateRangeField</h2>
+      <div class="badges">
+        
+        <label for="doc-16-api-daterangefield-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/DateRangeField.mdx">api-daterangefield--docs · ./apps/storybook/reference/DateRangeField.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-16-api-daterangefield-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/date-range-field.md?raw&quot;;
+
+&lt;Meta title=&quot;API/DateRangeField&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/DefinitionList</h2>
+      <div class="badges">
+        
+        <label for="doc-17-api-definitionlist-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/DefinitionList.mdx">api-definitionlist--docs · ./apps/storybook/reference/DefinitionList.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-17-api-definitionlist-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/definition-list.md?raw&quot;;
+
+&lt;Meta title=&quot;API/DefinitionList&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/DetailDrawer</h2>
+      <div class="badges">
+        
+        <label for="doc-18-api-detaildrawer-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/DetailDrawer.mdx">api-detaildrawer--docs · ./apps/storybook/reference/DetailDrawer.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-18-api-detaildrawer-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/detail-drawer.md?raw&quot;;
+
+&lt;Meta title=&quot;API/DetailDrawer&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
       <h2><span class="status-dot dot-ok"></span> API/Dialog</h2>
       <div class="badges">
         
-        <label for="doc-6-api-dialog-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-19-api-dialog-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/Dialog.mdx">api-dialog--docs · ./apps/storybook/reference/Dialog.mdx</div>
@@ -4917,7 +5866,7 @@ import content from &quot;../../../docs/components/date-field.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-6-api-dialog-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-19-api-dialog-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4942,10 +5891,121 @@ import content from &quot;../../../docs/components/dialog.md?raw&quot;;
   aria-label="Docs">
   <div class="head">
     <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/Disclosure</h2>
+      <div class="badges">
+        
+        <label for="doc-20-api-disclosure-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/Disclosure.mdx">api-disclosure--docs · ./apps/storybook/reference/Disclosure.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-20-api-disclosure-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/disclosure.md?raw&quot;;
+
+&lt;Meta title=&quot;API/Disclosure&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/DisclosureDialog</h2>
+      <div class="badges">
+        
+        <label for="doc-21-api-disclosuredialog-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/DisclosureDialog.mdx">api-disclosuredialog--docs · ./apps/storybook/reference/DisclosureDialog.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-21-api-disclosuredialog-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/disclosure-dialog.md?raw&quot;;
+
+&lt;Meta title=&quot;API/DisclosureDialog&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/DocumentLayout</h2>
+      <div class="badges">
+        
+        <label for="doc-22-api-documentlayout-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/DocumentLayout.mdx">api-documentlayout--docs · ./apps/storybook/reference/DocumentLayout.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-22-api-documentlayout-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/document-layout.md?raw&quot;;
+
+&lt;Meta title=&quot;API/DocumentLayout&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
       <h2><span class="status-dot dot-ok"></span> API/DonutChart</h2>
       <div class="badges">
         
-        <label for="doc-7-api-donutchart-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-23-api-donutchart-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/DonutChart.mdx">api-donutchart--docs · ./apps/storybook/reference/DonutChart.mdx</div>
@@ -4954,7 +6014,7 @@ import content from &quot;../../../docs/components/dialog.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-7-api-donutchart-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-23-api-donutchart-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4982,7 +6042,7 @@ import content from &quot;../../../docs/components/donut-chart.md?raw&quot;;
       <h2><span class="status-dot dot-ok"></span> API/EmptyState</h2>
       <div class="badges">
         
-        <label for="doc-8-api-emptystate-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-24-api-emptystate-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/EmptyState.mdx">api-emptystate--docs · ./apps/storybook/reference/EmptyState.mdx</div>
@@ -4991,7 +6051,7 @@ import content from &quot;../../../docs/components/donut-chart.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-8-api-emptystate-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-24-api-emptystate-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5016,10 +6076,47 @@ import content from &quot;../../../docs/components/empty-state.md?raw&quot;;
   aria-label="Docs">
   <div class="head">
     <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/FeatureList</h2>
+      <div class="badges">
+        
+        <label for="doc-25-api-featurelist-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/FeatureList.mdx">api-featurelist--docs · ./apps/storybook/reference/FeatureList.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-25-api-featurelist-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/feature-list.md?raw&quot;;
+
+&lt;Meta title=&quot;API/FeatureList&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
       <h2><span class="status-dot dot-ok"></span> API/FeedbackProvider</h2>
       <div class="badges">
         
-        <label for="doc-9-api-feedbackprovider-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-26-api-feedbackprovider-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/FeedbackProvider.mdx">api-feedbackprovider--docs · ./apps/storybook/reference/FeedbackProvider.mdx</div>
@@ -5028,7 +6125,7 @@ import content from &quot;../../../docs/components/empty-state.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-9-api-feedbackprovider-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-26-api-feedbackprovider-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5053,10 +6150,84 @@ import content from &quot;../../../docs/components/feedback-provider.md?raw&quot
   aria-label="Docs">
   <div class="head">
     <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/FileUploadField</h2>
+      <div class="badges">
+        
+        <label for="doc-27-api-fileuploadfield-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/FileUploadField.mdx">api-fileuploadfield--docs · ./apps/storybook/reference/FileUploadField.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-27-api-fileuploadfield-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/file-upload-field.md?raw&quot;;
+
+&lt;Meta title=&quot;API/FileUploadField&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/FilterBar</h2>
+      <div class="badges">
+        
+        <label for="doc-28-api-filterbar-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/FilterBar.mdx">api-filterbar--docs · ./apps/storybook/reference/FilterBar.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-28-api-filterbar-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/filter-bar.md?raw&quot;;
+
+&lt;Meta title=&quot;API/FilterBar&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
       <h2><span class="status-dot dot-ok"></span> API/FormActionBar</h2>
       <div class="badges">
         
-        <label for="doc-10-api-formactionbar-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-29-api-formactionbar-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/FormActionBar.mdx">api-formactionbar--docs · ./apps/storybook/reference/FormActionBar.mdx</div>
@@ -5065,7 +6236,7 @@ import content from &quot;../../../docs/components/feedback-provider.md?raw&quot
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-10-api-formactionbar-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-29-api-formactionbar-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5090,10 +6261,47 @@ import content from &quot;../../../docs/components/form-action-bar.md?raw&quot;;
   aria-label="Docs">
   <div class="head">
     <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/FormSection</h2>
+      <div class="badges">
+        
+        <label for="doc-30-api-formsection-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/FormSection.mdx">api-formsection--docs · ./apps/storybook/reference/FormSection.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-30-api-formsection-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/form-section.md?raw&quot;;
+
+&lt;Meta title=&quot;API/FormSection&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
       <h2><span class="status-dot dot-ok"></span> API/IconButton</h2>
       <div class="badges">
         
-        <label for="doc-11-api-iconbutton-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-31-api-iconbutton-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/IconButton.mdx">api-iconbutton--docs · ./apps/storybook/reference/IconButton.mdx</div>
@@ -5102,7 +6310,7 @@ import content from &quot;../../../docs/components/form-action-bar.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-11-api-iconbutton-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-31-api-iconbutton-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5127,10 +6335,84 @@ import content from &quot;../../../docs/components/icon-button.md?raw&quot;;
   aria-label="Docs">
   <div class="head">
     <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/IconGlyph</h2>
+      <div class="badges">
+        
+        <label for="doc-32-api-iconglyph-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/IconGlyph.mdx">api-iconglyph--docs · ./apps/storybook/reference/IconGlyph.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-32-api-iconglyph-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/icon-glyph.md?raw&quot;;
+
+&lt;Meta title=&quot;API/IconGlyph&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/IconToggle</h2>
+      <div class="badges">
+        
+        <label for="doc-33-api-icontoggle-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/IconToggle.mdx">api-icontoggle--docs · ./apps/storybook/reference/IconToggle.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-33-api-icontoggle-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/icon-toggle.md?raw&quot;;
+
+&lt;Meta title=&quot;API/IconToggle&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
       <h2><span class="status-dot dot-ok"></span> API/InfoHint</h2>
       <div class="badges">
         
-        <label for="doc-12-api-infohint-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-34-api-infohint-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/InfoHint.mdx">api-infohint--docs · ./apps/storybook/reference/InfoHint.mdx</div>
@@ -5139,7 +6421,7 @@ import content from &quot;../../../docs/components/icon-button.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-12-api-infohint-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-34-api-infohint-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5167,7 +6449,7 @@ import content from &quot;../../../docs/components/info-hint.md?raw&quot;;
       <h2><span class="status-dot dot-ok"></span> API/IntegerField</h2>
       <div class="badges">
         
-        <label for="doc-13-api-integerfield-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-35-api-integerfield-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/IntegerField.mdx">api-integerfield--docs · ./apps/storybook/reference/IntegerField.mdx</div>
@@ -5176,7 +6458,7 @@ import content from &quot;../../../docs/components/info-hint.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-13-api-integerfield-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-35-api-integerfield-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5204,7 +6486,7 @@ import content from &quot;../../../docs/components/integer-field.md?raw&quot;;
       <h2><span class="status-dot dot-ok"></span> Start here/Welcome</h2>
       <div class="badges">
         
-        <label for="doc-14-start-here-welcome-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-36-start-here-welcome-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/Introduction.mdx">start-here-welcome--docs · ./apps/storybook/reference/Introduction.mdx</div>
@@ -5213,7 +6495,7 @@ import content from &quot;../../../docs/components/integer-field.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-14-start-here-welcome-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-36-start-here-welcome-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5241,7 +6523,7 @@ import content from &quot;../../../docs/catalogue.md?raw&quot;;
       <h2><span class="status-dot dot-ok"></span> API/LoadingState</h2>
       <div class="badges">
         
-        <label for="doc-15-api-loadingstate-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-37-api-loadingstate-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/LoadingState.mdx">api-loadingstate--docs · ./apps/storybook/reference/LoadingState.mdx</div>
@@ -5250,7 +6532,7 @@ import content from &quot;../../../docs/catalogue.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-15-api-loadingstate-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-37-api-loadingstate-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5278,7 +6560,7 @@ import content from &quot;../../../docs/components/loading-state.md?raw&quot;;
       <h2><span class="status-dot dot-ok"></span> API/MetricCard</h2>
       <div class="badges">
         
-        <label for="doc-16-api-metriccard-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-38-api-metriccard-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/MetricCard.mdx">api-metriccard--docs · ./apps/storybook/reference/MetricCard.mdx</div>
@@ -5287,7 +6569,7 @@ import content from &quot;../../../docs/components/loading-state.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-16-api-metriccard-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-38-api-metriccard-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5315,7 +6597,7 @@ import content from &quot;../../../docs/components/metric-card.md?raw&quot;;
       <h2><span class="status-dot dot-ok"></span> API/MoneyField</h2>
       <div class="badges">
         
-        <label for="doc-17-api-moneyfield-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-39-api-moneyfield-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/MoneyField.mdx">api-moneyfield--docs · ./apps/storybook/reference/MoneyField.mdx</div>
@@ -5324,7 +6606,7 @@ import content from &quot;../../../docs/components/metric-card.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-17-api-moneyfield-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-39-api-moneyfield-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5349,10 +6631,158 @@ import content from &quot;../../../docs/components/money-field.md?raw&quot;;
   aria-label="Docs">
   <div class="head">
     <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/MonthField</h2>
+      <div class="badges">
+        
+        <label for="doc-40-api-monthfield-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/MonthField.mdx">api-monthfield--docs · ./apps/storybook/reference/MonthField.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-40-api-monthfield-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/month-field.md?raw&quot;;
+
+&lt;Meta title=&quot;API/MonthField&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/MultiSelectField</h2>
+      <div class="badges">
+        
+        <label for="doc-41-api-multiselectfield-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/MultiSelectField.mdx">api-multiselectfield--docs · ./apps/storybook/reference/MultiSelectField.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-41-api-multiselectfield-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/multi-select-field.md?raw&quot;;
+
+&lt;Meta title=&quot;API/MultiSelectField&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Guides/Native primitives and icons</h2>
+      <div class="badges">
+        
+        <label for="doc-42-guides-native-primitives-and-icons-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/NativePrimitives.mdx">guides-native-primitives-and-icons--docs · ./apps/storybook/reference/NativePrimitives.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-42-guides-native-primitives-and-icons-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/native-primitives.md?raw&quot;;
+
+&lt;Meta title=&quot;Guides/Native primitives and icons&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/NavigationBar</h2>
+      <div class="badges">
+        
+        <label for="doc-43-api-navigationbar-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/NavigationBar.mdx">api-navigationbar--docs · ./apps/storybook/reference/NavigationBar.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-43-api-navigationbar-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/navigation-bar.md?raw&quot;;
+
+&lt;Meta title=&quot;API/NavigationBar&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
       <h2><span class="status-dot dot-ok"></span> API/NumericField</h2>
       <div class="badges">
         
-        <label for="doc-18-api-numericfield-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-44-api-numericfield-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/NumericField.mdx">api-numericfield--docs · ./apps/storybook/reference/NumericField.mdx</div>
@@ -5361,7 +6791,7 @@ import content from &quot;../../../docs/components/money-field.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-18-api-numericfield-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-44-api-numericfield-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5386,10 +6816,158 @@ import content from &quot;../../../docs/components/numeric-field.md?raw&quot;;
   aria-label="Docs">
   <div class="head">
     <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/OptionPair</h2>
+      <div class="badges">
+        
+        <label for="doc-45-api-optionpair-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/OptionPair.mdx">api-optionpair--docs · ./apps/storybook/reference/OptionPair.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-45-api-optionpair-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/option-pair.md?raw&quot;;
+
+&lt;Meta title=&quot;API/OptionPair&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/PageHeader</h2>
+      <div class="badges">
+        
+        <label for="doc-46-api-pageheader-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/PageHeader.mdx">api-pageheader--docs · ./apps/storybook/reference/PageHeader.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-46-api-pageheader-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/page-header.md?raw&quot;;
+
+&lt;Meta title=&quot;API/PageHeader&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/Pagination</h2>
+      <div class="badges">
+        
+        <label for="doc-47-api-pagination-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/Pagination.mdx">api-pagination--docs · ./apps/storybook/reference/Pagination.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-47-api-pagination-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/pagination.md?raw&quot;;
+
+&lt;Meta title=&quot;API/Pagination&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/PlanCard</h2>
+      <div class="badges">
+        
+        <label for="doc-48-api-plancard-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/PlanCard.mdx">api-plancard--docs · ./apps/storybook/reference/PlanCard.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-48-api-plancard-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/plan-card.md?raw&quot;;
+
+&lt;Meta title=&quot;API/PlanCard&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
       <h2><span class="status-dot dot-ok"></span> API/ProgressCard</h2>
       <div class="badges">
         
-        <label for="doc-19-api-progresscard-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-49-api-progresscard-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/ProgressCard.mdx">api-progresscard--docs · ./apps/storybook/reference/ProgressCard.mdx</div>
@@ -5398,7 +6976,7 @@ import content from &quot;../../../docs/components/numeric-field.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-19-api-progresscard-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-49-api-progresscard-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5423,10 +7001,84 @@ import content from &quot;../../../docs/components/progress-card.md?raw&quot;;
   aria-label="Docs">
   <div class="head">
     <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/RecordCard</h2>
+      <div class="badges">
+        
+        <label for="doc-50-api-recordcard-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/RecordCard.mdx">api-recordcard--docs · ./apps/storybook/reference/RecordCard.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-50-api-recordcard-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/record-card.md?raw&quot;;
+
+&lt;Meta title=&quot;API/RecordCard&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/RecordRow</h2>
+      <div class="badges">
+        
+        <label for="doc-51-api-recordrow-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/RecordRow.mdx">api-recordrow--docs · ./apps/storybook/reference/RecordRow.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-51-api-recordrow-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/record-row.md?raw&quot;;
+
+&lt;Meta title=&quot;API/RecordRow&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
       <h2><span class="status-dot dot-ok"></span> API/ResponsiveGrid</h2>
       <div class="badges">
         
-        <label for="doc-20-api-responsivegrid-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-52-api-responsivegrid-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/ResponsiveGrid.mdx">api-responsivegrid--docs · ./apps/storybook/reference/ResponsiveGrid.mdx</div>
@@ -5435,7 +7087,7 @@ import content from &quot;../../../docs/components/progress-card.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-20-api-responsivegrid-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-52-api-responsivegrid-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5463,7 +7115,7 @@ import content from &quot;../../../docs/components/responsive-grid.md?raw&quot;;
       <h2><span class="status-dot dot-ok"></span> API/SectionCard</h2>
       <div class="badges">
         
-        <label for="doc-21-api-sectioncard-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-53-api-sectioncard-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/SectionCard.mdx">api-sectioncard--docs · ./apps/storybook/reference/SectionCard.mdx</div>
@@ -5472,7 +7124,7 @@ import content from &quot;../../../docs/components/responsive-grid.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-21-api-sectioncard-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-53-api-sectioncard-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5497,10 +7149,84 @@ import content from &quot;../../../docs/components/section-card.md?raw&quot;;
   aria-label="Docs">
   <div class="head">
     <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/SegmentedControl</h2>
+      <div class="badges">
+        
+        <label for="doc-54-api-segmentedcontrol-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/SegmentedControl.mdx">api-segmentedcontrol--docs · ./apps/storybook/reference/SegmentedControl.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-54-api-segmentedcontrol-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/segmented-control.md?raw&quot;;
+
+&lt;Meta title=&quot;API/SegmentedControl&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/SelectField</h2>
+      <div class="badges">
+        
+        <label for="doc-55-api-selectfield-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/SelectField.mdx">api-selectfield--docs · ./apps/storybook/reference/SelectField.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-55-api-selectfield-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/select-field.md?raw&quot;;
+
+&lt;Meta title=&quot;API/SelectField&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
       <h2><span class="status-dot dot-ok"></span> API/Sparkline</h2>
       <div class="badges">
         
-        <label for="doc-22-api-sparkline-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-56-api-sparkline-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/Sparkline.mdx">api-sparkline--docs · ./apps/storybook/reference/Sparkline.mdx</div>
@@ -5509,7 +7235,7 @@ import content from &quot;../../../docs/components/section-card.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-22-api-sparkline-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-56-api-sparkline-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5537,7 +7263,7 @@ import content from &quot;../../../docs/components/sparkline.md?raw&quot;;
       <h2><span class="status-dot dot-ok"></span> API/Surface</h2>
       <div class="badges">
         
-        <label for="doc-23-api-surface-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-57-api-surface-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/Surface.mdx">api-surface--docs · ./apps/storybook/reference/Surface.mdx</div>
@@ -5546,7 +7272,7 @@ import content from &quot;../../../docs/components/sparkline.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-23-api-surface-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-57-api-surface-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5571,10 +7297,47 @@ import content from &quot;../../../docs/components/surface.md?raw&quot;;
   aria-label="Docs">
   <div class="head">
     <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/TabPanel</h2>
+      <div class="badges">
+        
+        <label for="doc-58-api-tabpanel-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/TabPanel.mdx">api-tabpanel--docs · ./apps/storybook/reference/TabPanel.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-58-api-tabpanel-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/tab-panel.md?raw&quot;;
+
+&lt;Meta title=&quot;API/TabPanel&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
       <h2><span class="status-dot dot-ok"></span> API/TaskFeedback</h2>
       <div class="badges">
         
-        <label for="doc-24-api-taskfeedback-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-59-api-taskfeedback-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/TaskFeedback.mdx">api-taskfeedback--docs · ./apps/storybook/reference/TaskFeedback.mdx</div>
@@ -5583,7 +7346,7 @@ import content from &quot;../../../docs/components/surface.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-24-api-taskfeedback-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-59-api-taskfeedback-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5611,7 +7374,7 @@ import content from &quot;../../../docs/components/task-feedback.md?raw&quot;;
       <h2><span class="status-dot dot-ok"></span> API/TextField</h2>
       <div class="badges">
         
-        <label for="doc-25-api-textfield-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-60-api-textfield-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/TextField.mdx">api-textfield--docs · ./apps/storybook/reference/TextField.mdx</div>
@@ -5620,7 +7383,7 @@ import content from &quot;../../../docs/components/task-feedback.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-25-api-textfield-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-60-api-textfield-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5648,7 +7411,7 @@ import content from &quot;../../../docs/components/text-field.md?raw&quot;;
       <h2><span class="status-dot dot-ok"></span> API/UIMessageProvider</h2>
       <div class="badges">
         
-        <label for="doc-26-api-uimessageprovider-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-61-api-uimessageprovider-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/UIMessageProvider.mdx">api-uimessageprovider--docs · ./apps/storybook/reference/UIMessageProvider.mdx</div>
@@ -5657,7 +7420,7 @@ import content from &quot;../../../docs/components/text-field.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-26-api-uimessageprovider-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-61-api-uimessageprovider-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5685,7 +7448,7 @@ import content from &quot;../../../docs/components/uimessage-provider.md?raw&quo
       <h2><span class="status-dot dot-ok"></span> API/UIProvider</h2>
       <div class="badges">
         
-        <label for="doc-27-api-uiprovider-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-62-api-uiprovider-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/UIProvider.mdx">api-uiprovider--docs · ./apps/storybook/reference/UIProvider.mdx</div>
@@ -5694,7 +7457,7 @@ import content from &quot;../../../docs/components/uimessage-provider.md?raw&quo
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-27-api-uiprovider-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-62-api-uiprovider-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5722,7 +7485,7 @@ import content from &quot;../../../docs/components/uiprovider.md?raw&quot;;
       <h2><span class="status-dot dot-ok"></span> API/Utilities and tokens</h2>
       <div class="badges">
         
-        <label for="doc-28-api-utilities-and-tokens-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-63-api-utilities-and-tokens-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/Utilities.mdx">api-utilities-and-tokens--docs · ./apps/storybook/reference/Utilities.mdx</div>
@@ -5731,7 +7494,7 @@ import content from &quot;../../../docs/components/uiprovider.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-28-api-utilities-and-tokens-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-63-api-utilities-and-tokens-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5759,7 +7522,7 @@ import content from &quot;../../../docs/utilities.md?raw&quot;;
       <h2><span class="status-dot dot-ok"></span> API/ValidatedTextField</h2>
       <div class="badges">
         
-        <label for="doc-29-api-validatedtextfield-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-64-api-validatedtextfield-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/ValidatedTextField.mdx">api-validatedtextfield--docs · ./apps/storybook/reference/ValidatedTextField.mdx</div>
@@ -5768,7 +7531,7 @@ import content from &quot;../../../docs/utilities.md?raw&quot;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-29-api-validatedtextfield-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-64-api-validatedtextfield-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5793,10 +7556,84 @@ import content from &quot;../../../docs/components/validated-text-field.md?raw&q
   aria-label="Docs">
   <div class="head">
     <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/ValueBreakdown</h2>
+      <div class="badges">
+        
+        <label for="doc-65-api-valuebreakdown-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/ValueBreakdown.mdx">api-valuebreakdown--docs · ./apps/storybook/reference/ValueBreakdown.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-65-api-valuebreakdown-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/value-breakdown.md?raw&quot;;
+
+&lt;Meta title=&quot;API/ValueBreakdown&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> API/ValueBridge</h2>
+      <div class="badges">
+        
+        <label for="doc-66-api-valuebridge-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./apps/storybook/reference/ValueBridge.mdx">api-valuebridge--docs · ./apps/storybook/reference/ValueBridge.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-66-api-valuebridge-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &quot;@storybook/addon-docs/blocks&quot;;
+import { ReferenceMarkdown } from &quot;../docs/ReferenceMarkdown&quot;;
+import content from &quot;../../../docs/components/value-bridge.md?raw&quot;;
+
+&lt;Meta title=&quot;API/ValueBridge&quot; /&gt;
+
+&lt;ReferenceMarkdown&gt;{content}&lt;/ReferenceMarkdown&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
       <h2><span class="status-dot dot-ok"></span> API/createUITheme</h2>
       <div class="badges">
         
-        <label for="doc-30-api-createuitheme-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-67-api-createuitheme-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./apps/storybook/reference/createUITheme.mdx">api-createuitheme--docs · ./apps/storybook/reference/createUITheme.mdx</div>
@@ -5805,7 +7642,7 @@ import content from &quot;../../../docs/components/validated-text-field.md?raw&q
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-30-api-createuitheme-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-67-api-createuitheme-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     

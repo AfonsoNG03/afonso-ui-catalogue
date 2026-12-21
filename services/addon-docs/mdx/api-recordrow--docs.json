@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-recordrow--docs": {
+      "id": "api-recordrow--docs",
+      "name": "api-recordrow--docs",
+      "docs": {
+        "api-recordrow--docs": {
+          "id": "api-recordrow--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/RecordRow.mdx",
+          "title": "API/RecordRow",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/record-row.md?raw\";\n\n<Meta title=\"API/RecordRow\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

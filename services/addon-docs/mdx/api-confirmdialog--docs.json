@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-confirmdialog--docs": {
+      "id": "api-confirmdialog--docs",
+      "name": "api-confirmdialog--docs",
+      "docs": {
+        "api-confirmdialog--docs": {
+          "id": "api-confirmdialog--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/ConfirmDialog.mdx",
+          "title": "API/ConfirmDialog",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/confirm-dialog.md?raw\";\n\n<Meta title=\"API/ConfirmDialog\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

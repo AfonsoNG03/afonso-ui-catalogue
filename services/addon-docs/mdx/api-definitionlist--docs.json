@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-definitionlist--docs": {
+      "id": "api-definitionlist--docs",
+      "name": "api-definitionlist--docs",
+      "docs": {
+        "api-definitionlist--docs": {
+          "id": "api-definitionlist--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/DefinitionList.mdx",
+          "title": "API/DefinitionList",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/definition-list.md?raw\";\n\n<Meta title=\"API/DefinitionList\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

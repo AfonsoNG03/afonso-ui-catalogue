@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-recordcard--docs": {
+      "id": "api-recordcard--docs",
+      "name": "api-recordcard--docs",
+      "docs": {
+        "api-recordcard--docs": {
+          "id": "api-recordcard--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/RecordCard.mdx",
+          "title": "API/RecordCard",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/record-card.md?raw\";\n\n<Meta title=\"API/RecordCard\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

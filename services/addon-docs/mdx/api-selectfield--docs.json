@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-selectfield--docs": {
+      "id": "api-selectfield--docs",
+      "name": "api-selectfield--docs",
+      "docs": {
+        "api-selectfield--docs": {
+          "id": "api-selectfield--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/SelectField.mdx",
+          "title": "API/SelectField",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/select-field.md?raw\";\n\n<Meta title=\"API/SelectField\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

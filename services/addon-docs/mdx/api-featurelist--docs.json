@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-featurelist--docs": {
+      "id": "api-featurelist--docs",
+      "name": "api-featurelist--docs",
+      "docs": {
+        "api-featurelist--docs": {
+          "id": "api-featurelist--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/FeatureList.mdx",
+          "title": "API/FeatureList",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/feature-list.md?raw\";\n\n<Meta title=\"API/FeatureList\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-documentlayout--docs": {
+      "id": "api-documentlayout--docs",
+      "name": "api-documentlayout--docs",
+      "docs": {
+        "api-documentlayout--docs": {
+          "id": "api-documentlayout--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/DocumentLayout.mdx",
+          "title": "API/DocumentLayout",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/document-layout.md?raw\";\n\n<Meta title=\"API/DocumentLayout\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

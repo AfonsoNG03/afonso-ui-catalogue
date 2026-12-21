@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-monthfield--docs": {
+      "id": "api-monthfield--docs",
+      "name": "api-monthfield--docs",
+      "docs": {
+        "api-monthfield--docs": {
+          "id": "api-monthfield--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/MonthField.mdx",
+          "title": "API/MonthField",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/month-field.md?raw\";\n\n<Meta title=\"API/MonthField\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

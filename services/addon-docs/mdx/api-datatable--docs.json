@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-datatable--docs": {
+      "id": "api-datatable--docs",
+      "name": "api-datatable--docs",
+      "docs": {
+        "api-datatable--docs": {
+          "id": "api-datatable--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/DataTable.mdx",
+          "title": "API/DataTable",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/data-table.md?raw\";\n\n<Meta title=\"API/DataTable\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-pagination--docs": {
+      "id": "api-pagination--docs",
+      "name": "api-pagination--docs",
+      "docs": {
+        "api-pagination--docs": {
+          "id": "api-pagination--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/Pagination.mdx",
+          "title": "API/Pagination",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/pagination.md?raw\";\n\n<Meta title=\"API/Pagination\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

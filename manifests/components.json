@@ -81,6 +81,16 @@
         "$ref": "../services/core/story-docs/foundations-layouts.json#/components/foundations-layouts"
       }
     },
+    "patterns-catalogue": {
+      "id": "patterns-catalogue",
+      "name": "Catalogue",
+      "docgen": {
+        "$ref": "../services/core/docgen/patterns-catalogue.json#/components/patterns-catalogue"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/patterns-catalogue.json#/components/patterns-catalogue"
+      }
+    },
     "feedback-states": {
       "id": "feedback-states",
       "name": "States",

@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-valuebridge--docs": {
+      "id": "api-valuebridge--docs",
+      "name": "api-valuebridge--docs",
+      "docs": {
+        "api-valuebridge--docs": {
+          "id": "api-valuebridge--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/ValueBridge.mdx",
+          "title": "API/ValueBridge",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/value-bridge.md?raw\";\n\n<Meta title=\"API/ValueBridge\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

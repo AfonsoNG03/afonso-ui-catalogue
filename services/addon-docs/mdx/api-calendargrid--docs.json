@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-calendargrid--docs": {
+      "id": "api-calendargrid--docs",
+      "name": "api-calendargrid--docs",
+      "docs": {
+        "api-calendargrid--docs": {
+          "id": "api-calendargrid--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/CalendarGrid.mdx",
+          "title": "API/CalendarGrid",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/calendar-grid.md?raw\";\n\n<Meta title=\"API/CalendarGrid\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

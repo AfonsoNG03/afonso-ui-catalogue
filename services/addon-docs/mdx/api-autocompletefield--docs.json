@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-autocompletefield--docs": {
+      "id": "api-autocompletefield--docs",
+      "name": "api-autocompletefield--docs",
+      "docs": {
+        "api-autocompletefield--docs": {
+          "id": "api-autocompletefield--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/AutocompleteField.mdx",
+          "title": "API/AutocompleteField",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/autocomplete-field.md?raw\";\n\n<Meta title=\"API/AutocompleteField\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

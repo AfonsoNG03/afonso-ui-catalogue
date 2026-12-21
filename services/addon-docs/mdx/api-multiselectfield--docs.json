@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-multiselectfield--docs": {
+      "id": "api-multiselectfield--docs",
+      "name": "api-multiselectfield--docs",
+      "docs": {
+        "api-multiselectfield--docs": {
+          "id": "api-multiselectfield--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/MultiSelectField.mdx",
+          "title": "API/MultiSelectField",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/multi-select-field.md?raw\";\n\n<Meta title=\"API/MultiSelectField\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

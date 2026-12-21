@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-iconglyph--docs": {
+      "id": "api-iconglyph--docs",
+      "name": "api-iconglyph--docs",
+      "docs": {
+        "api-iconglyph--docs": {
+          "id": "api-iconglyph--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/IconGlyph.mdx",
+          "title": "API/IconGlyph",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/icon-glyph.md?raw\";\n\n<Meta title=\"API/IconGlyph\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

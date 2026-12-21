@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-tabpanel--docs": {
+      "id": "api-tabpanel--docs",
+      "name": "api-tabpanel--docs",
+      "docs": {
+        "api-tabpanel--docs": {
+          "id": "api-tabpanel--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/TabPanel.mdx",
+          "title": "API/TabPanel",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/tab-panel.md?raw\";\n\n<Meta title=\"API/TabPanel\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

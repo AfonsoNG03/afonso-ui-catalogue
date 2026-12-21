@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-segmentedcontrol--docs": {
+      "id": "api-segmentedcontrol--docs",
+      "name": "api-segmentedcontrol--docs",
+      "docs": {
+        "api-segmentedcontrol--docs": {
+          "id": "api-segmentedcontrol--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/SegmentedControl.mdx",
+          "title": "API/SegmentedControl",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/segmented-control.md?raw\";\n\n<Meta title=\"API/SegmentedControl\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

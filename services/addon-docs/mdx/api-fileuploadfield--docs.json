@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-fileuploadfield--docs": {
+      "id": "api-fileuploadfield--docs",
+      "name": "api-fileuploadfield--docs",
+      "docs": {
+        "api-fileuploadfield--docs": {
+          "id": "api-fileuploadfield--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/FileUploadField.mdx",
+          "title": "API/FileUploadField",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/file-upload-field.md?raw\";\n\n<Meta title=\"API/FileUploadField\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

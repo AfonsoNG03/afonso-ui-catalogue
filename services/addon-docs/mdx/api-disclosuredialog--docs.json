@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-disclosuredialog--docs": {
+      "id": "api-disclosuredialog--docs",
+      "name": "api-disclosuredialog--docs",
+      "docs": {
+        "api-disclosuredialog--docs": {
+          "id": "api-disclosuredialog--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/DisclosureDialog.mdx",
+          "title": "API/DisclosureDialog",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/disclosure-dialog.md?raw\";\n\n<Meta title=\"API/DisclosureDialog\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

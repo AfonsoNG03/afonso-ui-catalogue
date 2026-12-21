@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-plancard--docs": {
+      "id": "api-plancard--docs",
+      "name": "api-plancard--docs",
+      "docs": {
+        "api-plancard--docs": {
+          "id": "api-plancard--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/PlanCard.mdx",
+          "title": "API/PlanCard",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/plan-card.md?raw\";\n\n<Meta title=\"API/PlanCard\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

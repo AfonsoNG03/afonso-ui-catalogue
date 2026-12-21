@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-formsection--docs": {
+      "id": "api-formsection--docs",
+      "name": "api-formsection--docs",
+      "docs": {
+        "api-formsection--docs": {
+          "id": "api-formsection--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/FormSection.mdx",
+          "title": "API/FormSection",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/form-section.md?raw\";\n\n<Meta title=\"API/FormSection\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

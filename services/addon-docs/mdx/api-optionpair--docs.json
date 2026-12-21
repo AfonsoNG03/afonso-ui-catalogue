@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-optionpair--docs": {
+      "id": "api-optionpair--docs",
+      "name": "api-optionpair--docs",
+      "docs": {
+        "api-optionpair--docs": {
+          "id": "api-optionpair--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/OptionPair.mdx",
+          "title": "API/OptionPair",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/option-pair.md?raw\";\n\n<Meta title=\"API/OptionPair\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

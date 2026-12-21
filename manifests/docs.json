@@ -1,6 +1,38 @@
 {
   "v": 1,
   "docs": {
+    "api-allocationbar--docs": {
+      "id": "api-allocationbar--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-allocationbar--docs.json#/components/api-allocationbar--docs/docs/api-allocationbar--docs"
+      },
+      "title": "API/AllocationBar"
+    },
+    "api-appheader--docs": {
+      "id": "api-appheader--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-appheader--docs.json#/components/api-appheader--docs/docs/api-appheader--docs"
+      },
+      "title": "API/AppHeader"
+    },
+    "api-appshell--docs": {
+      "id": "api-appshell--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-appshell--docs.json#/components/api-appshell--docs/docs/api-appshell--docs"
+      },
+      "title": "API/AppShell"
+    },
+    "api-autocompletefield--docs": {
+      "id": "api-autocompletefield--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-autocompletefield--docs.json#/components/api-autocompletefield--docs/docs/api-autocompletefield--docs"
+      },
+      "title": "API/AutocompleteField"
+    },
     "api-button--docs": {
       "id": "api-button--docs",
       "name": "Docs",
@@ -8,6 +40,14 @@
         "$ref": "../services/addon-docs/mdx/api-button--docs.json#/components/api-button--docs/docs/api-button--docs"
       },
       "title": "API/Button"
+    },
+    "api-calendargrid--docs": {
+      "id": "api-calendargrid--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-calendargrid--docs.json#/components/api-calendargrid--docs/docs/api-calendargrid--docs"
+      },
+      "title": "API/CalendarGrid"
     },
     "api-cartesianchart--docs": {
       "id": "api-cartesianchart--docs",
@@ -33,6 +73,22 @@
       },
       "title": "API/ChartTooltip"
     },
+    "api-choicegroup--docs": {
+      "id": "api-choicegroup--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-choicegroup--docs.json#/components/api-choicegroup--docs/docs/api-choicegroup--docs"
+      },
+      "title": "API/ChoiceGroup"
+    },
+    "api-collectionpanel--docs": {
+      "id": "api-collectionpanel--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-collectionpanel--docs.json#/components/api-collectionpanel--docs/docs/api-collectionpanel--docs"
+      },
+      "title": "API/CollectionPanel"
+    },
     "api-comparisoncard--docs": {
       "id": "api-comparisoncard--docs",
       "name": "Docs",
@@ -40,6 +96,30 @@
         "$ref": "../services/addon-docs/mdx/api-comparisoncard--docs.json#/components/api-comparisoncard--docs/docs/api-comparisoncard--docs"
       },
       "title": "API/ComparisonCard"
+    },
+    "api-confirmdialog--docs": {
+      "id": "api-confirmdialog--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-confirmdialog--docs.json#/components/api-confirmdialog--docs/docs/api-confirmdialog--docs"
+      },
+      "title": "API/ConfirmDialog"
+    },
+    "guides-data-contracts--docs": {
+      "id": "guides-data-contracts--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/guides-data-contracts--docs.json#/components/guides-data-contracts--docs/docs/guides-data-contracts--docs"
+      },
+      "title": "Guides/Data contracts"
+    },
+    "api-datatable--docs": {
+      "id": "api-datatable--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-datatable--docs.json#/components/api-datatable--docs/docs/api-datatable--docs"
+      },
+      "title": "API/DataTable"
     },
     "api-datefield--docs": {
       "id": "api-datefield--docs",
@@ -49,6 +129,30 @@
       },
       "title": "API/DateField"
     },
+    "api-daterangefield--docs": {
+      "id": "api-daterangefield--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-daterangefield--docs.json#/components/api-daterangefield--docs/docs/api-daterangefield--docs"
+      },
+      "title": "API/DateRangeField"
+    },
+    "api-definitionlist--docs": {
+      "id": "api-definitionlist--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-definitionlist--docs.json#/components/api-definitionlist--docs/docs/api-definitionlist--docs"
+      },
+      "title": "API/DefinitionList"
+    },
+    "api-detaildrawer--docs": {
+      "id": "api-detaildrawer--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-detaildrawer--docs.json#/components/api-detaildrawer--docs/docs/api-detaildrawer--docs"
+      },
+      "title": "API/DetailDrawer"
+    },
     "api-dialog--docs": {
       "id": "api-dialog--docs",
       "name": "Docs",
@@ -56,6 +160,30 @@
         "$ref": "../services/addon-docs/mdx/api-dialog--docs.json#/components/api-dialog--docs/docs/api-dialog--docs"
       },
       "title": "API/Dialog"
+    },
+    "api-disclosure--docs": {
+      "id": "api-disclosure--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-disclosure--docs.json#/components/api-disclosure--docs/docs/api-disclosure--docs"
+      },
+      "title": "API/Disclosure"
+    },
+    "api-disclosuredialog--docs": {
+      "id": "api-disclosuredialog--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-disclosuredialog--docs.json#/components/api-disclosuredialog--docs/docs/api-disclosuredialog--docs"
+      },
+      "title": "API/DisclosureDialog"
+    },
+    "api-documentlayout--docs": {
+      "id": "api-documentlayout--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-documentlayout--docs.json#/components/api-documentlayout--docs/docs/api-documentlayout--docs"
+      },
+      "title": "API/DocumentLayout"
     },
     "api-donutchart--docs": {
       "id": "api-donutchart--docs",
@@ -73,6 +201,14 @@
       },
       "title": "API/EmptyState"
     },
+    "api-featurelist--docs": {
+      "id": "api-featurelist--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-featurelist--docs.json#/components/api-featurelist--docs/docs/api-featurelist--docs"
+      },
+      "title": "API/FeatureList"
+    },
     "api-feedbackprovider--docs": {
       "id": "api-feedbackprovider--docs",
       "name": "Docs",
@@ -80,6 +216,22 @@
         "$ref": "../services/addon-docs/mdx/api-feedbackprovider--docs.json#/components/api-feedbackprovider--docs/docs/api-feedbackprovider--docs"
       },
       "title": "API/FeedbackProvider"
+    },
+    "api-fileuploadfield--docs": {
+      "id": "api-fileuploadfield--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-fileuploadfield--docs.json#/components/api-fileuploadfield--docs/docs/api-fileuploadfield--docs"
+      },
+      "title": "API/FileUploadField"
+    },
+    "api-filterbar--docs": {
+      "id": "api-filterbar--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-filterbar--docs.json#/components/api-filterbar--docs/docs/api-filterbar--docs"
+      },
+      "title": "API/FilterBar"
     },
     "api-formactionbar--docs": {
       "id": "api-formactionbar--docs",
@@ -89,6 +241,14 @@
       },
       "title": "API/FormActionBar"
     },
+    "api-formsection--docs": {
+      "id": "api-formsection--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-formsection--docs.json#/components/api-formsection--docs/docs/api-formsection--docs"
+      },
+      "title": "API/FormSection"
+    },
     "api-iconbutton--docs": {
       "id": "api-iconbutton--docs",
       "name": "Docs",
@@ -96,6 +256,22 @@
         "$ref": "../services/addon-docs/mdx/api-iconbutton--docs.json#/components/api-iconbutton--docs/docs/api-iconbutton--docs"
       },
       "title": "API/IconButton"
+    },
+    "api-iconglyph--docs": {
+      "id": "api-iconglyph--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-iconglyph--docs.json#/components/api-iconglyph--docs/docs/api-iconglyph--docs"
+      },
+      "title": "API/IconGlyph"
+    },
+    "api-icontoggle--docs": {
+      "id": "api-icontoggle--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-icontoggle--docs.json#/components/api-icontoggle--docs/docs/api-icontoggle--docs"
+      },
+      "title": "API/IconToggle"
     },
     "api-infohint--docs": {
       "id": "api-infohint--docs",
@@ -145,6 +321,38 @@
       },
       "title": "API/MoneyField"
     },
+    "api-monthfield--docs": {
+      "id": "api-monthfield--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-monthfield--docs.json#/components/api-monthfield--docs/docs/api-monthfield--docs"
+      },
+      "title": "API/MonthField"
+    },
+    "api-multiselectfield--docs": {
+      "id": "api-multiselectfield--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-multiselectfield--docs.json#/components/api-multiselectfield--docs/docs/api-multiselectfield--docs"
+      },
+      "title": "API/MultiSelectField"
+    },
+    "guides-native-primitives-and-icons--docs": {
+      "id": "guides-native-primitives-and-icons--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/guides-native-primitives-and-icons--docs.json#/components/guides-native-primitives-and-icons--docs/docs/guides-native-primitives-and-icons--docs"
+      },
+      "title": "Guides/Native primitives and icons"
+    },
+    "api-navigationbar--docs": {
+      "id": "api-navigationbar--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-navigationbar--docs.json#/components/api-navigationbar--docs/docs/api-navigationbar--docs"
+      },
+      "title": "API/NavigationBar"
+    },
     "api-numericfield--docs": {
       "id": "api-numericfield--docs",
       "name": "Docs",
@@ -153,6 +361,38 @@
       },
       "title": "API/NumericField"
     },
+    "api-optionpair--docs": {
+      "id": "api-optionpair--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-optionpair--docs.json#/components/api-optionpair--docs/docs/api-optionpair--docs"
+      },
+      "title": "API/OptionPair"
+    },
+    "api-pageheader--docs": {
+      "id": "api-pageheader--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-pageheader--docs.json#/components/api-pageheader--docs/docs/api-pageheader--docs"
+      },
+      "title": "API/PageHeader"
+    },
+    "api-pagination--docs": {
+      "id": "api-pagination--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-pagination--docs.json#/components/api-pagination--docs/docs/api-pagination--docs"
+      },
+      "title": "API/Pagination"
+    },
+    "api-plancard--docs": {
+      "id": "api-plancard--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-plancard--docs.json#/components/api-plancard--docs/docs/api-plancard--docs"
+      },
+      "title": "API/PlanCard"
+    },
     "api-progresscard--docs": {
       "id": "api-progresscard--docs",
       "name": "Docs",
@@ -160,6 +400,22 @@
         "$ref": "../services/addon-docs/mdx/api-progresscard--docs.json#/components/api-progresscard--docs/docs/api-progresscard--docs"
       },
       "title": "API/ProgressCard"
+    },
+    "api-recordcard--docs": {
+      "id": "api-recordcard--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-recordcard--docs.json#/components/api-recordcard--docs/docs/api-recordcard--docs"
+      },
+      "title": "API/RecordCard"
+    },
+    "api-recordrow--docs": {
+      "id": "api-recordrow--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-recordrow--docs.json#/components/api-recordrow--docs/docs/api-recordrow--docs"
+      },
+      "title": "API/RecordRow"
     },
     "api-responsivegrid--docs": {
       "id": "api-responsivegrid--docs",
@@ -177,6 +433,22 @@
       },
       "title": "API/SectionCard"
     },
+    "api-segmentedcontrol--docs": {
+      "id": "api-segmentedcontrol--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-segmentedcontrol--docs.json#/components/api-segmentedcontrol--docs/docs/api-segmentedcontrol--docs"
+      },
+      "title": "API/SegmentedControl"
+    },
+    "api-selectfield--docs": {
+      "id": "api-selectfield--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-selectfield--docs.json#/components/api-selectfield--docs/docs/api-selectfield--docs"
+      },
+      "title": "API/SelectField"
+    },
     "api-sparkline--docs": {
       "id": "api-sparkline--docs",
       "name": "Docs",
@@ -192,6 +464,14 @@
         "$ref": "../services/addon-docs/mdx/api-surface--docs.json#/components/api-surface--docs/docs/api-surface--docs"
       },
       "title": "API/Surface"
+    },
+    "api-tabpanel--docs": {
+      "id": "api-tabpanel--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-tabpanel--docs.json#/components/api-tabpanel--docs/docs/api-tabpanel--docs"
+      },
+      "title": "API/TabPanel"
     },
     "api-taskfeedback--docs": {
       "id": "api-taskfeedback--docs",
@@ -240,6 +520,22 @@
         "$ref": "../services/addon-docs/mdx/api-validatedtextfield--docs.json#/components/api-validatedtextfield--docs/docs/api-validatedtextfield--docs"
       },
       "title": "API/ValidatedTextField"
+    },
+    "api-valuebreakdown--docs": {
+      "id": "api-valuebreakdown--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-valuebreakdown--docs.json#/components/api-valuebreakdown--docs/docs/api-valuebreakdown--docs"
+      },
+      "title": "API/ValueBreakdown"
+    },
+    "api-valuebridge--docs": {
+      "id": "api-valuebridge--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/api-valuebridge--docs.json#/components/api-valuebridge--docs/docs/api-valuebridge--docs"
+      },
+      "title": "API/ValueBridge"
     },
     "api-createuitheme--docs": {
       "id": "api-createuitheme--docs",

@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-collectionpanel--docs": {
+      "id": "api-collectionpanel--docs",
+      "name": "api-collectionpanel--docs",
+      "docs": {
+        "api-collectionpanel--docs": {
+          "id": "api-collectionpanel--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/CollectionPanel.mdx",
+          "title": "API/CollectionPanel",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/collection-panel.md?raw\";\n\n<Meta title=\"API/CollectionPanel\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}

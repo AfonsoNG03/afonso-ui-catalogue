@@ -4,7 +4,7 @@
       "id": "forms-optional-date-field",
       "name": "Optionaldatefield",
       "path": "./apps/storybook/stories/Date.stories.tsx",
-      "import": "import { DateField } from '@afonsong03/ui/date';",
+      "import": "import { DateField, DateRangeField, MonthField } from '@afonsong03/ui/date';",
       "stories": {
         "forms-optional-date-field--calendar": {
           "id": "forms-optional-date-field--calendar",
@@ -12,6 +12,22 @@
           "snippet": "const Calendar = () => <DateDemo />;",
           "template": [
             "const Calendar = () => <DateDemo />;"
+          ]
+        },
+        "forms-optional-date-field--month": {
+          "id": "forms-optional-date-field--month",
+          "name": "Month",
+          "snippet": "const Month = () => <MonthDemo />;",
+          "template": [
+            "const Month = () => <MonthDemo />;"
+          ]
+        },
+        "forms-optional-date-field--range": {
+          "id": "forms-optional-date-field--range",
+          "name": "Range",
+          "snippet": "const Range = () => <RangeDemo />;",
+          "template": [
+            "const Range = () => <RangeDemo />;"
           ]
         }
       }

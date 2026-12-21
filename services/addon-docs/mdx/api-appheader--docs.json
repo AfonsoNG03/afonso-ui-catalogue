@@ -1,0 +1,17 @@
+{
+  "components": {
+    "api-appheader--docs": {
+      "id": "api-appheader--docs",
+      "name": "api-appheader--docs",
+      "docs": {
+        "api-appheader--docs": {
+          "id": "api-appheader--docs",
+          "name": "Docs",
+          "path": "./apps/storybook/reference/AppHeader.mdx",
+          "title": "API/AppHeader",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { ReferenceMarkdown } from \"../docs/ReferenceMarkdown\";\nimport content from \"../../../docs/components/app-header.md?raw\";\n\n<Meta title=\"API/AppHeader\" />\n\n<ReferenceMarkdown>{content}</ReferenceMarkdown>\n"
+        }
+      }
+    }
+  }
+}
